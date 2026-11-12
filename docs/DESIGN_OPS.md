@@ -43,6 +43,8 @@ Issue format: `What / Expected / Actual / Severity / Environment`.
 - Inner-page header invisible over cream sections; abrupt dark-to-cream edge (commit "Design elevation").
 - No long-term caching for heavy static assets (commit "Long-term caching").
 
+- Montfort-style motion layer added in `src/assets/motion.js` (2026-11-11): fog fade between pages, line-by-line heading reveals, full-screen menu, inertial wheel scroll, chapter marker and numbered diamonds on the home page, back-to-top button. All of it is skipped under reduced motion, and the site works without the file.
+
 ## 5. Cadence for one person
 - After each change batch: run the checklist, update section 3.
 - Weekly, 10 minutes: owner skims the live site on phone and desktop and adds anything that feels off to section 3.
