@@ -485,3 +485,13 @@ html.mnu-open{overflow:hidden}
 .stage .tile .go .arr{font-style:normal;width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;letter-spacing:0;transition:background .25s,color .25s,border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .stage .tile:hover .go .arr,.stage .tile .go:focus-visible .arr{background:var(--amber,#ffc15a);border-color:var(--amber,#ffc15a);color:#1a1305;transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.fog,.mnu,.mnu li,.totop,.chap,.chap b,.chap span,.mbtn,.mnu li a,.mnu li a::after,.stage .tile .go .arr{transition:none}}
+
+/* ===== performance pass: no live blur over the moving 3D canvas, cheaper reveals ===== */
+header.site,body.inner header.site,.btn.ghost,.hero .btn.alt,.stage .tile,.stage .plan.dk,.stage .term,.snd,.trust li,.totop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.stage .tile{background:rgba(6,22,28,.8)}.trust li{background:rgba(6,22,28,.7)}.stage .plan.dk{background:rgba(6,22,28,.88)}.stage .term{background:rgba(5,18,20,.9)}
+.btn.ghost,.hero .btn.alt{background:rgba(6,22,28,.35)}.snd,.totop{background:rgba(6,22,28,.72)}
+@media(max-width:639px){header.site{background:rgba(6,22,28,.92)}}body.inner header.site{background:rgba(6,22,28,.9)}
+/* reveals: opacity + movement only (animated blur filters are expensive) */
+.js .rv{filter:none!important;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+html.mo:not(.ready) .rv.in{filter:none}
+.sl .wi{filter:none!important;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*110ms + 60ms)}

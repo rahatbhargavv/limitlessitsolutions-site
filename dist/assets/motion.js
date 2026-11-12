@@ -117,37 +117,8 @@ if(navEl){
   D.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuOpen)closeMenu()});
 }
 
-/* ---------- 5. inertial wheel scroll (mouse / trackpad only) ---------- */
+/* ---------- 5. (inertial wheel scroll removed: it fought the browser's own smooth scrolling and felt laggy) ---------- */
 var smooth=null;
-if(!reduce&&W.matchMedia&&W.matchMedia('(pointer:fine)').matches){
-  var cur=W.scrollY,tgt=cur,run=false;
-  var maxY=function(){return Math.max(0,de.scrollHeight-W.innerHeight)};
-  var step=function(){
-    if(!run)return;
-    cur+=(tgt-cur)*.11;
-    if(Math.abs(tgt-cur)<.4){cur=tgt;run=false}
-    W.scrollTo({top:cur,left:0,behavior:'instant'});
-    if(run)requestAnimationFrame(step);
-  };
-  var go=function(y){if(!run){cur=W.scrollY}tgt=Math.max(0,Math.min(maxY(),y));if(!run){run=true;requestAnimationFrame(step)}};
-  var stop=function(){run=false};
-  W.addEventListener('wheel',function(e){
-    if(e.ctrlKey||e.defaultPrevented||menuOpen)return;
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    for(var n=e.target;n&&n!==D.body&&n!==de;n=n.parentNode){
-      if(n.nodeType!==1)continue;
-      if(n.tagName==='TEXTAREA'||n.tagName==='SELECT')return;
-      var oy=getComputedStyle(n).overflowY;
-      if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return;
-    }
-    e.preventDefault();
-    var d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?W.innerHeight:1);
-    go((run?tgt:W.scrollY)+d);
-  },{passive:false});
-  // anything else that scrolls (keys, scrollbar drag, anchor jumps, touch) takes over at once
-  ['keydown','mousedown','touchstart'].forEach(function(t){W.addEventListener(t,stop,{passive:true})});
-  smooth={to:go};
-}
 
 /* ---------- 6. back to top ---------- */
 var top=D.createElement('button');top.type='button';top.className='totop';top.setAttribute('aria-label','Back to top');

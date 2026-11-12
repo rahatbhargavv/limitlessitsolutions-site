@@ -180,7 +180,7 @@ var lite=false;try{var gx=renderer.getContext(),dbg=gx.getExtension('WEBGL_debug
 var lo=small||lite;if(lite)de.classList.add('lite');renderer.shadowMap.enabled=!lo;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(64,1,.1,700),rcam=new THREE.PerspectiveCamera(64,1,.1,700);
 scene.fog=new THREE.FogExp2(0xbcd0d8,.014);
-var baseDpr=HQ?2:lite?.5:(small?.85:1)*Math.min(devicePixelRatio||1,1.5),minDpr=lite?.4:small?.55:.8,dpr=HQ?baseDpr:baseDpr*(lite?1:.6),warm=!HQ&&!lite;
+var baseDpr=HQ?2:lite?.5:(small?.85:1)*Math.min(devicePixelRatio||1,1.25),minDpr=lite?.4:small?.5:.6,dpr=HQ?baseDpr:baseDpr*(lite?1:.6),warm=!HQ&&!lite;
 var rt=new THREE.WebGLRenderTarget(256,128,{type:THREE.HalfFloatType,depthBuffer:true});
 function size(){var w=cv.clientWidth,h=cv.clientHeight;renderer.setPixelRatio(dpr*K);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();rcam.aspect=cam.aspect;rcam.updateProjectionMatrix();
  var rw=Math.max(64,Math.round(w*dpr*K*.42)),rh=Math.max(32,Math.round(h*dpr*K*.42));if(rt.width!==rw||rt.height!==rh)rt.setSize(rw,rh);
@@ -348,14 +348,16 @@ function render(now){
   renderer.setRenderTarget(rt);renderer.render(scene,rcam);renderer.setRenderTarget(null);renderer.clippingPlanes=noclip;water.visible=true;beacon.visible=true;rings.visible=true}
  skyM.position.copy(cam.position);renderer.render(scene,cam);
  if(!firstDone){firstDone=true;firstFrame=true;de.classList.add('glready')}}
+var lastDraw=0;
 function frame(now){raf=0;if(!active)return;
- var wantK=(now-lastScr<220&&!HQ)?.72:1;if(wantK!==K){K=wantK;size();ft=[]}
  var dt=now-lastNow;lastNow=now;if(dt>0&&dt<400){ft.push(dt);if(ft.length>40){var s=0;for(var i=0;i<ft.length;i++)s+=ft[i];s/=ft.length;ft=[];
-   if(warm){warm=false;if(s<22){dpr=baseDpr;size()}}else if(!HQ&&s>34&&dpr>minDpr){dpr=Math.max(minDpr,dpr*.86);size()}}}
- mx+=(tx-mx)*.04;my+=(ty-my)*.04;us+=(target-us)*(reduce?1:.075);
+   if(warm){warm=false;if(s<14){dpr=baseDpr;size()}}else if(!HQ&&s>20&&dpr>minDpr){dpr=Math.max(minDpr,dpr*.86);size()}}}
+ var still=Math.abs(target-us)<.0004&&now-lastScr>400;
+ if(still&&now-lastDraw<30){raf=requestAnimationFrame(frame);return}
+ lastDraw=now;
+ mx+=(tx-mx)*(still?.08:.04);my+=(ty-my)*(still?.08:.04);us+=(target-us)*(reduce?1:.075);
  render(now);
  var k=Math.max(0,Math.min(1,(us-.55)/.4));drawMotes(now,k);
- de.style.setProperty('--u',us.toFixed(4));
  var moving=Math.abs(target-us)>.0004||Math.abs(tx-mx)>.003||Math.abs(ty-my)>.003;
  if(!reduce||moving)raf=requestAnimationFrame(frame)}
 frameFn=frame;calcTarget();us=target;wake();
