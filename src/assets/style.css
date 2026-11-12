@@ -495,3 +495,6 @@ header.site,body.inner header.site,.btn.ghost,.hero .btn.alt,.stage .tile,.stage
 .js .rv{filter:none!important;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 html.mo:not(.ready) .rv.in{filter:none}
 .sl .wi{filter:none!important;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*110ms + 60ms)}
+
+/* logo v3 is wider than v2: keep room for the Menu button on phones */
+@media(max-width:700px){.brand img{height:36px}}
