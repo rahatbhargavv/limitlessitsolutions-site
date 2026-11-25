@@ -103,7 +103,7 @@ if(navEl){
   var items=[['/','Home']].concat(links.map(function(a){return [a.getAttribute('href'),a.textContent]}));
   mnu=D.createElement('div');mnu.className='mnu';mnu.id='mnu';mnu.hidden=true;
   mnu.setAttribute('role','dialog');mnu.setAttribute('aria-modal','true');mnu.setAttribute('aria-label','Menu');
-  mnu.innerHTML='<div class="mnu-top"><a class="mnu-brand" href="/">Limitless <span>IT Solutions</span></a><button type="button" class="mnu-x">Close <i aria-hidden="true"></i></button></div>'+
+  mnu.innerHTML='<div class="mnu-top"><a class="mnu-brand" href="/">Triidenx <span>IT Solutions</span></a><button type="button" class="mnu-x">Close <i aria-hidden="true"></i></button></div>'+
     '<ul>'+items.map(function(it,i){return '<li style="--n:'+i+'"><a href="'+esc(it[0])+'"'+(it[0]===here?' aria-current="page"':'')+'>'+esc(it[1])+'</a></li>'}).join('')+'</ul>'+
     '<div class="mnu-foot">'+(S.phone?'<a href="tel:'+esc(S.phoneTel)+'">'+esc(S.phone)+'</a>':'')+(S.email?'<a href="mailto:'+esc(S.email)+'">Email</a>':'')+
     '<a href="/contact/#quote">Get a quote</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>';

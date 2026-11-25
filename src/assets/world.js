@@ -16,7 +16,7 @@ if(pre){if(seen||reduce)hidePre();else{try{sessionStorage.setItem('lis-pre','1')
  setTimeout(hidePre,4500)}}
 var HQ=/[?&]hq/.test(location.search),FU=(location.search.match(/[?&]u=([0-9.]+)/)||[])[1];
 var small=innerWidth<760;
-var K=1,lastScr=-1e5,mx=0,my=0,tx=0,ty=0,us=0,target=0,vel=0,lastY=scrollY,active=true,raf=0,t0=performance.now(),ft=[],lastNow=0,R=null;
+var slowN=0,K=1,lastScr=-1e5,mx=0,my=0,tx=0,ty=0,us=0,target=0,vel=0,lastY=scrollY,active=true,raf=0,t0=performance.now(),ft=[],lastNow=0,R=null;
 function worldEnd(){return home&&stages?stages.offsetTop+stages.offsetHeight:innerHeight*1.15}
 function calcTarget(){var y=scrollY;if(FU!==undefined){target=+FU;active=true;return}if(home&&stages){var m=stages.offsetTop+stages.offsetHeight-innerHeight;target=m>0?Math.max(0,Math.min(1,y/m)):0}else target=.1+.5*Math.min(1,y/innerHeight);
  var vis=y<worldEnd()+60;if(vis&&!active){active=true;wake()}else if(!vis)active=false}
@@ -314,7 +314,7 @@ var bmat=new THREE.ShaderMaterial({uniforms:bu,transparent:true,depthWrite:false
 var beacon=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,16,32,1,true),bmat);beacon.position.set(BX,Bh+6,BZ);scene.add(beacon);
 var rmat2=new THREE.ShaderMaterial({uniforms:bu,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,
  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'uniform float T,uN;varying vec3 vP;void main(){float dd=length(vP.xy);float ring=pow(1.-abs(fract(dd*.16-T*.18)*2.-1.),16.)*exp(-dd*.09);gl_FragColor=vec4(vec3(.4,1.,.9)*ring*(.03+.38*uN),1.);}'});
+ fragmentShader:'uniform float T,uN;varying vec3 vP;void main(){float dd=length(vP.xy);float f=fract(dd*.06-T*.1);float ring=0.;for(int k=0;k<3;k++){float x=f-float(k)*.065;ring+=exp(-x*x*3200.)*(1.-.22*float(k));}ring*=exp(-dd*.075);gl_FragColor=vec4(vec3(.4,1.,.9)*ring*(.03+.38*uN),1.);}'});
 var rings=new THREE.Mesh(new THREE.CircleGeometry(40,64),rmat2);rings.rotation.x=-Math.PI/2;rings.position.set(BX,Bh+.35,BZ);scene.add(rings);
 
 R={renderer:renderer};
@@ -327,7 +327,7 @@ function apply(u,T){
  skyU.T.value=T;skyU.uTop.value.set(topCol[0],topCol[1],topCol[2]);skyU.uHor.value.set(horCol[0],horCol[1],horCol[2]);skyU.uSunDir.value.set(sunDir[0],sunDir[1],sunDir[2]);skyU.uSunCol.value.set(sunCol[0],sunCol[1],sunCol[2]);skyU.uMoonDir.value.set(moonDir[0],moonDir[1],moonDir[2]);skyU.uSunI.value=sunI;skyU.uNight.value=night;skyU.uDayK.value=dayK;
  wu.T.value=T;wu.uSunI.value=sunI;wu.uNight.value=night;wu.uSunDir.value.set(sunDir[0],sunDir[1],sunDir[2]);wu.uMoonDir.value.set(moonDir[0],moonDir[1],moonDir[2]);
  var sl=[sunCol[0],sunCol[1],sunCol[2]].map(function(v){return Math.pow(v,2.2)});wu.uSunCol.value.set(sl[0],sl[1],sl[2]);
- var fogD=[0,1,2].map(function(i){return horCol[i]*.84+topCol[i]*.16});var fl=fogD.map(function(v){return Math.pow(v,2.2)*.95});wu.uFog.value.set(fl[0],fl[1],fl[2]);
+ var fogD=[0,1,2].map(function(i){return horCol[i]*.8+topCol[i]*.14+sunCol[i]*.06*sunI});var fl=fogD.map(function(v){return Math.pow(v,2.2)*.95});wu.uFog.value.set(fl[0],fl[1],fl[2]);
  scene.fog.color.setRGB(fl[0],fl[1],fl[2]);scene.fog.density=.0125+.004*night;wu.uFogD.value=scene.fog.density;
  hemi.color.setRGB(Math.pow(topCol[0]*.5+horCol[0]*.5,2.2),Math.pow(topCol[1]*.5+horCol[1]*.5,2.2),Math.pow(topCol[2]*.5+horCol[2]*.5,2.2));hemi.groundColor.setRGB(.05+.03*dayK,.07+.03*dayK,.03+.05*night);hemi.intensity=.7+.9*dayK+1.5*night+.7*sst(.45,.75,u)*(1-night);
  var fillDir=[.3,.7,-.65],ldir=nrmz([sunDir[0]*(1-night)+fillDir[0]*night,sunDir[1]*(1-night)+fillDir[1]*night,sunDir[2]*(1-night)+fillDir[2]*night]);
@@ -351,7 +351,7 @@ function render(now){
 var lastDraw=0;
 function frame(now){raf=0;if(!active)return;
  var dt=now-lastNow;lastNow=now;if(dt>0&&dt<400){ft.push(dt);if(ft.length>40){var s=0;for(var i=0;i<ft.length;i++)s+=ft[i];s/=ft.length;ft=[];
-   if(warm){warm=false;if(s<14){dpr=baseDpr;size()}}else if(!HQ&&s>20&&dpr>minDpr){dpr=Math.max(minDpr,dpr*.86);size()}}}
+   if(warm){warm=false;if(s<14){dpr=baseDpr;size()}}else if(!HQ&&s>20&&dpr>minDpr){dpr=Math.max(minDpr,dpr*.86);size()}else if(!HQ&&s>40&&dpr<=minDpr&&++slowN>=2){reduce=true;de.classList.add('still')}}}
  var still=Math.abs(target-us)<.0004&&now-lastScr>400;
  if(still&&now-lastDraw<30){raf=requestAnimationFrame(frame);return}
  lastDraw=now;

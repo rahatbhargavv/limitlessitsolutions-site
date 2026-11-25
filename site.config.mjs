@@ -1,14 +1,14 @@
 // Edit this file to change business details. Anything in [BRACKETS] is a placeholder still needed from the owner.
 export default {
-  name: "Limitless IT Solutions",
-  domain: "limitlessitsolutions.ca",
-  url: "https://limitlessitsolutions.ca",
+  name: "Triidenx IT Solutions",
+  domain: "[NEW DOMAIN]",        // e.g. "triidenx.ca" once bought,
+  url: "https://[NEW DOMAIN]",     // full https address once the domain is bought,
   city: "Toronto",
   region: "Ontario",
-  radiusKm: 500,
+  radiusKm: 60,
   phone: "437-974-1444",          // e.g. "416-555-0123"  (digits and dashes)
   email: "rahat.bhargav19@outlook.com",
-  hours: "Available any time",
+  hours: "[BUSINESS HOURS]",   // e.g. "Mon to Sat, 8am to 8pm",
   responseTime: "as soon as possible",
   warranty: "[WARRANTY TERMS]",
   checkup: "[TECH CHECKUP SCOPE/PRICE]",

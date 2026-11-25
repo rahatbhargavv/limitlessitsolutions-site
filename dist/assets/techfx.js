@@ -10,7 +10,7 @@ var cv=document.createElement('canvas');cv.className='tfx';cv.setAttribute('aria
 var hud=document.createElement('div');hud.className='hud';hud.setAttribute('aria-hidden','true');
 var labels={flow:'DATA FLOW',net:'NODE MAP',wifi:'SIGNAL SCAN',cam:'CAM FEED',code:'DIAGNOSTIC',ping:'LINK TEST'};
 hud.innerHTML='<i class="c a"></i><i class="c b"></i><i class="c c"></i><i class="c d"></i><span class="st"><b></b> '+labels[theme]+' &middot; <em id="hudA">--</em></span><span class="rd" id="hudB"></span>';
-hero.appendChild(hud);
+/* readouts removed: they looked like real measurements */
 var hA=hud.querySelector('#hudA'),hB=hud.querySelector('#hudB');
 var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(devicePixelRatio||1,1.5),small=innerWidth<760;
 function size(){var r=hero.getBoundingClientRect();W=Math.max(2,r.width);H=Math.max(2,r.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);init()}

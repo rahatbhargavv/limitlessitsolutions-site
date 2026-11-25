@@ -1,4 +1,4 @@
-# Limitless IT Solutions website
+# Triidenx IT Solutions website
 
 Static site, no dependencies. Source lives in `site.config.mjs`, `content.mjs`, `build.mjs` and `src/assets/`. `node build.mjs` writes the finished site to `dist/`.
 

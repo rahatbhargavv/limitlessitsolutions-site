@@ -18,11 +18,11 @@ Create a new repo under the `roco-190` account and push this folder (the Shelby 
 4. Customer auto-confirmation email and file uploads are paid (Pro) Web3Forms features. Without Pro, the thank-you screen confirms on-screen only and the photo is ignored. Decide if you want to upgrade.
 
 ## 4. Custom domain
-1. In the Pages project: **Custom domains** -> **Set up a custom domain** -> `limitlessitsolutions.ca`.
+1. In the Pages project: **Custom domains** -> **Set up a custom domain** -> `[NEW DOMAIN]`.
 2. Easiest: move DNS to Cloudflare. Add the site in Cloudflare, copy the two nameservers it gives you, and paste them at your domain registrar. If the registrar is CIRA-accredited, this is under "Nameservers".
-3. Add `www.limitlessitsolutions.ca` too, and set a redirect to the main address.
+3. Add `www.[NEW DOMAIN]` too, and set a redirect to the main address.
 4. HTTPS is issued automatically (can take a few minutes up to a few hours).
 5. Turn on **SSL/TLS -> Always Use HTTPS**.
 
 ## 5. After launch
-Submit `https://limitlessitsolutions.ca/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+Submit `https://[NEW DOMAIN]/sitemap.xml` in Google Search Console and Bing Webmaster Tools.

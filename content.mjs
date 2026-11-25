@@ -3,7 +3,7 @@ const area = `${C.city}, ${C.region}`;
 export const services = [
  { slug:"wifi-networking", nav:"Wi-Fi & Networking", short:"Wi-Fi and network setup and fixes",
    title:`Wi-Fi & Network Setup and Repair in ${area}`,
-   desc:`Slow or patchy Wi-Fi at home or in your small business? Limitless IT Solutions sets up and fixes networks in ${area}. Request a quote.`,
+   desc:`Slow or patchy Wi-Fi at home or in your small business? Triidenx IT Solutions sets up and fixes networks in ${area}. Request a quote.`,
    h1:`Wi-Fi that works in every room — ${area}`,
    promise:"We set up or fix your home or small-business network so it is fast, steady and secure. No jargon, and we leave it tidy.",
    included:["Check of your current router, modem and Wi-Fi coverage","Router and access point setup, placed for the best coverage","Secure Wi-Fi password and guest network setup","Printer, TV and smart device connections","Written notes of your settings so you are never locked out"],

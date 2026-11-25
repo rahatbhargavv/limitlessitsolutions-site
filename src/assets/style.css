@@ -524,3 +524,92 @@ body.inner main>section:not(.hero) h2 em{font-family:var(--serif);font-style:ita
 .ab-new-biz{text-align:left}
 .ab-new-biz .lead{max-width:44rem}
 body.inner main>section:not(.hero) .eyebrow{color:var(--teal)}
+
+/* =====================================================================
+   TRIIDENX GLASS SYSTEM
+   Tokens: one accent (amber), one signal colour (aqua), deep teal glass.
+   Text on glass always sits on >=60% dark tint, so contrast holds over
+   bright sky or snow. Without backdrop-filter, panels fall back to solid.
+   ===================================================================== */
+:root{
+ --g-dark:rgba(7,24,30,.58);        /* dark glass panel */
+ --g-dark-hi:rgba(7,24,30,.72);     /* dark glass where text is dense */
+ --g-light:rgba(255,253,248,.72);   /* light glass on paper sections */
+ --g-edge:rgba(255,255,255,.22);    /* 1px top-lit border */
+ --g-edge-lo:rgba(255,255,255,.08);
+ --g-blur:blur(20px) saturate(1.5);
+ --g-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 24px 48px -28px rgba(0,0,0,.65),0 2px 6px -2px rgba(0,0,0,.25);
+ --g-shadow-light:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -26px rgba(6,40,44,.45),0 2px 6px -3px rgba(6,40,44,.18);
+ --g-r:20px;
+}
+/* brand lockup */
+.brand{display:flex;align-items:center;gap:.7rem;line-height:1;text-decoration:none;color:#fff}
+.brand img{height:40px;width:40px;flex:none}
+.brand .bn{font:400 1.15rem/1 var(--jost);letter-spacing:.34em;text-transform:uppercase;color:#fff}
+.brand .bs{display:block;font:500 .54rem/1 var(--jost);letter-spacing:.56em;text-transform:uppercase;color:var(--amber);margin-top:.4rem}
+.brand .bn,.brand .bs{grid-column:2}
+.brand{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:.75rem;align-items:center}
+.brand img{grid-row:1/3}
+@media(max-width:420px){.brand .bn{font-size:1rem;letter-spacing:.26em}.brand .bs{letter-spacing:.42em}.brand img{height:34px;width:34px}}
+
+/* header: glass bar that tightens after scrolling */
+header.site,body.inner header.site{background:var(--g-dark);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-bottom:1px solid var(--g-edge-lo);box-shadow:0 10px 30px -22px rgba(0,0,0,.7);transition:background .3s,box-shadow .3s}
+body.home header.site:not(.scrolled){background:linear-gradient(180deg,rgba(3,14,20,.45),rgba(3,14,20,0));box-shadow:none;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+header.site .bar{transition:padding .3s}
+header.site.scrolled .bar{padding-block:.35rem}
+header.site.scrolled{background:var(--g-dark-hi)}
+nav.main ul{background:var(--g-dark-hi)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge)!important;border-radius:16px;box-shadow:var(--g-shadow)!important}
+@media(min-width:1480px){nav.main ul{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
+nav.main a[aria-current]{color:var(--amber)!important}
+nav.main a:focus-visible,.btn:focus-visible,.phone:focus-visible,.brand:focus-visible,summary:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+
+/* buttons: solid amber primary, glass secondary; 44px minimum tap target */
+.btn,.phone,nav.main summary{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.btn.alt,.btn.ghost,.hero .btn.alt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.55);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.phone{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* glass panels over the 3D scene */
+.stage .tile,.trust li,.stage .plan,.stage .term,.dash{background:var(--g-dark-hi);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border:1px solid var(--g-edge);border-radius:var(--g-r);box-shadow:var(--g-shadow)}
+.stage .tile{position:relative;overflow:hidden}
+.stage .tile::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%)}
+.stage .tile:hover{border-color:rgba(255,210,122,.65);box-shadow:var(--g-shadow),0 0 0 1px rgba(255,210,122,.25)}
+
+/* glass on paper (inner pages): frosted white cards instead of hard black outlines */
+body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-cmp,body.inner .ab-dont li,body.inner .cat,body.inner .price{background:var(--g-light);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(11,95,88,.16);border-radius:var(--g-r);box-shadow:var(--g-shadow-light)}
+body.inner .card:hover,body.inner .price:hover{box-shadow:var(--g-shadow-light),0 0 0 1px rgba(11,143,128,.35)}
+body.inner .ab-cmp{overflow:hidden}
+body.inner .ab-head{background:linear-gradient(180deg,#0e2b30,#0a2025)}
+body.inner form fieldset:focus-within{border-color:rgba(11,143,128,.55);box-shadow:var(--g-shadow-light),0 0 0 3px rgba(11,143,128,.14)}
+
+/* inner hero: glass caption plate so the heading never fights the scene */
+body.inner .hero .wrap>.lead{background:rgba(6,22,28,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--g-edge-lo);border-radius:14px;padding:.8rem 1rem;max-width:44rem;text-shadow:none}
+body.inner .hero h1{font-weight:300}
+
+/* footer: light glass card */
+footer.site .cols>div{background:var(--g-light);border:1px solid rgba(11,95,88,.12);border-radius:var(--g-r);padding:1.2rem 1.3rem;box-shadow:var(--g-shadow-light)}
+footer.site .cols{gap:1rem}
+
+/* phone: sticky Call / Get a Quote bar */
+.mbar{display:none}
+@media(max-width:759px){
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem;padding:.6rem max(12px,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--g-dark-hi);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-top:1px solid var(--g-edge)}
+ .mbar .btn{padding:.75rem 1rem;font-size:.82rem;letter-spacing:.12em;width:100%}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .snd{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* no blur support: solid fallbacks keep text readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header.site,body.inner header.site,.mbar,nav.main ul{background:rgba(7,24,30,.95)!important}
+ .stage .tile,.trust li,.stage .plan,.stage .term,.dash,body.inner .hero .wrap>.lead{background:rgba(7,24,30,.9)}
+ body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-cmp,body.inner .ab-dont li,body.inner .cat,footer.site .cols>div{background:#fffdf8}
+}
+@media(prefers-reduced-motion:reduce){header.site,header.site .bar{transition:none}}
+/* production builds never show placeholder boxes */
+body.prod .ph{display:none}
+.brand{justify-self:start;justify-items:start;text-align:left;width:max-content}
+/* phones: nothing may widen the page (keeps fixed bars on screen) */
+html,body{overflow-x:clip}
+@media(max-width:480px){.btns .btn{max-width:100%;white-space:normal;text-align:center}}
+/* phones: the bottom bar carries Call / Get a Quote, so the header stays one slim row */
+@media(max-width:759px){header.site .bar .actions{display:none}.snd{display:none!important}}

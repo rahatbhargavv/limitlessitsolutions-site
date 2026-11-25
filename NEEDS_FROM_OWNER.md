@@ -2,12 +2,15 @@
 
 | Placeholder | Where used | Status |
 |---|---|---|
-| [PHONE] | header, footer, contact, schema | missing (only email provided) |
-| [HOURS] | footer, FAQ, GBP | missing |
+| [NEW DOMAIN] | site.config.mjs (domain, url), canonical links, sitemap, schema, social image links | buy the domain, then set it once in site.config.mjs |
+| Logo choice | docs/logo/preview-triidenx.png | concept 1 (trident) is live; pick 1, 2 or 3 |
+| Name check | before buying the domain | search "Triidenx" in the Ontario Business Registry and the web, then register the name |
+| [BUSINESS HOURS] | footer, FAQ, GBP | real hours; site shows "Call or send a request to arrange a time" until set |
+| Business email | site.config.mjs | an address on the new domain, e.g. info@[NEW DOMAIN] |
 | [FORM KEY] | quote form (Web3Forms) | create key, see DEPLOY.md |
 | [WARRANTY TERMS] | service pages, Terms | "upon audit" |
 | [TECH CHECKUP SCOPE/PRICE] | Tech Checkup page | "upon audit" |
-| [ABOUT ME] / company story, logo | About page | missing; owner said About is about the company |
+| [ABOUT ME] | About page | done: new company-voice About page; check the wording is true |
 | [BOOKING LINK] | Contact page | not now |
 | [GA4 ID] | site.config.mjs | not now; analytics stays off |
 | [GBP REVIEW LINK] | GBP guide | after profile is verified |
@@ -18,7 +21,11 @@
 | [LAWYER REVIEW], [DATE], [PAYMENT TERMS], [LIABILITY WORDING], [CONFIRM PROCESSOR LOCATION], [CONFIRM RETENTION PERIOD] | Privacy, Terms | lawyer |
 
 ## Decisions to confirm
-- Service radius is set to **500 km** as you instructed. The brief assumed ~30-40 minutes' drive. 500 km covers much of southern Ontario and beyond; confirm you can actually serve that far, since the site and schema state it.
+- Service radius is now **60 km** from Toronto, matching the Greater Toronto map. Change radiusKm in site.config.mjs if that is wrong.
 - Response time wording is "as soon as possible" (you said "anytime"). No timeframe is promised.
 - Customer auto-confirmation email and photo upload need Web3Forms Pro (paid) or a different form service.
 - Real Toronto coordinates are used as the centre of the service area in JSON-LD (not an address).
+
+## Build modes
+- `node build.mjs` builds the public site: placeholder boxes are hidden (legal drafts still show theirs on purpose).
+- `DEV=1 node build.mjs` shows every placeholder in a yellow box so you can find what is missing.

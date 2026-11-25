@@ -93,7 +93,7 @@
     var fd=new FormData(f);
     fd.set('access_key',C.web3formsKey);
     fd.set('subject','New quote request: '+checked('need')+' ('+checked('urgency')+')');
-    fd.set('from_name','Limitless IT Solutions website');
+    fd.set('from_name','Triidenx IT Solutions website');
     fd.set('replyto',v('email'));
     function fallback(){
       btn.disabled=false;btn.textContent='Send my request';
@@ -116,3 +116,4 @@
   });
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 })();
+(function(){var h=document.querySelector('header.site');if(!h)return;var on=false;function f(){var s=scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s)}}addEventListener('scroll',f,{passive:true});f()})();

@@ -2,10 +2,11 @@ import fs from "node:fs";import path from "node:path";
 import C from "./site.config.mjs";import {services,blog,catalog,roadmap} from "./content.mjs";
 const OUT="dist";fs.rmSync(OUT,{recursive:true,force:true});
 const area=`${C.city}, ${C.region}`;
+const DEV=process.env.DEV==="1";
 const isPh=v=>typeof v==="string"&&v.trim().startsWith("[");
-const ph=v=>isPh(v)?`<span class="ph">${v}</span>`:v;
+const ph=(v,fb="")=>isPh(v)?(DEV?`<span class="ph">${v}</span>`:fb):v;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\[([A-Z][A-Z0-9 \/\-–—]+)\]/g,'<span class="ph">[$1]</span>');
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\[([A-Z][A-Z0-9 \/\-–—]+)\]/g,DEV?'<span class="ph">[$1]</span>':'');
 const tel=isPh(C.phone)?"+10000000000":"+1"+C.phone.replace(/\D/g,"");
 const phoneHtml=isPh(C.phone)?"[PHONE]":esc(C.phone);
 const visible=services.filter(s=>!s.hidden);
@@ -23,16 +24,17 @@ function layout({url,title,desc,h1,body,noindex,schema,cur}){
 <link rel="canonical" href="${full}">${noindex?'<meta name="robots" content="noindex,nofollow">':""}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${full}"><meta property="og:site_name" content="${C.name}"><meta property="og:locale" content="en_CA"><meta property="og:image" content="${C.url}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${C.name}, IT help in ${area}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${C.url}/assets/og.png">
 <meta name="theme-color" content="#0b1f1e"><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><noscript><style>.pre{display:none}</style></noscript>
-${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||title):null].filter(Boolean).map(x=>'<script type="application/ld+json">'+JSON.stringify(x)+'</script>').join("")}</head><body class="${url==="/"?"home":"inner"}">
-<a class="skip" href="#main">Skip to content</a><div class="pre" aria-hidden="true"><span class="pre-n">0</span><span class="pre-l">Limitless IT Solutions</span></div><script>try{if(sessionStorage.getItem("lis-pre"))document.documentElement.className+=" seen"}catch(e){}</script><canvas id="world" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div>
-<header class="site"><div class="wrap bar"><a class="brand" href="/" aria-label="${C.name}, home"><img src="/assets/logo-header.svg" alt="${C.name}" width="270" height="52"></a>
+${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||title):null].filter(Boolean).map(x=>'<script type="application/ld+json">'+JSON.stringify(x)+'</script>').join("")}</head><body class="${DEV?"":"prod "}${url==="/"?"home":"inner"}">
+<a class="skip" href="#main">Skip to content</a><div class="pre" aria-hidden="true"><span class="pre-n">0</span><span class="pre-l">Triidenx IT Solutions</span></div><script>try{if(sessionStorage.getItem("lis-pre"))document.documentElement.className+=" seen"}catch(e){}</script><canvas id="world" aria-hidden="true"></canvas><canvas id="motes" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div>
+<header class="site"><div class="wrap bar"><a class="brand" href="/" aria-label="${C.name}, home"><img src="/assets/logo-mark.svg" alt="" width="40" height="40"><span class="bn">Triidenx</span><span class="bs">IT Solutions</span></a>
 <div class="actions"><a class="phone" href="tel:${tel}">&#9742; ${phoneHtml}</a><a class="btn" href="/contact/#quote">Get a Quote</a></div>
 <nav class="main" aria-label="Main"><details><summary>Menu</summary><ul>${nav.map(n=>`<li><a href="${n[0]}"${n[0]===cur?' aria-current="page"':""}>${n[1]}</a></li>`).join("")}</ul></details></nav></div></header>
 <main id="main">${body}</main>
-<footer class="site"><div class="wrap"><p class="big">Let&rsquo;s sort it <em>out.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>Serving ${area} and surrounding areas<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours)}</div>
+<footer class="site"><div class="wrap"><p class="big">Let&rsquo;s sort it <em>out.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>Serving ${area} and surrounding areas<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours,"Call or send a request to arrange a time")}</div>
 <div><strong>Services</strong><br>${visible.map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">Tech Checkup</a></div>
 <div><strong>Company</strong><br><a href="/about/">About</a><br><a href="/faq/">FAQ</a><br><a href="/blog/">Helpful guides</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div></div>
 <div class="wrap"><p>&copy; ${new Date().getFullYear()} ${C.name}. Owner-operated.</p></div></footer>
+<nav class="mbar" aria-label="Quick contact"><a class="btn alt" href="tel:${tel}">Call</a><a class="btn" href="/contact/#quote">Get a Quote</a></nav>
 ${C.ga4Id?'<div id="cookie" class="cookie" role="dialog" aria-label="Cookie notice"><p>We use Google Analytics cookies to see which pages help visitors. Allow them? See our <a href="/privacy/">Privacy Policy</a>.</p><button class="btn" data-yes>Allow</button> <button class="btn alt" data-no>No thanks</button></div>':""}
 <script>window.SITE=${JSON.stringify({ga4Id:C.ga4Id,web3formsKey:C.web3formsKey,responseTime:C.responseTime,phone:C.phone,phoneTel:tel,email:C.email})};</script><script src="/assets/site.js" defer></script><script src="/assets/motion.js" defer></script><button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Toggle ambient sound"><i></i></button><script src="/assets/fx.js" defer></script><script src="/assets/world.js" defer></script><script src="/assets/techfx.js" defer></script><script src="/assets/dash.js" defer></script></body></html>`;
 }
@@ -69,15 +71,15 @@ for(const s of services){
  <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${cta}</div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
- ${catFor[s.slug]?`<section><div class="wrap"><h2>Everything we cover</h2>${chipList(catalog.find(c=>c.id===catFor[s.slug]).now)}</div></section>`:""}<section class="soft"><div class="wrap"><h2>Typical timeline</h2><p>Many small jobs fit into one visit. Larger jobs take longer. We confirm timing in your quote. <span class="ph">[CONFIRM TYPICAL TIMELINE]</span></p>
- <h2>Warranty</h2><p>${ph(C.warranty)}</p></div></section>
+ ${catFor[s.slug]?`<section><div class="wrap"><h2>Everything we cover</h2>${chipList(catalog.find(c=>c.id===catFor[s.slug]).now)}</div></section>`:""}<section class="soft"><div class="wrap"><h2>Typical timeline</h2><p>Many small jobs fit into one visit. Larger jobs take longer. We confirm timing in your quote. ${DEV?'<span class="ph">[CONFIRM TYPICAL TIMELINE]</span>':""}</p>
+ <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p></div></section>
  <section><div class="wrap"><h2>Questions</h2>${faqBlock(s.faqs)}${cta}</div></section>`}));
 }
 
 // SUPPORT PLANS
 write("support-plans/index.html",layout({url:"/support-plans/",cur:"/support-plans/",title:`Annual Tech Checkup | ${area} | ${C.name}`,desc:`An annual flat-fee Tech Checkup visit for your home or small business in ${area}.`,
  body:`<section><div class="wrap"><h1>Annual Tech Checkup</h1><p class="lead">One yearly visit to keep your Wi-Fi, computers and cameras in good shape.</p>
- <div class="note">Scope and price: ${ph(C.checkup)} (to be decided after the owner's audit).</div>
+ <div class="note">Scope and price: ${ph(C.checkup,"ask us for current details.")}</div>
  <h2>Monthly support plans</h2><p>Coming soon. Ask us if you are interested.</p>${cta}</div></section>`}));
 
 // ABOUT
@@ -126,7 +128,7 @@ write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a 
    <label style="display:flex;gap:.6rem;font-weight:500"><input type="checkbox" name="consent" value="Yes" required> <span>I agree that ${C.name} may contact me about this request. See the <a href="/privacy/">Privacy Policy</a>. I can withdraw consent at any time.</span></label><div class="err" id="e-consent" role="alert"></div>
    <div class="btns"><button type="button" class="btn alt" id="back">Back</button><button type="submit" class="btn" id="send">Send my request</button></div><div class="err" id="e-send" role="alert"></div></div>
  </form></div></div></section>
- ${C.bookingLink?`<section class="soft"><div class="wrap"><h2>Book a time</h2><p><a class="btn" data-booking href="${C.bookingLink}">Book online</a></p></div></section>`:`<section class="soft"><div class="wrap"><h2>Book a time</h2><p>Online booking is coming soon. <span class="ph">[BOOKING LINK]</span> For now, send a quote request or call.</p></div></section>`}`}));
+ ${C.bookingLink?`<section class="soft"><div class="wrap"><h2>Book a time</h2><p><a class="btn" data-booking href="${C.bookingLink}">Book online</a></p></div></section>`:`<section class="soft"><div class="wrap"><h2>Book a time</h2><p>Online booking is coming soon. ${DEV?'<span class="ph">[BOOKING LINK]</span>':""} For now, send a quote request or call.</p></div></section>`}`}));
 
 // LEGAL
 const draft='<div class="note"><strong>DRAFT. Have a lawyer review before publishing.</strong> [LAWYER REVIEW]</div>';
@@ -142,7 +144,7 @@ write("privacy/index.html",layout({url:"/privacy/",title:`Privacy Policy (Draft)
 write("terms/index.html",layout({url:"/terms/",title:`Terms of Service (Draft) | ${C.name}`,desc:`Terms for using this site and ${C.name} services.`,
  body:`<section><div class="wrap post"><h1>Terms of Service</h1>${draft}<p>Last updated: [DATE]</p>
  <h2>Quotes</h2><p>Quotes are estimates based on information you give us. We confirm the price and scope with you before work begins.</p>
- <h2>Warranty</h2><p>${ph(C.warranty)}</p>
+ <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p>
  <h2>Your data</h2><p>Please back up important files. We take care with your data but cannot guarantee against loss. [LAWYER REVIEW]</p>
  <h2>Payment</h2><p>[PAYMENT TERMS]</p><h2>Liability</h2><p>[LIABILITY WORDING]</p><h2>Governing law</h2><p>Ontario, Canada. [LAWYER REVIEW]</p></div></section>`}));
 
@@ -191,3 +193,5 @@ const svg='<svg viewBox="0 0 800 420" role="img" aria-label="Illustrative map of
 const sec='<section class="mapsec"><div class="wrap"><span class="eyebrow">Where we work</span><h2>Greater Toronto, on site</h2><p>We come to you across Toronto and the surrounding cities. Not sure if you are covered? Ask in the quote form below.</p><div class="mapbox">'+svg+'<p class="mapnote">Illustration, not to scale. Final service area to be confirmed.</p></div></div></section>';
 const pc=path.join(OUT,"contact","index.html");let h=fs.readFileSync(pc,"utf8");
 if(!h.includes("mapsec")){const i=h.indexOf('<section class="hero"');const j=h.indexOf("</section>",i);h=h.slice(0,j+10)+sec+h.slice(j+10);fs.writeFileSync(pc,h)}}
+if(isPh(C.web3formsKey))console.warn("WARNING: web3formsKey is still a placeholder. The quote form will not send leads until you add a real key in site.config.mjs.");
+if(isPh(C.domain))console.warn("WARNING: domain is still [NEW DOMAIN]. Canonical links, sitemap and schema use a placeholder address.");
