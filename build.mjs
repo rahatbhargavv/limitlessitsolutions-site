@@ -30,19 +30,19 @@ function layout({url,title,desc,h1,body,noindex,schema,cur}){
 ${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||title):null].filter(Boolean).map(x=>'<script type="application/ld+json">'+JSON.stringify(x)+'</script>').join("")}</head><body class="${DEV?"":"prod "}${url==="/"?"home":"inner"}">
 <a class="skip" href="#main">Skip to content</a><div class="pre" aria-hidden="true"><span class="pre-n">0</span><span class="pre-l">Triidenx IT Solutions</span></div><script>try{if(sessionStorage.getItem("lis-pre"))document.documentElement.className+=" seen"}catch(e){}</script><canvas id="world" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div>
 <header class="site"><div class="wrap bar"><a class="brand" href="/" aria-label="${C.name}, home"><img class="lg-d" src="/assets/logo-header.png" alt="${C.name}" width="204" height="60"><img class="lg-l" src="/assets/logo-header-light.png" alt="" width="204" height="60" aria-hidden="true"></a>
-<div class="actions"><a class="phone" href="tel:${tel}">&#9742; ${phoneHtml}</a><a class="btn" href="/contact/#quote">Get a Quote</a></div>
+<div class="actions"><a class="phone" href="tel:${tel}">&#9742; ${phoneHtml}</a><a class="btn" href="/contact/#quote">Free quote</a></div>
 <nav class="main" aria-label="Main"><details><summary>Menu</summary><ul>${nav.map(n=>`<li><a href="${n[0]}"${n[0]===cur?' aria-current="page"':""}>${n[1]}</a></li>`).join("")}</ul></details></nav></div></header>
 <main id="main">${body}</main>
-<footer class="site"><div class="wrap"><p class="big">Let&rsquo;s sort it <em>out.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours,"Call or send a request to arrange a time")}</div>
+<footer class="site"><div class="wrap"><p class="big">Technology, <em>handled properly.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours,"Call or send a request to arrange a time")}</div>
 <div><strong>Services</strong><br>${visible.map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">Tech Checkup</a></div>
 <div><strong>Company</strong><br><a href="/about/">About</a><br><a href="/faq/">FAQ</a><br><a href="/blog/">Helpful guides</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div></div>
 <div class="wrap"><p>&copy; ${new Date().getFullYear()} ${C.name}.</p></div></footer>
-<nav class="mbar" aria-label="Quick contact"><a class="btn alt" href="tel:${tel}">Call</a><a class="btn" href="/contact/#quote">Get a Quote</a></nav>
+<nav class="mbar" aria-label="Quick contact"><a class="btn alt" href="tel:${tel}">Call</a><a class="btn" href="/contact/#quote">Free quote</a></nav>
 ${C.ga4Id?'<div id="cookie" class="cookie" role="dialog" aria-label="Cookie notice"><p>We use Google Analytics cookies to see which pages help visitors. Allow them? See our <a href="/privacy/">Privacy Policy</a>.</p><button class="btn" data-yes>Allow</button> <button class="btn alt" data-no>No thanks</button></div>':""}
 <script>window.SITE=${JSON.stringify({ga4Id:C.ga4Id,web3formsKey:C.web3formsKey,responseTime:C.responseTime,phone:C.phone,phoneTel:tel,email:C.email})};</script><script src="/assets/site.js" defer></script><script src="/assets/motion.js" defer></script><button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Toggle ambient sound"><i></i></button><script src="/assets/fx.js" defer></script><script src="/assets/scenes.js" defer></script><script src="/assets/dash.js" defer></script></body></html>`;
 }
 const faqBlock=f=>f.map(([q,a])=>`<details class="faq"><summary>${md(q)}</summary><p>${md(a)}</p></details>`).join("");
-const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Get a Quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
+const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Request a free quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
 const svcSchema=visible.map(s=>({"@type":"Service","name":s.short,"areaServed":served}));
 const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","name":C.name,"url":C.url,"email":C.email,...(isPh(C.phone)?{}:{"telephone":"+1"+C.phone.replace(/\D/g,"")}),
  "areaServed":served,"description":"Wi-Fi and network setup, security camera installation, and computer help for homes and small businesses.",
@@ -51,17 +51,17 @@ const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","n
 // HOME
 const total=catalog.reduce((n,c)=>n+c.now.length,0);
 const chipList=(arr,cls="")=>'<ul class="chips '+cls+'">'+arr.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
-const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p><ul class="incl">'+(c.incl||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="go" href="'+(c.page!=="contact"?'/'+c.page+'/':'/services/#'+c.id)+'">Learn more <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
+const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p>'+(c.for?'<p class="for">'+c.for+'</p>':'')+'<ul class="incl">'+(c.incl||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="go" href="'+(c.page!=="contact"?'/'+c.page+'/':'/services/#'+c.id)+'">'+(c.go||'Explore')+' <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
 const pcChips=chipList(catalog.find(c=>c.id==="computers").now.slice(0,10));
 const revHtml=C.reviews.length?'<section class="stage"><div class="wrap"><h2 class="h-thin">What customers say</h2><div class="grid">'+C.reviews.map(r=>'<blockquote class="card">&ldquo;'+esc(r.quote)+'&rdquo;<br><strong>'+esc(r.name)+'</strong></blockquote>').join("")+'</div></div></section>':"";
 const homeBody=fs.readFileSync("src/home.html","utf8").split("{{area}}").join(area).split("{{city}}").join(esc(C.city)).split("{{radius}}").join(String(C.radiusKm)).split("{{tel}}").join(tel).split("{{phone}}").join(phoneHtml).split("{{total}}").join(String(total)).split("{{bento}}").join(bento).split("{{pcchips}}").join(pcChips).split("{{reviews}}").join(revHtml);
-write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Small Businesses"+inArea+" | "+C.name,desc:"Professional Wi-Fi, networking, security camera and computer services for homes and small businesses. "+reach+". Free written quote before any work starts."+area+". Honest quotes, tidy work. Get a quote today.",schema:localBiz,body:homeBody}));
+write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Small Businesses"+inArea+" | "+C.name,desc:"Professional Wi-Fi, networking, security camera and computer services for homes and small businesses. "+reach+". Free written quote before any work starts.",schema:localBiz,body:homeBody}));
 
 // SERVICES OVERVIEW (filterable catalog)
 write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Small Businesses${inArea} | ${C.name}`,desc:`Networking & Wi-Fi, security camera systems, computer & device support, small-business IT and IT health checks. ${reach}.`,
  body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Everything we <em>fix &amp; install.</em></h1><p class="lead">Five service lines, each with a free written quote before any work starts. Pick one to filter.</p>${cta}</div></section>
  <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
- ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">Learn more &rarr;</a>`:""}</p></div><span class="lbl">What we do</span>${chipList(c.now)}</div>`).join("")}
+ ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><span class="lbl">What we do</span>${chipList(c.now)}</div>`).join("")}
  ${cta}</div></section>`}));
 
 // SERVICE PAGES
@@ -70,7 +70,7 @@ for(const s of services){
  write(`${s.slug}/index.html`,layout({url:"/"+s.slug+"/",cur:"/"+s.slug+"/",title:s.title,desc:s.desc,noindex:s.hidden,
  schema:s.hidden?null:{"@context":"https://schema.org","@type":"Service","name":s.short,"provider":{"@type":"ProfessionalService","name":C.name,"url":C.url},"areaServed":served},
  body:`<section class="hero"><div class="wrap">${s.hidden?'<div class="note"><strong>HIDDEN PAGE.</strong> Not linked, not in the sitemap, noindex. Do not publish until licensing is confirmed in writing. [LICENSING CONFIRMATION]</div>':""}
- <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${cta}</div></section>
+ <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p><div class="btns"><a class="btn" href="/contact/#quote">Book a site visit</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
  ${s.notIncluded||s.prepare?`<section><div class="wrap ab-two">${s.notIncluded?`<div><h2>What's not included</h2><ul class="ab-dont">${s.notIncluded.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.prepare?`<div><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div></section>`:""}
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
@@ -111,7 +111,7 @@ write("faq/index.html",layout({url:"/faq/",cur:"/faq/",title:`FAQ${inArea} | ${C
 
 // CONTACT
 write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a Free Quote${inArea} | ${C.name}`,desc:`Request a free written quote for IT services. ${reach}. Takes about a minute.`,
- body:`<section class="hero"><div class="wrap"><h1>Get a quote</h1><p class="lead">Two quick steps. Prefer to talk? Call <a href="tel:${tel}">${phoneHtml}</a> or email <a href="mailto:${C.email}">${C.email}</a>.</p>
+ body:`<section class="hero"><div class="wrap"><h1>Request a free quote</h1><p class="lead">Two quick steps. Prefer to talk? Call <a href="tel:${tel}">${phoneHtml}</a> or email <a href="mailto:${C.email}">${C.email}</a>.</p>
 </div></section><section><div class="wrap"><div id="quote"><div id="result" hidden tabindex="-1"></div>
  <form id="quote-form" novalidate>
   <div id="step1"><p><strong>Step 1 of 2</strong></p>

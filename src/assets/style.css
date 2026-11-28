@@ -738,3 +738,6 @@ html.mo:not(.ready) .eyebrow.dia.rv.in .ebt{opacity:0}
 .mapsec .areas p{margin:0;color:rgba(255,255,255,.82);line-height:1.6}
 .mapsec h2 em{font-family:var(--serif);font-style:italic;color:var(--amber,#ffc15a)}
 body.inner main>section.mapsec h2 em{color:var(--amber,#ffc15a)}
+/* home service cards: who it's for */
+.tile .for{margin:.1rem 0 .2rem;font:500 .8rem/1.5 var(--jost);letter-spacing:.06em;color:var(--amber,#ffc15a)}
+.stage .tile .for{color:var(--amber,#ffc15a)}
