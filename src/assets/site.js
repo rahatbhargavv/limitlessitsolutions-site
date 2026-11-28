@@ -125,6 +125,7 @@
   for(var i=0;i<all.length;i++){if(!all[i].closest('.pre,.fog,.mnu,header.site')){el=all[i];break}}
   for(var n=el;n&&n!==document.body;n=n.parentElement){if(n.classList&&(n.classList.contains('hero')||n.classList.contains('stage')||n.id==='world'))break;
    var L=lum(getComputedStyle(n).backgroundColor);if(L!==null){isL=L>.5;break}}
+  isL=false; /* no cream sections remain, so the header always uses the dark fade */
   if(isL!==light){light=isL;h.classList.toggle('light',isL)}}
  function q(){if(!raf)raf=requestAnimationFrame(check)}
  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);q();setTimeout(q,600);setTimeout(q,1600)})();

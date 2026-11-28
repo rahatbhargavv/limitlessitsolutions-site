@@ -72,7 +72,10 @@ var segs=[];
 function measure(){segs=stages.map(function(s){var r=s.getBoundingClientRect();return {key:HOME_MAP[s.id],top:r.top+scrollY,h:r.height}})}
 var mx=0,my=0,tmx=0,tmy=0,dirty=true,fogPeak=0,nightNow=SCENES[first].night,mistX=0,mistY=0;
 if(fine&&!reduce)W.addEventListener('pointermove',function(e){tmx=e.clientX/VW*2-1;tmy=e.clientY/VH*2-1;wake()},{passive:true});
-W.addEventListener('scroll',function(){dirty=true;wake()},{passive:true});
+var heroEl=home?null:D.querySelector('main .hero');
+function deepCheck(){if(!heroEl)return;de.classList.toggle('deep',scrollY>heroEl.offsetTop+heroEl.offsetHeight-80)}
+W.addEventListener('scroll',function(){dirty=true;deepCheck();wake()},{passive:true});deepCheck();
+if(W.MutationObserver)new MutationObserver(function(){if(!de.classList.contains('mnu-open'))wake()}).observe(de,{attributes:true,attributeFilter:['class']});
 W.addEventListener('resize',function(){calcBox();Object.keys(els).forEach(function(k){layoutOne(els[k])});measure();sizeGL();dirty=true;wake()});
 W.addEventListener('load',function(){measure();dirty=true;wake();
   if(home)setTimeout(function(){Object.keys(SCENES).forEach(function(k){make(k,false)})},1200)});
@@ -143,10 +146,11 @@ function frame(now){raf=0;
   mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
   if(dirty||moving){dirty=false;update()}
   var busy=fogPeak>.002||moving;
-  if(gl&&active&&(busy||now-lastGL>33)){lastGL=now;
+  var menuOpen=de.classList.contains('mnu-open');
+  if(gl&&active&&!menuOpen&&(busy||now-lastGL>33)){lastGL=now;
     gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.O,mistX,mistY);gl.uniform1f(U.T,(now-start)/1000);gl.uniform1f(U.F,fogPeak);gl.uniform1f(U.N,nightNow);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
-  if(moving||dirty||(gl&&active&&!reduce))raf=requestAnimationFrame(frame)}
+  if(moving||dirty||(gl&&active&&!reduce&&!menuOpen))raf=requestAnimationFrame(frame)}
 function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 D.addEventListener('visibilitychange',function(){if(!D.hidden)wake()});
 wake();
