@@ -15,21 +15,22 @@ var AR=16/9;
 
 /* ---------- scene config: file prefix, night amount (tints the mist), optional foreground, living details ---------- */
 var SCENES={
-  dawn:  {f:'dawn-lake',   night:0,   det:[{t:'shim',x:0,y:74,w:100,h:24}]},
-  forest:{f:'forest-light',night:0,   det:[]},
-  bay:   {f:'georgian-bay',night:.15, det:[{t:'shim',x:0,y:62,w:100,h:36}]},
   city:  {f:'toronto-dusk',night:.6,  det:[{t:'beacon',x:48,y:9.5,p:2.4},{t:'win',x:71.7,y:60.6},{t:'win',x:93.4,y:58.1},{t:'win',x:84.5,y:62.8},{t:'win',x:82.7,y:71.9},{t:'win',x:70.9,y:70.6},{t:'win',x:79.1,y:61.7},{t:'win',x:98.6,y:55.6},{t:'win',x:72.3,y:52.2},{t:'win',x:56.3,y:71.9},{t:'shim',x:0,y:78,w:100,h:20}]},
+  home:  {f:'living-room', night:.35, det:[{t:'glow',x:61.4,y:61.4,c:'#ff8a2a',p:5}]},
+  cam:   {f:'camera-wall', night:.3,  det:[{t:'cam',x:38.2,y:39.8,c:'#ffcf5a'}]},
+  desk:  {f:'desk-night',  night:.7,  det:[{t:'win',x:18.8,y:43.3},{t:'win',x:28.7,y:41.4},{t:'win',x:61.9,y:47.8},{t:'win',x:89.7,y:42.8}]},
+  rack:  {f:'patch-panel', night:.8,  det:[{t:'led',x:32.8,y:29.4,c:'#e8ff3a',p:1.7},{t:'led',x:49.1,y:28.9,c:'#e8ff3a',p:2.6},{t:'led',x:23.6,y:48.6,c:'#e8ff3a',p:3.1},{t:'led',x:41.4,y:3.3,c:'#e8ff3a',p:2.2},{t:'led',x:55,y:3.3,c:'#e8ff3a',p:1.4},{t:'led',x:60.2,y:3.9,c:'#e8ff3a',p:2.9},{t:'led',x:75,y:3.6,c:'#e8ff3a',p:1.9},{t:'led',x:23.9,y:3.6,c:'#e8ff3a',p:2.4}]},
   night: {f:'night-lake',  night:1,   det:[{t:'star',x:38,y:24.4},{t:'star',x:49.1,y:16.1},{t:'star',x:58.8,y:30.6},{t:'star',x:13,y:8.1},{t:'star',x:74.2,y:37.8},{t:'star',x:23.3,y:32.8},{t:'star',x:66.9,y:31.7},{t:'star',x:29.4,y:15.6},{t:'shim',x:0,y:70,w:100,h:28}]}
 };
-var HOME_MAP={top:'dawn',manifesto:'dawn',services:'forest',wifi:'forest',cameras:'bay',computers:'bay',process:'city',cta:'night'};
+var HOME_MAP={top:'city',manifesto:'city',services:'home',wifi:'home',cameras:'cam',computers:'desk',process:'rack',cta:'night'};
 function pageScene(){var p=location.pathname;
-  if(/wifi|network/.test(p))return 'forest';if(/camera|security/.test(p))return 'city';
-  if(/computer|support|checkup/.test(p))return 'bay';if(/contact|faq|blog/.test(p))return 'night';return 'dawn'}
+  if(/wifi|network/.test(p))return 'home';if(/camera|security/.test(p))return 'cam';
+  if(/computer|support|checkup/.test(p))return 'desk';if(/contact|faq|blog/.test(p))return 'night';return 'city'}
 
 /* ---------- DOM ---------- */
 var host=D.createElement('div');host.className='scenes';host.setAttribute('aria-hidden','true');
 D.body.insertBefore(host,D.body.firstChild);
-var els={},first=home?'dawn':pageScene();
+var els={},first=home?'city':pageScene();
 
 function make(key,eager){
   if(els[key])return els[key];
