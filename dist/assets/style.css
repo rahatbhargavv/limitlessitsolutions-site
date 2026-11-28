@@ -708,3 +708,15 @@ body.inner main>.hero{position:relative;z-index:1}
 @keyframes dtPulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
 @keyframes dtShim{from{background-position:0 0}to{background-position:0 44px}}
 @media(prefers-reduced-motion:reduce){.dt{animation:none!important}.dt-win,.dt-star{opacity:.7}}
+/* content motion (motion.js section 8) */
+.js .rv.cardrv{transform:translateY(12px)}
+.js .rv.cardrv.in{transform:none}
+.mag{transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s,border-color .2s}
+/* section eyebrows: the numbered diamond lands first, then the label slides in */
+.js .eyebrow.dia.rv{transform:none}
+.js .eyebrow.dia.rv::before{transform:scale(.4) rotate(-45deg);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.js .eyebrow.dia.rv.in::before{transform:none;opacity:1}
+.js .eyebrow.dia .ebt{display:inline-block;opacity:0;transform:translateX(-12px);transition:opacity .6s ease .22s,transform .8s cubic-bezier(.2,.8,.2,1) .22s}
+.js .eyebrow.dia.rv.in .ebt{opacity:1;transform:none}
+html.mo:not(.ready) .eyebrow.dia.rv.in .ebt{opacity:0}
+@media(prefers-reduced-motion:reduce){.mag{transform:none}.js .eyebrow.dia .ebt{opacity:1;transform:none}}

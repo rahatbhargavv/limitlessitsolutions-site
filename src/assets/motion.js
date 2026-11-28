@@ -137,7 +137,8 @@ if(D.body.classList.contains('home')){
   if(st.length>=3){
     var names={top:'Welcome',manifesto:'Our standard',services:'Services',wifi:'Wi-Fi',cameras:'Cameras',computers:'Computers',process:'How it works',cta:'Contact'};
     var pad=function(n){return n<10?'0'+n:''+n};
-    st.forEach(function(s,i){var e=s.querySelector('.eyebrow.rv');if(e){e.classList.add('dia');e.setAttribute('data-n',pad(i+1))}});
+    st.forEach(function(s,i){var e=s.querySelector('.eyebrow.rv');if(e){e.classList.add('dia');e.setAttribute('data-n',pad(i+1));
+      [].slice.call(e.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim()){var w=D.createElement('span');w.className='ebt';w.textContent=n.nodeValue;e.replaceChild(w,n)}})}});
     var chap=D.createElement('div');chap.className='chap';chap.setAttribute('aria-hidden','true');
     chap.innerHTML='<b></b><i></i><span></span><em>/ '+pad(st.length)+'</em>';
     D.body.appendChild(chap);
@@ -154,5 +155,32 @@ if(D.body.classList.contains('home')){
     }
     setChap(0);
   }
+}
+
+/* ---------- 8. content motion: staggered cards, count-ups, magnetic buttons ---------- */
+if(!reduce){
+  var seenIO='IntersectionObserver' in W?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');seenIO.unobserve(x.target)}})},{threshold:.12}):null;
+  // cards rise 12px with a 60ms stagger inside each group
+  ['.bento','.trust','.tl ol','.steps','.ab-facts','.ab-dont','.cards','main .grid'].forEach(function(sel){
+    [].forEach.call(D.querySelectorAll(sel),function(g){
+      [].forEach.call(g.children,function(c,i){
+        c.classList.add('cardrv');c.style.transitionDelay=(i*60)+'ms';
+        if(!c.classList.contains('rv')){c.classList.add('rv');if(seenIO)seenIO.observe(c);else c.classList.add('in')}})})});
+  // numbers that are already on the page count up once when seen
+  var counts=[];
+  [].forEach.call(D.querySelectorAll('.h-thin .wi,.title .wi'),function(w){var m=w.textContent.match(/^(\d{2,4})(\+?[.,]?)$/);if(m)counts.push({el:w,n:+m[1],suf:m[2],node:null})});
+  [].forEach.call(D.querySelectorAll('.tile .go'),function(a){var t=a.firstChild;if(t&&t.nodeType===3){var m=t.nodeValue.match(/(\d{1,4})/);if(m)counts.push({el:a,node:t,n:+m[1],pre:t.nodeValue.slice(0,m.index),post:t.nodeValue.slice(m.index+m[1].length)})}});
+  var cio='IntersectionObserver' in W?new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;cio.unobserve(x.target);
+    var c=counts.filter(function(k){return k.el===x.target})[0];if(!c)return;var t0=performance.now(),dur=1300;
+    (function tick(now){var p=Math.min(1,(now-t0)/dur),v=Math.round(c.n*(1-Math.pow(1-p,3)));
+      if(c.node)c.node.nodeValue=c.pre+v+c.post;else c.el.textContent=v+c.suf;
+      if(p<1)requestAnimationFrame(tick)})(t0)})},{threshold:.3}):null;
+  if(cio)counts.forEach(function(c){if(c.node)c.node.nodeValue=c.pre+'0'+c.post;else c.el.textContent='0'+c.suf;cio.observe(c.el)});
+  // buttons lean toward the pointer (at most 6px), desktop only
+  if(W.matchMedia&&W.matchMedia('(pointer:fine)').matches){
+    [].forEach.call(D.querySelectorAll('.btn,.mbtn,header .phone'),function(b){b.classList.add('mag');
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.18,dy=(e.clientY-r.top-r.height/2)*.3;
+        b.style.setProperty('--mx',Math.max(-6,Math.min(6,dx)).toFixed(1)+'px');b.style.setProperty('--my',Math.max(-6,Math.min(6,dy)).toFixed(1)+'px')});
+      b.addEventListener('pointerleave',function(){b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')})})}
 }
 })();
