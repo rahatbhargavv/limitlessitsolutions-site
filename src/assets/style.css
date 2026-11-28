@@ -639,3 +639,9 @@ body.inner .hero .wrap>.lead{background:rgba(6,22,28,.62)}
 body.inner .cat{padding:1.6rem 1.25rem;margin-bottom:1.2rem;background:#FFFDF8;border:1px solid rgba(11,95,88,.16);box-shadow:0 1px 2px rgba(16,32,31,.05),0 14px 30px -22px rgba(16,32,31,.35)}
 @media(min-width:760px){body.inner .cat{padding:2rem 2rem}}
 body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-cmp,body.inner .ab-dont li,body.inner .cat,body.inner .price{background:#FFFDF8;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 2026-11-28 natural backgrounds: no graph-paper grid on paper sections, no grid lines behind
+   the dark demo strips. Plain paper with a soft, uneven warmth instead of a ruled pattern. */
+body.inner main>section:not(.hero){background-image:radial-gradient(1200px 520px at 12% 0,rgba(255,250,238,.7),transparent 70%),radial-gradient(900px 480px at 100% 100%,rgba(222,212,190,.35),transparent 70%)!important;background-size:auto!important}
+.dashsec,.mapsec{background-image:radial-gradient(900px 420px at 80% 0,rgba(125,200,180,.10),transparent 65%),linear-gradient(180deg,#0d2228,#0a1c21)!important;background-size:auto!important}
+.hero.tech::before{content:none}
