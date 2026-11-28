@@ -11,14 +11,13 @@ They were fetched from images.unsplash.com on 2026-11-28. None show people or re
 | File prefix | Used for | Photo | Photographer | Source |
 |---|---|---|---|---|
 | `toronto-dusk` | Home: top and "Our standard"; Services, About and other pages | Toronto skyline with CN Tower, from the Toronto Islands | Jochem Raat | https://unsplash.com/photos/s0grRYEDaL4 |
-| `living-room` | Home: Services and Wi-Fi; Wi-Fi & Networking page | Cozy living room with sectional couch and armchair | Franco Debartolo | https://unsplash.com/photos/tTAS_B7mxI8 |
 | `camera-wall` | Home: Cameras; Security Cameras page | A security camera mounted on a wall | Alberto Lung | https://unsplash.com/photos/pDtgBIGa0cM |
 | `desk-night` | Home: Computers; Computer Help and Tech Checkup pages | A laptop computer sitting on top of a desk | Baltasar Henderson | https://unsplash.com/photos/Z9EqrbfPIAc |
-| `patch-panel` | Home: How it works | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
+| `patch-panel` | Home: Services, Network and How it works; Network Solutions, Structured Cabling and Small-Business IT pages | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
 | `night-lake` | Home: Contact; Contact, FAQ and blog pages | A lake surrounded by trees under a night sky | Evgeni Tcherkasski | https://unsplash.com/photos/gnNsFBnXzO8 |
 
 Removed on 2026-11-28 (no longer used): dawn-lake (Scott Goodwill), forest-light (Barnabas Davoti),
-georgian-bay (Lesly Derksen).
+georgian-bay (Lesly Derksen), living-room (Franco Debartolo).
 
 To change a scene, replace the four files with the same prefix (keep each under 350 KB), update this
 table, and rebuild. The scene for each page is chosen in `src/assets/scenes.js` (and the matching
