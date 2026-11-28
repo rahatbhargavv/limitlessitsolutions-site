@@ -59,21 +59,22 @@ write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Small 
 
 // SERVICES OVERVIEW (filterable catalog)
 write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Small Businesses${inArea} | ${C.name}`,desc:`Networking & Wi-Fi, security camera systems, computer & device support, small-business IT and IT health checks. ${reach}.`,
- body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Everything we <em>fix &amp; install.</em></h1><p class="lead">Six service lines, each with a free written quote before any work starts. Pick one to filter.</p>${cta}</div></section>
+ body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Everything we <em>fix &amp; install.</em></h1><p class="lead">Five service lines, each with a free written quote before any work starts. Pick one to filter.</p>${cta}</div></section>
  <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
  ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><span class="lbl">What we do</span>${chipList(c.now)}</div>`).join("")}
  ${cta}</div></section>`}));
 
 // SERVICE PAGES
-const catFor={"wifi-networking":"wifi","security-cameras":"cameras","computer-help":"computers","structured-cabling":"cabling"};
+const catFor={"wifi-networking":"wifi","security-cameras":"cameras","computer-help":"computers","structured-cabling":"wifi"};
 for(const s of services){
  write(`${s.slug}/index.html`,layout({url:"/"+s.slug+"/",cur:"/"+s.slug+"/",title:s.title,desc:s.desc,noindex:s.hidden,
  schema:s.hidden?null:{"@context":"https://schema.org","@type":"Service","name":s.short,"provider":{"@type":"ProfessionalService","name":C.name,"url":C.url},"areaServed":served},
  body:`<section class="hero"><div class="wrap">${s.hidden?'<div class="note"><strong>HIDDEN PAGE.</strong> Not linked, not in the sitemap, noindex. Do not publish until licensing is confirmed in writing. [LICENSING CONFIRMATION]</div>':""}
- <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p><div class="btns"><a class="btn" href="/contact/#quote">Book a site visit</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
+ <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.parent?`<a href="/${s.parent[0]}/">${s.parent[1]}</a> / `:""}${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p><div class="btns"><a class="btn" href="/contact/#quote">Book a site visit</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
  ${s.notIncluded||s.prepare?`<section><div class="wrap ab-two">${s.notIncluded?`<div><h2>What's not included</h2><ul class="ab-dont">${s.notIncluded.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.prepare?`<div><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div></section>`:""}
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
+ ${services.filter(x=>x.parent&&x.parent[0]===s.slug&&!x.hidden).map(x=>`<section class="soft"><div class="wrap ab-two"><div><span class="eyebrow">Also part of this service</span><h2>${x.nav}</h2></div><div><p>${x.promise}</p><ul class="tick">${x.included.slice(0,4).map(i=>`<li>${i}</li>`).join("")}</ul><p><a class="btn" href="/${x.slug}/">Explore ${x.nav.toLowerCase()}</a></p></div></div></section>`).join("")}
  ${catFor[s.slug]?`<section><div class="wrap"><h2>Everything we cover</h2>${chipList(catalog.find(c=>c.id===catFor[s.slug]).now)}</div></section>`:""}<section class="soft"><div class="wrap"><h2>Typical timeline</h2><p>Many small jobs fit into one visit. Larger jobs take longer. We confirm timing in your quote. ${DEV?'<span class="ph">[CONFIRM TYPICAL TIMELINE]</span>':""}</p>
  <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p></div></section>
  <section><div class="wrap"><h2>Questions</h2>${faqBlock(s.faqs)}${cta}</div></section>`}));
