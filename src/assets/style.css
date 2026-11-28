@@ -647,3 +647,19 @@ body.inner main>section:not(.hero){background-image:radial-gradient(1200px 520px
 .hero.tech::before{content:none}
 /* the fixed dark veil is for the 3D hero only; keep paper sections and demo strips above it */
 body.inner main>section:not(.hero){position:relative;z-index:2}
+
+/* 2026-11-28 header blends into the page: no line, no solid strip, no blur.
+   Dark fade over the landscape; light fade with the original-colour logo over paper sections. */
+header.site,body.inner header.site,header.site.scrolled,body.home header.site:not(.scrolled){background:transparent!important;border-bottom:0!important;box-shadow:none!important;isolation:isolate}
+@media(max-width:639px){header.site{background:transparent!important}}
+header.site::before,header.site::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-26px;z-index:-1;pointer-events:none;transition:opacity .35s ease}
+header.site::before{background:linear-gradient(180deg,rgba(6,20,26,.8) 0%,rgba(6,20,26,.62) 50%,rgba(6,20,26,.22) 80%,rgba(6,20,26,0) 100%)}
+header.site::after{opacity:0;background:linear-gradient(180deg,rgba(246,243,236,.98) 0%,rgba(246,243,236,.95) 60%,rgba(246,243,236,.45) 84%,rgba(246,243,236,0) 100%)}
+header.site.light::before{opacity:0}header.site.light::after{opacity:1}
+/* logo swap */
+.brand .lg-l{display:none}
+header.site.light .brand .lg-d{display:none}header.site.light .brand .lg-l{display:block}
+/* phone and Menu carry their own tint so text stays readable over bright sky */
+header.site .phone,header.site .mbtn{background:rgba(6,20,26,.55)!important;transition:background .3s,color .3s,border-color .3s}
+header.site.light .phone,header.site.light .mbtn{background:rgba(255,253,248,.75)!important;color:#10201f!important;border-color:rgba(16,32,31,.35)!important}
+header.site.light .mbtn:hover{background:#10201f!important;color:#fff!important}

@@ -117,3 +117,13 @@
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 })();
 (function(){var h=document.querySelector('header.site');if(!h)return;var on=false;function f(){var s=scrollY>40;if(s!==on){on=s;h.classList.toggle('scrolled',s)}}addEventListener('scroll',f,{passive:true});f()})();
+/* header blends with what is under it: dark fade over the landscape, light over paper sections */
+(function(){var h=document.querySelector('header.site');if(!h)return;var light=null,raf=0;
+ function lum(c){var m=c.match(/[\d.]+/g);if(!m)return null;var a=m.length>3?+m[3]:1;if(a<.5)return null;
+  var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2])}
+ function check(){raf=0;var y=h.getBoundingClientRect().bottom+2,el=document.elementFromPoint(innerWidth/2,y),isL=false;
+  for(var n=el;n&&n!==document.body;n=n.parentElement){if(n.classList&&(n.classList.contains('hero')||n.classList.contains('stage')||n.id==='world'))break;
+   var L=lum(getComputedStyle(n).backgroundColor);if(L!==null){isL=L>.5;break}}
+  if(isL!==light){light=isL;h.classList.toggle('light',isL)}}
+ function q(){if(!raf)raf=requestAnimationFrame(check)}
+ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);q()})();
