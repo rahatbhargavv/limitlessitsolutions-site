@@ -3,7 +3,7 @@
 | Placeholder | Where used | Status |
 |---|---|---|
 | [NEW DOMAIN] | site.config.mjs (domain, url), canonical links, sitemap, schema, social image links | buy the domain, then set it once in site.config.mjs |
-| Logo choice | docs/logo/preview-triidenx.png | concept 1 (trident) is live; pick 1, 2 or 3 |
+| Logo | docs/logo/preview-triidenx.png | done: owner's hexagon T-knot design, redrawn as vector (docs/logo/gen_triidenx.py) |
 | Name check | before buying the domain | search "Triidenx" in the Ontario Business Registry and the web, then register the name |
 | [BUSINESS HOURS] | footer, FAQ, GBP | real hours; site shows "Call or send a request to arrange a time" until set |
 | Business email | site.config.mjs | an address on the new domain, e.g. info@[NEW DOMAIN] |
