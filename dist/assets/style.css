@@ -615,3 +615,16 @@ html,body{overflow-x:clip}
 @media(max-width:759px){header.site .bar .actions{display:none}.snd{display:none!important}}
 /* keep the performance rule: no live blur over the moving 3D scene; the phone bar uses solid tint */
 .mbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,24,30,.94)!important}
+
+/* performance rule (again): no live blur over the moving 3D scene. The glass look keeps its
+   tint, edge and shadow; only backdrop-filter goes, with slightly denser tints to compensate. */
+header.site,body.inner header.site,nav.main ul,.btn.alt,.btn.ghost,.hero .btn.alt,.phone,
+.stage .tile,.trust li,.stage .plan,.stage .term,.dash,body.inner .hero .wrap>.lead,.snd,.totop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.site,body.inner header.site{background:rgba(7,24,30,.86)}
+header.site.scrolled{background:rgba(7,24,30,.93)}
+body.home header.site:not(.scrolled){background:linear-gradient(180deg,rgba(3,14,20,.45),rgba(3,14,20,0))}
+nav.main ul{background:rgba(7,24,30,.95)!important}
+@media(min-width:1480px){nav.main ul{background:transparent!important}}
+.btn.alt,.btn.ghost,.hero .btn.alt,.phone{background:rgba(7,24,30,.45)}
+.stage .tile,.trust li,.stage .plan.dk,.stage .term,.dash{background:rgba(7,24,30,.84)}
+body.inner .hero .wrap>.lead{background:rgba(6,22,28,.62)}
