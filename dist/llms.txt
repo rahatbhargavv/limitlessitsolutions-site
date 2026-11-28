@@ -9,6 +9,7 @@
 - https://[NEW DOMAIN]/structured-cabling/
 - https://[NEW DOMAIN]/security-cameras/
 - https://[NEW DOMAIN]/computer-help/
+- https://[NEW DOMAIN]/small-business-it/
 - https://[NEW DOMAIN]/support-plans/
 - https://[NEW DOMAIN]/about/
 - https://[NEW DOMAIN]/faq/

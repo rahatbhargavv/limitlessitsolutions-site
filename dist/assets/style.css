@@ -741,3 +741,13 @@ body.inner main>section.mapsec h2 em{color:var(--amber,#ffc15a)}
 /* home service cards: who it's for */
 .tile .for{margin:.1rem 0 .2rem;font:500 .8rem/1.5 var(--jost);letter-spacing:.06em;color:var(--amber,#ffc15a)}
 .stage .tile .for{color:var(--amber,#ffc15a)}
+
+/* 2026-11-28 grouped sub-services (replaces the tag cloud) and the outcome line */
+.grp{display:grid;gap:1rem;margin-top:1.2rem}
+@media(min-width:760px){.grp{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.grp{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.grp .g{background:#FFFDF8;border:1px solid rgba(11,95,88,.16);border-radius:16px;padding:1.3rem 1.3rem 1.1rem;box-shadow:0 1px 2px rgba(16,32,31,.05),0 14px 30px -24px rgba(16,32,31,.35)}
+.grp .g h3{font-size:1.15rem;margin:0 0 .35rem;color:var(--ink)}
+.grp .g p{margin:0 0 .7rem;color:var(--mut);font-size:.95rem;line-height:1.55}
+.grp .g ul.tick{gap:.45rem}.grp .g ul.tick li{font-size:.93rem}
+.hero .outcome{margin:.4rem 0 1.2rem;font:500 .95rem/1.5 var(--jost);letter-spacing:.04em;color:var(--amber,#ffc15a);max-width:44rem;text-shadow:0 1px 3px rgba(2,12,18,.7)}
