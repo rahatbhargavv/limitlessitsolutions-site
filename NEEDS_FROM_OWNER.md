@@ -17,7 +17,7 @@
 | [REVIEWS] | home page | none yet; section hidden |
 | [LICENSING CONFIRMATION] | Cabling page | in writing before publishing |
 | [CONFIRM TYPICAL TIMELINE] | service pages | confirm wording |
-| [CONFIRM QUOTE POLICY] | FAQ | are quotes free? |
+| Quote policy | FAQ, home, contact | done: quotes are free and written |
 | [LAWYER REVIEW], [DATE], [PAYMENT TERMS], [LIABILITY WORDING], [CONFIRM PROCESSOR LOCATION], [CONFIRM RETENTION PERIOD] | Privacy, Terms | lawyer |
 
 ## Decisions to confirm
@@ -29,3 +29,9 @@
 ## Build modes
 - `node build.mjs` builds the public site: placeholder boxes are hidden (legal drafts still show theirs on purpose).
 - `DEV=1 node build.mjs` shows every placeholder in a yellow box so you can find what is missing.
+
+## Service area and wording (2026-11-28)
+- On site across Ontario, remote support across Canada (site.config.mjs: onsiteArea, remoteArea).
+- localSEO is off: page titles do not name a city. Turn it on in site.config.mjs to add
+  " in Toronto, Ontario" to titles if local Google ranking matters more than sounding universal.
+- The Privacy Policy still names Toronto, Ontario as where the business is based (legal page).

@@ -730,3 +730,10 @@ html.mo:not(.ready) .eyebrow.dia.rv.in .ebt{opacity:0}
 .tile .incl li{position:relative;padding-left:1.35rem;font-size:.93rem;line-height:1.45;color:rgba(255,255,255,.86)}
 .tile .incl li::before{content:"";position:absolute;left:0;top:.55em;width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--amber,#ffc15a)}
 @media(min-width:760px){.bento .tile:last-child:nth-child(odd){grid-column:1/-1}}
+/* contact: service area panel */
+.mapsec .areas{display:grid;gap:1rem;margin-top:1.6rem}
+@media(min-width:860px){.mapsec .areas{grid-template-columns:repeat(3,1fr)}}
+.mapsec .areas>div{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1.3rem 1.4rem;background:rgba(255,255,255,.03)}
+.mapsec .areas b{display:block;font:500 .78rem var(--jost);letter-spacing:.2em;text-transform:uppercase;color:var(--amber,#ffc15a);margin-bottom:.5rem}
+.mapsec .areas p{margin:0;color:rgba(255,255,255,.82);line-height:1.6}
+.mapsec h2 em{font-family:var(--serif);font-style:italic;color:var(--amber,#ffc15a)}
