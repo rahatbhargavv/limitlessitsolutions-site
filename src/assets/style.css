@@ -663,3 +663,8 @@ header.site.light .brand .lg-d{display:none}header.site.light .brand .lg-l{displ
 header.site .phone,header.site .mbtn{background:rgba(6,20,26,.55)!important;transition:background .3s,color .3s,border-color .3s}
 header.site.light .phone,header.site.light .mbtn{background:rgba(255,253,248,.75)!important;color:#10201f!important;border-color:rgba(16,32,31,.35)!important}
 header.site.light .mbtn:hover{background:#10201f!important;color:#fff!important}
+
+/* 2026-11-28 bigger header logo: 60px desktop, 52px tablet, 44px phone */
+.brand img{height:60px!important}
+@media(max-width:1023px){.brand img{height:52px!important}}
+@media(max-width:639px){.brand img{height:44px!important}}
