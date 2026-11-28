@@ -645,3 +645,5 @@ body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .ste
 body.inner main>section:not(.hero){background-image:radial-gradient(1200px 520px at 12% 0,rgba(255,250,238,.7),transparent 70%),radial-gradient(900px 480px at 100% 100%,rgba(222,212,190,.35),transparent 70%)!important;background-size:auto!important}
 .dashsec,.mapsec{background-image:radial-gradient(900px 420px at 80% 0,rgba(125,200,180,.10),transparent 65%),linear-gradient(180deg,#0d2228,#0a1c21)!important;background-size:auto!important}
 .hero.tech::before{content:none}
+/* the fixed dark veil is for the 3D hero only; keep paper sections and demo strips above it */
+body.inner main>section:not(.hero){position:relative;z-index:2}
