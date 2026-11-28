@@ -20,7 +20,7 @@ const siteSchema={"@context":"https://schema.org","@graph":[{"@type":"WebSite","
 const crumbs=(url,name)=>{const parts=url.split("/").filter(Boolean);const items=[{"@type":"ListItem","position":1,"name":"Home","item":C.url+"/"}];let acc="";parts.forEach((p,i)=>{acc+="/"+p;const last=i===parts.length-1;items.push({"@type":"ListItem","position":i+2,"name":last?String(name).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"):(p==="blog"?"Guides":p),...(last?{}:{"item":C.url+acc+"/"})})});return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}};
 function layout({url,title,desc,h1,body,noindex,schema,cur}){
   const full=C.url+url;
-  const nav=[["/services/","Services"],...visible.map(s=>["/"+s.slug+"/",s.nav]),["/support-plans/","IT Health Checks"],["/about/","About"],["/faq/","FAQ"],["/contact/","Contact"]];
+  const nav=[["/services/","Services"],...visible.filter(s=>s.menu!==false).map(s=>["/"+s.slug+"/",s.nav]),["/support-plans/","IT Health Checks"],["/about/","About"],["/faq/","FAQ"],["/contact/","Contact"]];
   if(!noindex)pages.push(url);
   return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
@@ -34,7 +34,7 @@ ${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||ti
 <nav class="main" aria-label="Main"><details><summary>Menu</summary><ul>${nav.map(n=>`<li><a href="${n[0]}"${n[0]===cur?' aria-current="page"':""}>${n[1]}</a></li>`).join("")}</ul></details></nav></div></header>
 <main id="main">${body}</main>
 <footer class="site"><div class="wrap"><p class="big">Technology, <em>handled properly.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours,"Call or send a request to arrange a time")}</div>
-<div><strong>Services</strong><br>${visible.map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">IT Health Checks</a></div>
+<div><strong>Services</strong><br>${visible.filter(s=>s.menu!==false).map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">IT Health Checks</a></div>
 <div><strong>Company</strong><br><a href="/about/">About</a><br><a href="/faq/">FAQ</a><br><a href="/blog/">Helpful guides</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div></div>
 <div class="wrap"><p>&copy; ${new Date().getFullYear()} ${C.name}.</p></div></footer>
 <nav class="mbar" aria-label="Quick contact"><a class="btn alt" href="tel:${tel}">Call</a><a class="btn" href="/contact/#quote">Free quote</a></nav>
@@ -59,7 +59,7 @@ const homeBody=fs.readFileSync("src/home.html","utf8").split("{{area}}").join(ar
 write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Small Businesses"+inArea+" | "+C.name,desc:"Professional Wi-Fi, networking, security camera and computer services for homes and small businesses. "+reach+". Free written quote before any work starts.",schema:localBiz,body:homeBody}));
 
 // SERVICES OVERVIEW (filterable catalog)
-write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Small Businesses${inArea} | ${C.name}`,desc:`Networking & Wi-Fi, security camera systems, computer & device support, small-business IT and IT health checks. ${reach}.`,
+write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Small Businesses${inArea} | ${C.name}`,desc:`Network solutions, security camera systems, computer & device support, small-business IT and IT health checks. ${reach}.`,
  body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Our <em>services.</em></h1><p class="lead">Five service lines, each with a free written quote before any work starts. Pick one to filter.</p>${cta}</div></section>
  <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
  ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><div class="grp">${groupCards(c.groups||[])}</div></div>`).join("")}
@@ -118,7 +118,7 @@ write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a 
  <form id="quote-form" novalidate>
   <div id="step1"><p><strong>Step 1 of 2</strong></p>
    <fieldset><legend>Is this for home or business?</legend><div class="choices"><label><input type="radio" name="type" value="Home"> Home</label><label><input type="radio" name="type" value="Business"> Business</label></div><div class="err" id="e-type" role="alert"></div></fieldset>
-   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Wi-Fi"> Wi-Fi</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Cabling & racks"> Cabling &amp; racks</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
+   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Network solutions"> Network solutions (Wi-Fi, cabling)</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
    <fieldset><legend>How urgent is it?</legend><div class="choices"><label><input type="radio" name="urgency" value="Today"> Today</label><label><input type="radio" name="urgency" value="This week"> This week</label><label><input type="radio" name="urgency" value="Planning ahead"> Planning ahead</label></div><div class="err" id="e-urgency" role="alert"></div></fieldset>
    <button type="button" class="btn" id="next">Next</button></div>
   <div id="step2" hidden><p><strong>Step 2 of 2</strong></p>
