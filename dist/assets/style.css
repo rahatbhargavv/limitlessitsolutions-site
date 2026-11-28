@@ -737,3 +737,4 @@ html.mo:not(.ready) .eyebrow.dia.rv.in .ebt{opacity:0}
 .mapsec .areas b{display:block;font:500 .78rem var(--jost);letter-spacing:.2em;text-transform:uppercase;color:var(--amber,#ffc15a);margin-bottom:.5rem}
 .mapsec .areas p{margin:0;color:rgba(255,255,255,.82);line-height:1.6}
 .mapsec h2 em{font-family:var(--serif);font-style:italic;color:var(--amber,#ffc15a)}
+body.inner main>section.mapsec h2 em{color:var(--amber,#ffc15a)}
