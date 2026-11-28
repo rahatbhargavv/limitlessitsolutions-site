@@ -633,3 +633,9 @@ body.inner .hero .wrap>.lead{background:rgba(6,22,28,.62)}
 .brand{display:flex!important;align-items:center;align-self:center}
 .brand img{height:46px!important;width:auto!important;grid-row:auto}
 @media(max-width:420px){.brand img{height:38px!important}}
+
+/* 2026-11-28 services text fix: category boxes became cards but kept zero side padding,
+   so headings and chips sat flush against the left edge. Solid paper cards, no blur. */
+body.inner .cat{padding:1.6rem 1.25rem;margin-bottom:1.2rem;background:#FFFDF8;border:1px solid rgba(11,95,88,.16);box-shadow:0 1px 2px rgba(16,32,31,.05),0 14px 30px -22px rgba(16,32,31,.35)}
+@media(min-width:760px){body.inner .cat{padding:2rem 2rem}}
+body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-cmp,body.inner .ab-dont li,body.inner .cat,body.inner .price{background:#FFFDF8;-webkit-backdrop-filter:none;backdrop-filter:none}
