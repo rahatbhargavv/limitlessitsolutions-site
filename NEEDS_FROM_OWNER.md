@@ -15,7 +15,7 @@
 | [GA4 ID] | site.config.mjs | not now; analytics stays off |
 | [GBP REVIEW LINK] | GBP guide | after profile is verified |
 | [REVIEWS] | home page | none yet; section hidden |
-| [LICENSING CONFIRMATION] | Cabling page | in writing before publishing |
+| Licensing | Structured cabling page | done: owner confirmed 2026-11-28 that no licence is needed for low-voltage data cabling; keep the written confirmation on file |
 | [CONFIRM TYPICAL TIMELINE] | service pages | confirm wording |
 | Quote policy | FAQ, home, contact | done: quotes are free and written |
 | [LAWYER REVIEW], [DATE], [PAYMENT TERMS], [LIABILITY WORDING], [CONFIRM PROCESSOR LOCATION], [CONFIRM RETENTION PERIOD] | Privacy, Terms | lawyer |
