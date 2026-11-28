@@ -72,6 +72,7 @@ for(const s of services){
  body:`<section class="hero"><div class="wrap">${s.hidden?'<div class="note"><strong>HIDDEN PAGE.</strong> Not linked, not in the sitemap, noindex. Do not publish until licensing is confirmed in writing. [LICENSING CONFIRMATION]</div>':""}
  <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${cta}</div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
+ ${s.notIncluded||s.prepare?`<section><div class="wrap ab-two">${s.notIncluded?`<div><h2>What's not included</h2><ul class="ab-dont">${s.notIncluded.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.prepare?`<div><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div></section>`:""}
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
  ${catFor[s.slug]?`<section><div class="wrap"><h2>Everything we cover</h2>${chipList(catalog.find(c=>c.id===catFor[s.slug]).now)}</div></section>`:""}<section class="soft"><div class="wrap"><h2>Typical timeline</h2><p>Many small jobs fit into one visit. Larger jobs take longer. We confirm timing in your quote. ${DEV?'<span class="ph">[CONFIRM TYPICAL TIMELINE]</span>':""}</p>
  <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p></div></section>

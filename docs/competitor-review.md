@@ -41,7 +41,7 @@ A = can be built into the site now. B = needs a real fact or action from the own
 | 6 | No insurance or guarantee shown | Total Security: "licensed and insured"; HomeStars guarantees up to $10,000 | Get liability insurance; add a workmanship guarantee we can honour, e.g. "If it is not working as quoted, we come back free within 30 days" | B | Medium |
 | 7 | No booking option | Nerds On Site: "Book online appointment" on every page | Add a booking link (Cal.com or Google Calendar is free) to the header and contact page | B (calendar), then A | Small |
 | 8 | No proof of past work | Reviews mention jobs; Fusion shows client results | After each job, take your own before/after photos (with permission); add a "Recent work" strip | B, then A | Medium |
-| 9 | No "what's not included / how to prepare" | Geek Squad lists both on every service | Add these two short lists to each service page | **A** | Small |
+| 9 | No "what's not included / how to prepare" | Geek Squad lists both on every service | **Done 2026-11-28**: both lists added to each service page | **A** | Small |
 | 10 | No real people on the site | Nerds and Total Security show named staff and owner replies | Add an owner photo and name on About, and sign review replies personally | B | Small |
 
 ## 4. Where we are ahead (keep these)
