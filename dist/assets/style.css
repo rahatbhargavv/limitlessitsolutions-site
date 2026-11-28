@@ -613,3 +613,5 @@ html,body{overflow-x:clip}
 @media(max-width:480px){.btns .btn{max-width:100%;white-space:normal;text-align:center}}
 /* phones: the bottom bar carries Call / Get a Quote, so the header stays one slim row */
 @media(max-width:759px){header.site .bar .actions{display:none}.snd{display:none!important}}
+/* keep the performance rule: no live blur over the moving 3D scene; the phone bar uses solid tint */
+.mbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,24,30,.94)!important}
