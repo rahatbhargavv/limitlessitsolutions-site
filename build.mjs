@@ -48,7 +48,7 @@ const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","n
 // HOME
 const total=catalog.reduce((n,c)=>n+c.now.length,0);
 const chipList=(arr,cls="")=>'<ul class="chips '+cls+'">'+arr.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
-const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p>'+chipList(c.now.slice(0,6))+'<a class="go" href="/services/#'+c.id+'">All '+c.now.length+' <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
+const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p><ul class="incl">'+(c.incl||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="go" href="'+(c.page!=="contact"?'/'+c.page+'/':'/services/#'+c.id)+'">Learn more <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
 const pcChips=chipList(catalog.find(c=>c.id==="computers").now.slice(0,10));
 const revHtml=C.reviews.length?'<section class="stage"><div class="wrap"><h2 class="h-thin">What customers say</h2><div class="grid">'+C.reviews.map(r=>'<blockquote class="card">&ldquo;'+esc(r.quote)+'&rdquo;<br><strong>'+esc(r.name)+'</strong></blockquote>').join("")+'</div></div></section>':"";
 const homeBody=fs.readFileSync("src/home.html","utf8").split("{{area}}").join(area).split("{{city}}").join(esc(C.city)).split("{{radius}}").join(String(C.radiusKm)).split("{{tel}}").join(tel).split("{{phone}}").join(phoneHtml).split("{{total}}").join(String(total)).split("{{bento}}").join(bento).split("{{pcchips}}").join(pcChips).split("{{reviews}}").join(revHtml);
@@ -56,10 +56,9 @@ write("index.html",layout({url:"/",cur:"/",title:"IT Help for Homes & Small Busi
 
 // SERVICES OVERVIEW (filterable catalog)
 write("services/index.html",layout({url:"/services/",cur:"/services/",title:`All IT Services for Homes & Small Businesses | ${area}`,desc:`Every service we offer in ${area}: Wi-Fi and networking, security cameras, computers, home tech and small-business IT.`,
- body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Everything we <em>fix &amp; install.</em></h1><p class="lead">Pick an area to filter. Items marked <strong>Coming soon</strong> are on the way and not yet available.</p>${cta}</div></section>
+ body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Everything we <em>fix &amp; install.</em></h1><p class="lead">Five service lines, each with a free written quote before any work starts. Pick one to filter.</p>${cta}</div></section>
  <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
- ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">Learn more &rarr;</a>`:""}</p></div><span class="lbl">Available now</span>${chipList(c.now)}${c.soon.length?`<span class="lbl">Coming soon</span>${chipList(c.soon,"soon")}`:""}</div>`).join("")}
- <div class="cat"><div class="cat-head"><span class="no">+</span><h2>On the roadmap</h2><p>Not offered yet. Ask if you are interested.</p></div>${chipList(roadmap,"soon")}</div>
+ ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">Learn more &rarr;</a>`:""}</p></div><span class="lbl">What we do</span>${chipList(c.now)}</div>`).join("")}
  ${cta}</div></section>`}));
 
 // SERVICE PAGES
@@ -80,7 +79,7 @@ for(const s of services){
 write("support-plans/index.html",layout({url:"/support-plans/",cur:"/support-plans/",title:`Annual Tech Checkup | ${area} | ${C.name}`,desc:`An annual flat-fee Tech Checkup visit for your home or small business in ${area}.`,
  body:`<section><div class="wrap"><h1>Annual Tech Checkup</h1><p class="lead">One yearly visit to keep your Wi-Fi, computers and cameras in good shape.</p>
  <div class="note">Scope and price: ${ph(C.checkup,"ask us for current details.")}</div>
- <h2>Monthly support plans</h2><p>Coming soon. Ask us if you are interested.</p>${cta}</div></section>`}));
+ <h2>Ongoing support</h2><p>Need regular help rather than a yearly visit? Ask us about ongoing support for your home or business.</p>${cta}</div></section>`}));
 
 // ABOUT
 const abFacts=[["5+","years of hands-on field experience"],["1","person accountable, from quote to clean-up"],["4","skill areas: fibre and internet, Wi-Fi, cameras, computers"],["0","invented reviews. Ours appear when real customers write them"]];

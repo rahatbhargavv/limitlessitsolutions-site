@@ -725,3 +725,8 @@ html.mo:not(.ready) .eyebrow.dia.rv.in .ebt{opacity:0}
 .dt-led{width:clamp(3px,.28vw,5px);height:clamp(3px,.28vw,5px)}
 /* cameras: text sits on the right, over the bright camera body, so its scrim moves right and darkens */
 .s-cams .wrap::before{background:radial-gradient(ellipse 55% 75% at 78% 50%,rgba(3,14,20,.72),rgba(3,14,20,0) 75%)!important}
+/* home service cards: short what's-included list */
+.tile .incl{list-style:none;margin:.4rem 0 1rem;padding:0;display:grid;gap:.42rem}
+.tile .incl li{position:relative;padding-left:1.35rem;font-size:.93rem;line-height:1.45;color:rgba(255,255,255,.86)}
+.tile .incl li::before{content:"";position:absolute;left:0;top:.55em;width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--amber,#ffc15a)}
+@media(min-width:760px){.bento .tile:last-child:nth-child(odd){grid-column:1/-1}}
