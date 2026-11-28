@@ -5,7 +5,10 @@ export default {
   url: "https://[NEW DOMAIN]",     // full https address once the domain is bought,
   city: "Toronto",
   region: "Ontario",
-  radiusKm: 60,
+  radiusKm: 60,                 // kept for schema only; public copy uses the service area lines below
+  onsiteArea: "Ontario",        // where we do on-site visits
+  remoteArea: "Canada",         // where we offer remote support ("" = no remote support)
+  localSEO: false,              // true = add " in Toronto, Ontario" to page titles (better local ranking, less "universal")
   phone: "437-974-1444",          // e.g. "416-555-0123"  (digits and dashes)
   email: "rahat.bhargav19@outlook.com",
   hours: "[BUSINESS HOURS]",   // e.g. "Mon to Sat, 8am to 8pm",
