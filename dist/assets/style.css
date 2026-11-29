@@ -818,3 +818,13 @@ html.mnu-open .dt{animation-play-state:paused}
 .chap i{width:1px;height:46px}
 .chap.sw b,.chap.sw span{transform:translateX(-6px)}
 }
+
+/* Wi-Fi demo card: it now sits on dark glass, so its text and buttons switch to light colours */
+.stage .plan:not(.dk){color:#fff}
+.stage .plan:not(.dk) .eyebrow{color:var(--aqua)!important}
+.stage .plan:not(.dk) .read{color:#fff}
+.stage .plan:not(.dk) .fine{color:rgba(255,255,255,.75)}
+.stage .plan:not(.dk) .chipbtn{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
+.stage .plan:not(.dk) .chipbtn:hover{background:rgba(255,255,255,.14)}
+.stage .plan:not(.dk) .chipbtn[aria-pressed=true]{background:var(--aqua);color:#06222a;border-color:var(--aqua)}
+.stage .plan:not(.dk) .chipbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
