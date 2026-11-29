@@ -24,7 +24,7 @@ var SCENES={
 var HOME_MAP={top:'city',manifesto:'city',services:'rack',wifi:'rack',cameras:'cam',computers:'desk',process:'rack',cta:'night'};
 function pageScene(){var p=location.pathname;
   if(/wifi|network/.test(p))return 'rack';if(/camera|security/.test(p))return 'cam';
-  if(/cabl/.test(p))return 'rack';if(/small-business/.test(p))return 'desk';if(/computer|support|checkup/.test(p))return 'desk';if(/contact|faq|blog/.test(p))return 'night';return 'city'}
+  if(/cabl/.test(p))return 'rack';if(/business-it/.test(p))return 'desk';if(/computer|support|checkup/.test(p))return 'desk';if(/contact|faq|blog/.test(p))return 'night';return 'city'}
 
 /* ---------- DOM ---------- */
 var host=D.createElement('div');host.className='scenes';host.setAttribute('aria-hidden','true');

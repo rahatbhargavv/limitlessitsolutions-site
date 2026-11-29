@@ -810,3 +810,11 @@ footer.site strong{color:#fff}
 .mnu-foot a{color:rgba(255,255,255,.75)!important}.mnu-foot a:hover{color:#fff!important}
 html.mnu-open .scenes .scn-art{animation-play-state:paused}
 html.mnu-open .dt{animation-play-state:paused}
+
+/* 2026-11-29 chapter marker lives in the left gutter (vertical), never over the content column */
+.chap{display:none!important}
+@media(min-width:1400px){
+.chap{display:flex!important;left:calc((100vw - 1240px)/4 - .45rem);bottom:2.2rem;writing-mode:vertical-rl;transform:rotate(180deg);gap:.7rem}
+.chap i{width:1px;height:46px}
+.chap.sw b,.chap.sw span{transform:translateX(-6px)}
+}

@@ -1,6 +1,6 @@
 # Triidenx IT Solutions
 
-> IT services for homes and small businesses (On site across Ontario · Remote support across Canada): Wi-Fi and network setup, security cameras, computer help and tech checkups. Honest quotes, plain language.
+> IT services for homes and businesses (On site across Ontario · Remote support across Canada): Wi-Fi and network setup, security cameras, computer help and tech checkups. Honest quotes, plain language.
 
 ## Pages
 - https://[NEW DOMAIN]/
@@ -9,7 +9,7 @@
 - https://[NEW DOMAIN]/structured-cabling/
 - https://[NEW DOMAIN]/security-cameras/
 - https://[NEW DOMAIN]/computer-help/
-- https://[NEW DOMAIN]/small-business-it/
+- https://[NEW DOMAIN]/business-it/
 - https://[NEW DOMAIN]/support-plans/
 - https://[NEW DOMAIN]/about/
 - https://[NEW DOMAIN]/faq/
