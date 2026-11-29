@@ -829,20 +829,7 @@ html.mnu-open .dt{animation-play-state:paused}
 .stage .plan:not(.dk) .chipbtn[aria-pressed=true]{background:var(--aqua);color:#06222a;border-color:var(--aqua)}
 .stage .plan:not(.dk) .chipbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
-/* audit pass: service chooser, slim service list, mobile tap targets and readable small text */
-.chooser{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1rem 0 2.5rem}
-.choose{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:56px;padding:1rem 1.2rem;border-radius:16px;border:1px solid rgba(11,95,88,.25);background:var(--g-light,#fffdf8);font-weight:600;text-decoration:none;color:var(--ink)!important}
-.choose:hover{border-color:#0b8f80}
-.cat .subs{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.cat .subs li{padding:.8rem 1rem;border-radius:14px;background:var(--g-light,#fffdf8);border:1px solid rgba(11,95,88,.12);color:var(--mut)}
-.cat .subs strong{display:block;color:var(--ink)}
+/* audit pass: mobile tap targets and readable small text */
 .chipbtn{min-height:44px}
 footer.site .cols a{display:inline-block;padding:.55rem 0}
 .tile .for,.fine,.stage .fine{font-size:.9rem}
-
-/* chooser + service sub-lists on the dark glass inner pages */
-body.inner .choose{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff!important}
-body.inner .choose:hover{border-color:var(--amber);background:rgba(255,255,255,.12)}
-body.inner .choose .arr{color:var(--amber)}
-body.inner .cat .subs li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
-body.inner .cat .subs strong{color:#fff}

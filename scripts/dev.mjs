@@ -38,12 +38,26 @@ function build(reason) {
   });
 }
 
+// macOS can report a watch event when a file is only read (every build reads these files),
+// so rebuild only when a file's modified time really changed.
+const mtimes = new Map();
+const mtime = f => { try { return fs.statSync(f).mtimeMs; } catch { return -1; } };
+function changed(f) { const m = mtime(f), prev = mtimes.get(f); mtimes.set(f, m); return prev === undefined ? true : m !== prev; }
+function seed(f) {
+  const st = fs.statSync(f);
+  if (st.isDirectory()) for (const e of fs.readdirSync(f)) seed(path.join(f, e)); else mtimes.set(f, st.mtimeMs);
+}
+
 for (const w of WATCH) {
   const full = path.join(ROOT, w);
   if (!fs.existsSync(full)) continue;
-  fs.watch(full, { recursive: fs.statSync(full).isDirectory() }, (_e, file) => {
+  seed(full);
+  const isDir = fs.statSync(full).isDirectory();
+  fs.watch(full, { recursive: isDir }, (_e, file) => {
+    const target = isDir && file ? path.join(full, file) : full;
+    if (!changed(target)) return;
     clearTimeout(timer);
-    timer = setTimeout(() => build(path.join(w, file || "")), 150);
+    timer = setTimeout(() => build(path.relative(ROOT, target)), 150);
   });
 }
 
