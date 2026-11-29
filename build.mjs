@@ -20,7 +20,7 @@ const siteSchema={"@context":"https://schema.org","@graph":[{"@type":"WebSite","
 const crumbs=(url,name)=>{const parts=url.split("/").filter(Boolean);const items=[{"@type":"ListItem","position":1,"name":"Home","item":C.url+"/"}];let acc="";parts.forEach((p,i)=>{acc+="/"+p;const last=i===parts.length-1;items.push({"@type":"ListItem","position":i+2,"name":last?String(name).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"):(p==="blog"?"Guides":p),...(last?{}:{"item":C.url+acc+"/"})})});return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}};
 function layout({url,title,desc,h1,body,noindex,schema,cur}){
   const full=C.url+url;
-  const nav=[["/services/","Services"],...visible.filter(s=>s.menu!==false).map(s=>["/"+s.slug+"/",s.nav]),["/support-plans/","IT Health Checks"],["/about/","About"],["/faq/","FAQ"],["/contact/","Contact"]];
+  const nav=[["/services/","Services"],...visible.filter(s=>s.menu!==false).map(s=>["/"+s.slug+"/",s.nav]),["/support-plans/","Tech Checkup"],["/about/","About"],["/faq/","FAQ"],["/contact/","Contact"]];
   if(!noindex)pages.push(url);
   return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
@@ -34,7 +34,7 @@ ${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||ti
 <nav class="main" aria-label="Main"><details><summary>Menu</summary><ul>${nav.map(n=>`<li><a href="${n[0]}"${n[0]===cur?' aria-current="page"':""}>${n[1]}</a></li>`).join("")}</ul></details></nav></div></header>
 <main id="main">${body}</main>
 <footer class="site"><div class="wrap"><p class="big">Technology, <em>handled properly.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a><br>Hours: ${ph(C.hours,"Call or send a request to arrange a time")}</div>
-<div><strong>Services</strong><br>${visible.filter(s=>s.menu!==false).map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">IT Health Checks</a></div>
+<div><strong>Services</strong><br>${visible.filter(s=>s.menu!==false).map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">Tech Checkup</a></div>
 <div><strong>Company</strong><br><a href="/about/">About</a><br><a href="/faq/">FAQ</a><br><a href="/blog/">Helpful guides</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div></div>
 <div class="wrap"><p>&copy; ${new Date().getFullYear()} ${C.name}.</p></div></footer>
 <nav class="mbar" aria-label="Quick contact"><a class="btn alt" href="tel:${tel}">Call</a><a class="btn" href="/contact/#quote">Free quote</a></nav>
@@ -42,7 +42,7 @@ ${C.ga4Id?'<div id="cookie" class="cookie" role="dialog" aria-label="Cookie noti
 <script>window.SITE=${JSON.stringify({ga4Id:C.ga4Id,web3formsKey:C.web3formsKey,responseTime:C.responseTime,phone:C.phone,phoneTel:tel,email:C.email})};</script><script src="/assets/site.js" defer></script><script src="/assets/motion.js" defer></script><button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Toggle ambient sound"><i></i></button><script src="/assets/fx.js" defer></script><script src="/assets/scenes.js" defer></script><script src="/assets/dash.js" defer></script></body></html>`;
 }
 const faqBlock=f=>f.map(([q,a])=>`<details class="faq"><summary>${md(q)}</summary><p>${md(a)}</p></details>`).join("");
-const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Request a free quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
+const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Get a free quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
 const svcSchema=visible.map(s=>({"@type":"Service","name":s.short,"areaServed":served}));
 const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","name":C.name,"url":C.url,"email":C.email,...(isPh(C.phone)?{}:{"telephone":"+1"+C.phone.replace(/\D/g,"")}),
  "areaServed":served,"description":"Wi-Fi and network setup, security camera installation, and computer help for homes and businesses.",
@@ -52,17 +52,17 @@ const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","n
 const total=catalog.reduce((n,c)=>n+c.now.length,0);
 const chipList=(arr,cls="")=>'<ul class="chips '+cls+'">'+arr.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
 const groupCards=g=>g.map(x=>`<div class="g"><h3>${x[0]}</h3><p>${x[1]}</p><ul class="tick">${x[2].map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
-const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p>'+(c.for?'<p class="for">'+c.for+'</p>':'')+'<ul class="incl">'+(c.incl||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="go" href="'+(c.page!=="contact"?'/'+c.page+'/':'/services/#'+c.id)+'">'+(c.go||'Explore')+' <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
+const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class="no">0'+(i+1)+'</span><h3>'+c.title+'</h3><p>'+c.blurb+'</p>'+'<a class="go" href="'+(c.page!=="contact"?'/'+c.page+'/':'/services/#'+c.id)+'">'+(c.go||'Explore')+' <i class="arr" aria-hidden="true">&rarr;</i></a></article>').join("");
 const pcChips=chipList(catalog.find(c=>c.id==="computers").groups.map(g=>g[0]));
 const revHtml=C.reviews.length?'<section class="stage"><div class="wrap"><h2 class="h-thin">What customers say</h2><div class="grid">'+C.reviews.map(r=>'<blockquote class="card">&ldquo;'+esc(r.quote)+'&rdquo;<br><strong>'+esc(r.name)+'</strong></blockquote>').join("")+'</div></div></section>':"";
 const homeBody=fs.readFileSync("src/home.html","utf8").split("{{area}}").join(area).split("{{city}}").join(esc(C.city)).split("{{radius}}").join(String(C.radiusKm)).split("{{tel}}").join(tel).split("{{phone}}").join(phoneHtml).split("{{total}}").join(String(total)).split("{{bento}}").join(bento).split("{{pcchips}}").join(pcChips).split("{{reviews}}").join(revHtml);
 write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Businesses"+inArea+" | "+C.name,desc:"Professional Wi-Fi, networking, security camera and computer services for homes and businesses. "+reach+". Free written quote before any work starts.",schema:localBiz,body:homeBody}));
 
 // SERVICES OVERVIEW (filterable catalog)
-write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Businesses${inArea} | ${C.name}`,desc:`Network solutions, security camera systems, computer & device support, business IT services and IT health checks. ${reach}.`,
- body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Our <em>services.</em></h1><p class="lead">Five service lines for homes and businesses. From single homes to multi-site businesses, we scope every project before we quote it. Pick a service to filter.</p>${cta}</div></section>
- <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
- ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><div class="grp">${groupCards(c.groups||[])}</div></div>`).join("")}
+write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Businesses${inArea} | ${C.name}`,desc:`Wi-Fi and network installation, network cabling, security camera installation, computer repair and setup, business IT support and Tech Checkups, ${reach}.`,
+ body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Our <em>services.</em></h1><p class="lead">IT services for homes and businesses across Ontario. Every job starts with a free, itemized written quote.</p>${cta}</div></section>
+ <section style="padding-top:2rem"><div class="wrap"><span class="eyebrow">Not sure where to start?</span><h2>What do you need help with?</h2><div class="chooser">${[["My Wi-Fi is slow or patchy","/wifi-networking/"],["I want security cameras","/security-cameras/"],["My computer is slow or broken","/computer-help/"],["I run a business","/business-it/"]].map(c=>`<a class="choose" href="${c[1]}">${c[0]} <i class="arr" aria-hidden="true">&rarr;</i></a>`).join("")}</div>
+ ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><ul class="subs">${(c.groups||[]).map(g=>`<li><strong>${g[0]}</strong> ${g[1]}</li>`).join("")}</ul></div>`).join("")}
  ${cta}</div></section>`}));
 
 // SERVICE PAGES
@@ -71,31 +71,31 @@ for(const s of services){
  write(`${s.slug}/index.html`,layout({url:"/"+s.slug+"/",cur:"/"+s.slug+"/",title:s.title,desc:s.desc,noindex:s.hidden,
  schema:s.hidden?null:{"@context":"https://schema.org","@type":"Service","name":s.short,"provider":{"@type":"ProfessionalService","name":C.name,"url":C.url},"areaServed":served},
  body:`<section class="hero"><div class="wrap">${s.hidden?'<div class="note"><strong>HIDDEN PAGE.</strong> Not linked, not in the sitemap, noindex. Do not publish until licensing is confirmed in writing. [LICENSING CONFIRMATION]</div>':""}
- <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.parent?`<a href="/${s.parent[0]}/">${s.parent[1]}</a> / `:""}${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${s.outcome?`<p class="outcome">${s.outcome}</p>`:""}<div class="btns"><a class="btn" href="/contact/#quote">Book a site visit</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
+ <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.parent?`<a href="/${s.parent[0]}/">${s.parent[1]}</a> / `:""}${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${s.outcome?`<p class="outcome">${s.outcome}</p>`:""}<div class="btns"><a class="btn" href="/contact/#quote">${["wifi-networking","structured-cabling","security-cameras"].includes(s.slug)?"Book a site visit":"Get a free quote"}</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
  ${s.notIncluded||s.prepare?`<section><div class="wrap ab-two">${s.notIncluded?`<div><h2>What's not included</h2><ul class="ab-dont">${s.notIncluded.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.prepare?`<div><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div></section>`:""}
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
- ${services.filter(x=>x.parent&&x.parent[0]===s.slug&&!x.hidden).map(x=>`<section class="soft"><div class="wrap ab-two"><div><span class="eyebrow">Also part of this service</span><h2>${x.nav}</h2></div><div><p>${x.promise}</p><ul class="tick">${x.included.slice(0,4).map(i=>`<li>${i}</li>`).join("")}</ul><p><a class="btn" href="/${x.slug}/">Explore ${x.nav.toLowerCase()}</a></p></div></div></section>`).join("")}
- ${(()=>{const g=s.groups||(catFor[s.slug]&&s.slug!=="structured-cabling"?catalog.find(c=>c.id===catFor[s.slug]).groups:null);return g?`<section><div class="wrap"><span class="eyebrow">What we cover</span><h2>${s.nav} services</h2><div class="grp">${groupCards(g)}</div></div></section>`:""})()}<section class="soft"><div class="wrap"><h2>Typical timeline</h2><p>Many small jobs fit into one visit. Larger jobs take longer. We confirm timing in your quote. ${DEV?'<span class="ph">[CONFIRM TYPICAL TIMELINE]</span>':""}</p>
- <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p></div></section>
+ ${services.filter(x=>x.parent&&x.parent[0]===s.slug&&!x.hidden).map(x=>`<section class="soft"><div class="wrap ab-two"><div><span class="eyebrow">Also part of this service</span><h2>${x.nav}</h2></div><div><p>${x.promise}</p><p><a class="btn" href="/${x.slug}/">See ${x.nav.toLowerCase()}</a></p></div></div></section>`).join("")}
+ <section class="soft"><div class="wrap"><h2>What does it cost?</h2><p>Every job gets a free, itemized written quote before any work starts, so you know the cost upfront.</p><h2>Timing</h2><p>We confirm the schedule in your written quote and keep you updated until handover.</p>
+ <h2>After the job</h2><p>Every installation is tested, documented and walked through with you, and we stay available for follow-up support.</p></div></section>
  <section><div class="wrap"><h2>Questions</h2>${faqBlock(s.faqs)}${cta}</div></section>`}));
 }
 
 // SUPPORT PLANS
-write("support-plans/index.html",layout({url:"/support-plans/",cur:"/support-plans/",title:`IT Health Checks${inArea} | ${C.name}`,desc:`A yearly IT health check for your home or business: updates, backups, security, Wi-Fi and cameras. ${reach}.`,
- body:`<section><div class="wrap"><h1>IT Health Checks</h1><p class="lead">One visit a year to keep your network, computers and cameras secure, backed up and working.</p>
- <div class="note">Scope and price: ${ph(C.checkup,"ask us for current details.")}</div>
+write("support-plans/index.html",layout({url:"/support-plans/",cur:"/support-plans/",title:`Annual Tech Checkup in Ontario | ${C.name}`,desc:`A yearly Tech Checkup for your home or business: updates, backups, security, Wi-Fi and cameras. ${reach}.`,
+ body:`<section><div class="wrap"><h1>Annual Tech Checkup</h1><p class="lead">One visit a year to keep your network, computers and cameras secure, backed up and working.</p>
+ <p>Every checkup is quoted in writing before the visit, and you get a clear written report of what we found.</p>
  <h2>Ongoing support</h2><p>Need regular help rather than a yearly visit? Ask us about ongoing support for your home or business.</p>${cta}</div></section>`}));
 
 // ABOUT
-const abFacts=[["5+","years in the field"],["Free","written quote before any work starts"],["4","core disciplines: networks and cabling, Wi-Fi, security cameras, computers"],["2",`ways to engage: on site across ${C.onsiteArea}, remote across ${C.remoteArea}`]];
+const abFacts=[["5+","years in the field"],["Free","written quote before any work starts"],["4","services: Wi-Fi and networks, network cabling, security cameras, computers"],["2",`ways to work with us: on site across ${C.onsiteArea} or remote across ${C.remoteArea}`]];
 const abCmp=[["Explaining things","Jargon and acronyms","Plain language, and we show you how it works"],["Price","A surprise at the end","A written quote before any work starts"],["Who you deal with","Passed between departments","A dedicated project lead from quote to handover"],["Cables and mounting","Left wherever they fit","Hidden where possible, tidy and labelled"],["After the job","You are on your own","A walkthrough, full documentation and follow-up support"],["Advice","Pushed toward the biggest option","Told honestly when a fix is not worth the money"]];
-const abDont=["<strong>Mains electrical work.</strong> Outlets, panels and 120V wiring belong to a licensed electrician.","<strong>Round-the-clock emergency cover.</strong> We commit only to response times we can meet, and we state them in your quote.","<strong>Invented reviews, badges or partner logos.</strong> If it is on this site, it is real.","<strong>Selling gear you do not need.</strong> If your current equipment can do the job, we will say so."];
+const abDont=["<strong>Round-the-clock emergency cover.</strong> We commit only to response times we can meet, and we state them in your quote.","<strong>Invented reviews, badges or partner logos.</strong> If it is on this site, it is real.","<strong>Selling gear you do not need.</strong> If your current equipment can do the job, we will say so."];
 write("about/index.html",layout({url:"/about/",cur:"/about/",title:`About ${C.name} | IT Services for Homes & Businesses`,desc:`${C.name} provides IT services for homes and businesses, backed by 5+ years in the field. On site across ${C.onsiteArea}, remote support across ${C.remoteArea}.`,
  schema:{"@context":"https://schema.org","@type":"AboutPage","name":`About ${C.name}`,"url":C.url+"/about/","mainEntity":{"@type":"ProfessionalService","name":C.name,"url":C.url,"areaServed":served}},
- body:`<section class="hero"><div class="wrap"><span class="eyebrow">About us</span><h1>Serious about the work. <em>Clear about the price.</em></h1><p class="lead">${C.name} delivers IT services for homes and businesses: networks and structured cabling, Wi-Fi, security camera systems and computer support, built on 5+ years in the field. On site across ${C.onsiteArea}, with remote support across ${C.remoteArea}.</p>${cta}</div></section>
- <section><div class="wrap ab-two"><div><span class="eyebrow">Our approach</span><h2>Scoped properly. <em>Delivered to standard.</em></h2></div>
- <div><p>Every engagement starts with understanding the site, the people who use it and what has to work on day one. From single homes to multi-site businesses, we scope every project before we quote it, and we take on work that fits our scope.</p><p>You get a dedicated project lead, a written quote with clear priorities, and installations that are tested, documented and handed over properly. The standard is the same whatever the size of the project.</p></div></div></section>
+ body:`<section class="hero"><div class="wrap"><span class="eyebrow">About us</span><h1>Serious about the work. <em>Clear about the price.</em></h1><p class="lead">${C.name} delivers IT services for homes and businesses: Wi-Fi and networks, network cabling, security cameras and computer support, built on 5+ years in the field. On site across ${C.onsiteArea}, with remote support across ${C.remoteArea}.</p>${cta}</div></section>
+ <section><div class="wrap ab-two"><div><span class="eyebrow">Our approach</span><h2>Planned first. Installed right. <em>Documented at handover.</em></h2></div>
+ <div><p>Every job starts with a site visit or call to understand the space, the people who use it and what has to work on day one. From a single home to a busy office, we plan the work before we quote it.</p><p>You get a dedicated project lead, a written quote with clear priorities, and installations that are tested, documented and handed over properly. The standard is the same whatever the size of the project.</p></div></div></section>
  <section class="soft"><div class="wrap"><span class="eyebrow">At a glance</span><ul class="ab-facts">${abFacts.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div></section>
  <section><div class="wrap"><span class="eyebrow">How we work</span><h2>What you may be used to, and <em>what we do instead.</em></h2>
  <div class="ab-cmp" role="table" aria-label="How we work compared with common frustrations"><div class="ab-row ab-head" role="row"><span role="columnheader"></span><span role="columnheader">What you may be used to</span><span role="columnheader">With ${C.name}</span></div>
@@ -113,12 +113,12 @@ write("faq/index.html",layout({url:"/faq/",cur:"/faq/",title:`FAQ${inArea} | ${C
 
 // CONTACT
 write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a Free Quote${inArea} | ${C.name}`,desc:`Request a free written quote for IT services. ${reach}. Takes about a minute.`,
- body:`<section class="hero"><div class="wrap"><h1>Request a free quote</h1><p class="lead">Two quick steps. Prefer to talk? Call <a href="tel:${tel}">${phoneHtml}</a> or email <a href="mailto:${C.email}">${C.email}</a>.</p>
+ body:`<section class="hero"><div class="wrap"><h1>Get a free quote</h1><p class="lead">Two quick steps. Prefer to talk? Call <a href="tel:${tel}">${phoneHtml}</a> or email <a href="mailto:${C.email}">${C.email}</a>.</p>
 </div></section><section><div class="wrap"><div id="quote"><div id="result" hidden tabindex="-1"></div>
  <form id="quote-form" novalidate>
   <div id="step1"><p><strong>Step 1 of 2</strong></p>
    <fieldset><legend>Is this for home or business?</legend><div class="choices"><label><input type="radio" name="type" value="Home"> Home</label><label><input type="radio" name="type" value="Business"> Business</label></div><div class="err" id="e-type" role="alert"></div></fieldset>
-   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Network solutions"> Network solutions (Wi-Fi, cabling)</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
+   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Wi-Fi and networks"> Wi-Fi, networks or cabling</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
    <fieldset><legend>How urgent is it?</legend><div class="choices"><label><input type="radio" name="urgency" value="Today"> Today</label><label><input type="radio" name="urgency" value="This week"> This week</label><label><input type="radio" name="urgency" value="Planning ahead"> Planning ahead</label></div><div class="err" id="e-urgency" role="alert"></div></fieldset>
    <button type="button" class="btn" id="next">Next</button></div>
   <div id="step2" hidden><p><strong>Step 2 of 2</strong></p>
@@ -149,7 +149,7 @@ write("privacy/index.html",layout({url:"/privacy/",title:`Privacy Policy (Draft)
 write("terms/index.html",layout({url:"/terms/",title:`Terms of Service (Draft) | ${C.name}`,desc:`Terms for using this site and ${C.name} services.`,
  body:`<section><div class="wrap post"><h1>Terms of Service</h1>${draft}<p>Last updated: [DATE]</p>
  <h2>Quotes</h2><p>Quotes are estimates based on information you give us. We confirm the price and scope with you before work begins.</p>
- <h2>Warranty</h2><p>${ph(C.warranty,"Ask us about the warranty for your job; we confirm it in writing with your quote.")}</p>
+ <h2>After the job</h2><p>Every installation is tested, documented and walked through with you, and we stay available for follow-up support.</p>
  <h2>Your data</h2><p>Please back up important files. We take care with your data but cannot guarantee against loss. [LAWYER REVIEW]</p>
  <h2>Payment</h2><p>[PAYMENT TERMS]</p><h2>Liability</h2><p>[LIABILITY WORDING]</p><h2>Governing law</h2><p>Ontario, Canada. [LAWYER REVIEW]</p></div></section>`}));
 

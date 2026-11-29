@@ -45,7 +45,7 @@ function lines(el){
   }
 }
 function relines(){splits.forEach(function(el){if(!el.classList.contains('in'))lines(el)})}
-if(!reduce){
+if(!reduce&&W.innerWidth>=760){
   var heads=D.querySelectorAll('.title,.h-thin,.thin,body.inner .hero h1');
   var own=[];
   [].forEach.call(heads,function(h){split(h);if(!h.classList.contains('rv'))own.push(h)});
