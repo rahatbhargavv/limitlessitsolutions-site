@@ -35,3 +35,14 @@
 - localSEO is off: page titles do not name a city. Turn it on in site.config.mjs to add
   " in Toronto, Ontario" to titles if local Google ranking matters more than sounding universal.
 - The Privacy Policy still names Toronto, Ontario as where the business is based (legal page).
+
+## Website assistant: facts it cannot give yet (2026-11-30)
+The "Ask" assistant answers only from approved text. For these it currently says "confirmed in your written quote"
+or "call us". Give us the real answer and we add it to `assistant/qa-source.mjs`:
+- Payment methods (card, e-transfer, cash, invoices for businesses) and whether HST is shown on quotes.
+- Business hours, and whether you work evenings, weekends or holidays.
+- Whether customers can text 437-974-1444, and which languages you can help in.
+- Whether there is ever a fee for a site visit or a diagnostic (quotes are free).
+- Warranty terms you are happy to publish, if any.
+- Social media accounts, if you want them listed.
+- Whether you remove old equipment, and whether someone must be home during a job.

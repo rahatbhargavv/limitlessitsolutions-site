@@ -27,7 +27,14 @@ Create a new repo under the `roco-190` account and push this folder (the Shelby 
 ## 5. After launch
 Submit `https://[NEW DOMAIN]/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-## 6. Website assistant ("Ask" chat, Claude)
+## 6. Website assistant ("Ask" chat)
+By default (`assistant: "qa"` in `site.config.mjs`) the chat answers instantly from `dist/assets/qa.json`, matched in
+the visitor's browser by `assets/qa-engine.js`. It needs no API key, costs nothing and sends nothing anywhere.
+The answers are written in `assistant/qa-source.mjs` plus generated from `content.mjs`; every answer is listed in
+`docs/assistant-qa.md`. After changing them, run `node build.mjs` and `node scripts/qa-test.mjs`.
+
+### Optional: AI mode (Claude)
+Set `assistant: "ai"` to answer with Claude through `/api/chat` instead. Then:
 The chat on every page sends questions to `/api/chat`, a Cloudflare Pages Function (`functions/api/chat.js`).
 It answers only from the site's own content (built into `assistant/knowledge.generated.mjs` by `node build.mjs`),
 never gives prices, dates or warranty lengths, and points people to the free quote or the phone.

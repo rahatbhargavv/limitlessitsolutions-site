@@ -17,7 +17,7 @@ export default {
   checkup: "[TECH CHECKUP SCOPE/PRICE]",
   bookingLink: "",          // Cal.com / Google Calendar link. Empty = booking box hidden.
   ga4Id: "",                // e.g. "G-XXXXXXXXXX". Empty = analytics never loads, no cookie notice.
-  assistant: true,          // AI assistant chat on every page. Needs ANTHROPIC_API_KEY in Cloudflare Pages (see DEPLOY.md). false = hidden.
+  assistant: "qa",          // "qa" = answers from qa.json in the browser (free, no API). "ai" = Claude API (needs ANTHROPIC_API_KEY, see DEPLOY.md). false = hidden.
   web3formsKey: "[FORM KEY]", // Free key from web3forms.com (sent to your email)
   reviews: [],              // Add real reviews: { quote: "...", name: "First L.", }
   aboutMe: "[ABOUT ME]"
