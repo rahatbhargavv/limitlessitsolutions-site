@@ -69,8 +69,32 @@ function send(res, file, status = 200) {
   res.end(body);
 }
 
+// POST /api/chat runs the same handler as the Cloudflare Pages Function. The key comes from
+// ANTHROPIC_API_KEY in your shell, or from an `ant auth login` profile.
+async function chat(req, res) {
+  try {
+    const { handleChat } = await import("../assistant/handler.mjs");
+    const kbFile = path.join(ROOT, "assistant", "knowledge.generated.mjs");
+    const { SYSTEM_PROMPT } = await import(kbFile + "?v=" + mtime(kbFile)); // fresh after each rebuild
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const request = new Request(`http://localhost:${PORT}${req.url}`, {
+      method: req.method, headers: req.headers, body: req.method === "POST" ? Buffer.concat(chunks) : undefined,
+    });
+    const response = await handleChat(request, process.env, { systemPrompt: SYSTEM_PROMPT });
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    if (response.body) for await (const c of response.body) res.write(c);
+    res.end();
+  } catch (e) {
+    console.error("[dev] /api/chat failed:", e);
+    if (!res.headersSent) res.writeHead(500, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ error: "Local assistant error, see the dev server log." }));
+  }
+}
+
 http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (url === "/api/chat") return void chat(req, res);
   if (url === "/__reload") {
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" });
     res.write(": connected\n\n");
