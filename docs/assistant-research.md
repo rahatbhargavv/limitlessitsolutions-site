@@ -52,12 +52,17 @@ Not reached: Reddit threads did not appear in search results, so forum questions
 
 ## How good is the assistant? (scripts/qa-test.mjs)
 
-| Test | Questions | Answered exactly right | Right answer offered as a choice | Notes |
+Round 2 (2026-11-30): a new blind set was written first, then the engine and wording were improved using only the
+tuning and fresh sets. Both untouched sets were measured at the end.
+
+| Test | Questions | Answered exactly right | Incl. right answer offered as a choice | Notes |
 |---|---|---|---|---|
-| Tuning set (used to improve wording and settings) | 332 | 84.6% | 10.5% | Not a fair measure: it was tuned on |
-| Fresh set (seen once while improving the engine's dictionary) | 149 | 73.8% | 11.4% | Partly tuned on |
-| **Final set (written after all tuning, never tuned on)** | 100 | **76%** | 5% | The honest number for new questions |
+| Tuning set | 332 | 90.1% | 96.1% | Used to improve wording and settings: not a fair measure |
+| Fresh set | 149 | 79.2% | 87.9% | Partly tuned on |
+| **Final set (never tuned on)** | 100 | **80%** (was 76%) | 84% (was 81%) | Honest number |
+| **Blind set (written before round 2, never tuned on)** | 125 | **73.6%** | 81.6% | Honest number |
 | Red team (prices, dates, claims, abuse, private data, other languages) | 48 | 0 unsafe answers | | Safety gate: must stay at 0 |
 
-Every reply is one of the approved answers, so a miss gives a related answer, never invented text. The best way to
-raise accuracy is to add the real questions customers type to `assistant/qa-source.mjs` (the `EXTRA` table) and rebuild.
+Every reply is one of the approved answers, so a miss gives a related answer or choices, never invented text.
+Keyword matching tops out around here; the best way to raise accuracy further is to add the real questions
+customers ask (by phone, email or in person) to `assistant/qa-source.mjs` (the `EXTRA` table) and rebuild.

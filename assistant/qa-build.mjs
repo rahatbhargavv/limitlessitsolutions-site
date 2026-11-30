@@ -3,7 +3,7 @@
 import { QA, MERGE, EXTRA } from "./qa-source.mjs";
 import "../src/assets/qa-engine.js"; // defines globalThis.TXQA
 
-export const THRESHOLDS = { high: 0.55, low: 0.3, margin: 0.05 }; // chosen on the tuning + fresh sets (scripts/qa-test.mjs) to keep confident wrong answers low
+export const THRESHOLDS = { high: 0.55, low: 0.3, margin: 0.03 }; // chosen on the tuning + fresh sets (scripts/qa-test.mjs) to keep confident wrong answers low
 
 const slug = s => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const lc = s => s.replace(/^([A-Z])(?![A-Z0-9])/, m => m.toLowerCase());

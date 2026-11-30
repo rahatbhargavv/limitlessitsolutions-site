@@ -16,6 +16,9 @@
   var PHRASES = [
     [/\bhow long (have|has) (you|triidenx|the company|your company)\b|\bhow long in business\b/g, ' experience years '],
     [/\bwi[\s-]?fi\b/g, ' wifi '],
+    [/\bi\.?t\.? (services?|support|help|company|companies|firm|consult\w*|department|dept|guy|person|people|provider|team|budget|plan\w*|audit|assessment|checkup|health|needs|work|issues?|problems?|security|setup|infrastructure|staff|solutions?|contract)\b/g, ' itx $1 '],
+    [/\b(business|office|managed|small business|company|corporate|our|your) i\.?t\.?\b/g, ' $1 itx '],
+    [/\baccess control\w*\b/g, ' accesscontrol '],
     [/\b(turn|power|switch|boot)s? on\b|\bwont start\b|\bwill not start\b|\bno power\b|\bdead laptop\b/g, ' power broken '],
     [/\b(second|extra|another|external|dual|two) (screens?|monitors?|displays?)\b/g, ' monitor '],
     [/\b(meeting|conference|board) ?rooms?\b|\bboardroom\b/g, ' meetingroom '],
@@ -158,6 +161,7 @@
     return prev[b.length];
   }
 
+  var MUST = ['cost', 'duration'];
   var TOPIC_WORDS = {
     wifi: ['wifi', 'router', 'mesh', 'network', 'internet', 'modem', 'deadzone'],
     cameras: ['camera', 'cctv', 'doorbell', 'nvr', 'dvr', 'recording'],
@@ -169,6 +173,7 @@
 
   function create(data) {
     var entries = data.entries, docs = [], df = {}, vocab = {}, byId = {};
+    var w = data.w || [0.35, 0.35, 0.3], W1 = w[0], W2 = w[1], W3 = w[2], TB = data.tb == null ? 0.1 : data.tb;
     entries.forEach(function (e, ei) {
       byId[e.id] = e;
       e.p.forEach(function (p) {
@@ -235,15 +240,18 @@
         }
         if (!matched) continue;
         var qcov = hit / qMass, pcov = hit / pMass;
-        var s = 0.45 * qcov + 0.3 * pcov + 0.25 * (entryCov[doc.ei] || (entryCov[doc.ei] = coverEntry(doc.ei, qt) / qMass));
+        var s = W1 * qcov + W2 * pcov + W3 * (entryCov[doc.ei] || (entryCov[doc.ei] = coverEntry(doc.ei, qt) / qMass));
         if (s > (best[doc.ei] || 0)) best[doc.ei] = s;
         support[doc.ei] = (support[doc.ei] || 0) + qcov;
       }
       var topicBoost = ctx && ctx.topic && ctx.topic !== 'general' && !hasTopicWord(qt);
       var qStrong = qt.filter(function (t) { return idf[t] >= genericIdf; });
+      var must = MUST.filter(function (t) { return qt.indexOf(t) >= 0; });
       var list = Object.keys(best).map(function (ei) {
         var e = entries[ei], s = best[ei] + 0.03 * Math.min(support[ei], 4) / 4;
         if (topicBoost && (e.t || e.topic) === ctx.topic) s += 0.1;
+        // A question about cost or time is answered only by an answer about cost or time.
+        for (var mi = 0; mi < must.length; mi++) if (!entryVocab[ei][must[mi]] || entryVocab[ei][must[mi]] < 1) { s -= 0.25; break; }
         // The question has a distinctive word but this answer matched none of them: offer choices instead of answering.
         if (qStrong.length) { var v = entryVocab[ei], hitStrong = false; for (var i = 0; i < qStrong.length; i++) if (v[qStrong[i]]) { hitStrong = true; break; } if (!hitStrong) s = Math.min(s, data.high - 0.01); }
         return { e: e, s: Math.min(s, 1) };
@@ -262,7 +270,11 @@
       // Follow-up without a topic word ("how much would that cost?"): try again with the topic of the last answer added.
       if (ctx && ctx.topic && TOPIC_WORDS[ctx.topic] && !hasTopicWord(r.q.toks)) {
         var r2 = rank(text + ' ' + TOPIC_WORDS[ctx.topic][0], null), t2 = r2.list[0];
-        if (t2 && (t2.e.t || t2.e.topic) === ctx.topic && t2.s >= data.high && (!L[0] || t2.s >= L[0].s - 0.05)) { r = r2; L = r2.list; }
+        if (t2 && (t2.e.t || t2.e.topic) === ctx.topic && t2.s >= data.high && (!L[0] || t2.s >= L[0].s - 0.1)) {
+          // In a follow-up, the conversation's topic decides close calls.
+          L = r2.list.map(function (x) { return { e: x.e, s: Math.min(1, x.s + ((x.e.t || x.e.topic) === ctx.topic ? 0.08 : 0)) }; }).sort(function (a, b) { return b.s - a.s; });
+          r = { q: r2.q, list: L };
+        }
       }
       if (!L.length) return result('fallback', null, 0, []);
       var top = L[0], second = L[1];
