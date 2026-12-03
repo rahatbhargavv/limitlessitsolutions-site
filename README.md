@@ -1,4 +1,4 @@
-# Limitless IT Solutions website
+# Triidenx IT Solutions website
 
 Static site, no dependencies. Source lives in `site.config.mjs`, `content.mjs`, `build.mjs` and `src/assets/`. `node build.mjs` writes the finished site to `dist/`.
 
@@ -16,8 +16,8 @@ In `site.config.mjs`: `reviews: [{ quote: "Exact words the customer wrote", name
 ## Add photos
 Put images in `src/assets/`, then reference them in `build.mjs` with descriptive `alt` text. Use your own photos only.
 
-## Publish the Cabling page
-It is built at `/cabling/` with noindex and no links. Only after licensing is confirmed in writing: in `content.mjs` remove `hidden:true` on the cabling entry, fix the licensing FAQ answer, and rebuild.
+## Structured cabling page
+Live at `/structured-cabling/` (licensing confirmed by the owner on 2026-11-28: low-voltage data cabling only, no mains electrical work).
 
 ## Placeholders
 Anything in a yellow `[BRACKET]` box on the site is missing information. See `NEEDS_FROM_OWNER.md`.

@@ -1,8 +1,12 @@
 {
-  "name": "limitlessitsolutions-site",
+  "name": "triidenx-site",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
   }
 }

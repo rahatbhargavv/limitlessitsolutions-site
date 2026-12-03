@@ -1,0 +1,24 @@
+# Photo credits
+
+All background photos are from Unsplash, used under the **Unsplash License**: free to use for
+commercial and non-commercial purposes, no permission or attribution required. It does not allow
+selling the photos unaltered or using them to build a competing image service.
+Licence text: https://unsplash.com/license
+
+Files live in `src/assets/scenes/` as AVIF and WebP, 2560 px and 1280 px wide, cropped to 16:9.
+They were fetched from images.unsplash.com on 2026-11-28. None show people or readable brand logos.
+
+| File prefix | Used for | Photo | Photographer | Source |
+|---|---|---|---|---|
+| `toronto-dusk` | Home: top and "Our standard"; Services, About and other pages | Toronto skyline with CN Tower, from the Toronto Islands | Jochem Raat | https://unsplash.com/photos/s0grRYEDaL4 |
+| `camera-wall` | Home: Cameras; Security Cameras page | A security camera mounted on a wall | Alberto Lung | https://unsplash.com/photos/pDtgBIGa0cM |
+| `desk-night` | Home: Computers; Computer Help and Tech Checkup pages | A laptop computer sitting on top of a desk | Baltasar Henderson | https://unsplash.com/photos/Z9EqrbfPIAc |
+| `patch-panel` | Home: Services, Network and How it works; Network Solutions, Structured Cabling and Business IT Services pages | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
+| `night-lake` | Home: Contact; Contact, FAQ and blog pages | A lake surrounded by trees under a night sky | Evgeni Tcherkasski | https://unsplash.com/photos/gnNsFBnXzO8 |
+
+Removed on 2026-11-28 (no longer used): dawn-lake (Scott Goodwill), forest-light (Barnabas Davoti),
+georgian-bay (Lesly Derksen), living-room (Franco Debartolo).
+
+To change a scene, replace the four files with the same prefix (keep each under 350 KB), update this
+table, and rebuild. The scene for each page is chosen in `src/assets/scenes.js` (and the matching
+preload in `build.mjs`).
