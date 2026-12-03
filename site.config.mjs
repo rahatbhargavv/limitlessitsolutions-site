@@ -1,8 +1,8 @@
 // Edit this file to change business details. Anything in [BRACKETS] is a placeholder still needed from the owner.
 export default {
   name: "Triidenx IT Solutions",
-  domain: "[NEW DOMAIN]",        // e.g. "triidenx.ca" once bought,
-  url: "https://[NEW DOMAIN]",     // full https address once the domain is bought,
+  domain: "triidenx.com",
+  url: "https://triidenx.com",
   city: "Toronto",
   region: "Ontario",
   radiusKm: 60,                 // kept for schema only; public copy uses the service area lines below
