@@ -14,6 +14,7 @@ They were fetched from images.unsplash.com on 2026-11-28. None show people or re
 | `camera-wall` | Home: Cameras; Security Cameras page | A security camera mounted on a wall | Alberto Lung | https://unsplash.com/photos/pDtgBIGa0cM |
 | `desk-night` | Home: Computers; Computer Help and Tech Checkup pages | A laptop computer sitting on top of a desk | Baltasar Henderson | https://unsplash.com/photos/Z9EqrbfPIAc |
 | `patch-panel` | Home: Services, Network and How it works; Network Solutions, Structured Cabling and Business IT Services pages | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
+| `web-code` | Website Development page | A monitor displaying HTML code (added 2026-12-03) | Pankaj Patel | https://unsplash.com/photos/u2Ru4QBXA5Q |
 | `night-lake` | Home: Contact; Contact, FAQ and blog pages | A lake surrounded by trees under a night sky | Evgeni Tcherkasski | https://unsplash.com/photos/gnNsFBnXzO8 |
 
 Removed on 2026-11-28 (no longer used): dawn-lake (Scott Goodwill), forest-light (Barnabas Davoti),
