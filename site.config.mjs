@@ -17,5 +17,6 @@ export default {
   ga4Id: "",                // e.g. "G-XXXXXXXXXX". Empty = analytics never loads, no cookie notice.
   assistant: "qa",          // "qa" = answers from qa.json in the browser (free, no API). "ai" = Claude API (needs ANTHROPIC_API_KEY, see DEPLOY.md). false = hidden.
   web3formsKey: "e235c50d-1a0b-4c92-9fca-c6c153aa9e46", // Free key from web3forms.com (sent to your email)
+  legalUpdated: "December 3, 2026", // Privacy and Terms approval date; empty = DRAFT banner
   reviews: [],              // Add real reviews: { quote: "...", name: "First L.", }
 };
