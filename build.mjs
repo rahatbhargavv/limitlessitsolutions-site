@@ -75,7 +75,7 @@ for(const s of services){
  body:`<section class="hero"><div class="wrap">${s.hidden?'<div class="note"><strong>HIDDEN PAGE.</strong> Not linked, not in the sitemap, noindex. Do not publish until licensing is confirmed in writing. [LICENSING CONFIRMATION]</div>':""}
  <p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / ${s.parent?`<a href="/${s.parent[0]}/">${s.parent[1]}</a> / `:""}${s.nav}</p><h1>${s.h1}</h1><p class="lead">${s.promise}</p>${s.outcome?`<p class="outcome">${s.outcome}</p>`:""}<div class="btns"><a class="btn" href="/contact/#quote">${["wifi-networking","structured-cabling","security-cameras"].includes(s.slug)?"Book a site visit":"Get a free quote"}</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div></div></section>
  <section class="soft"><div class="wrap"><h2>What's included</h2><ul class="tick">${s.included.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>
- ${s.notIncluded||s.prepare?`<section><div class="wrap ab-two">${s.notIncluded?`<div><h2>What's not included</h2><ul class="ab-dont">${s.notIncluded.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.prepare?`<div><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}</div></section>`:""}
+ ${s.prepare?`<section><div class="wrap"><h2>How to prepare</h2><ul class="tick">${s.prepare.map(i=>`<li>${i}</li>`).join("")}</ul></div></section>`:""}
  <section><div class="wrap"><h2>How it works</h2><ol class="steps">${s.steps.map(t=>`<li>${t}</li>`).join("")}</ol></div></section>
  ${services.filter(x=>x.parent&&x.parent[0]===s.slug&&!x.hidden).map(x=>`<section class="soft"><div class="wrap ab-two"><div><span class="eyebrow">Also part of this service</span><h2>${x.nav}</h2></div><div><p>${x.promise}</p><ul class="tick">${x.included.slice(0,4).map(i=>`<li>${i}</li>`).join("")}</ul><p><a class="btn" href="/${x.slug}/">Explore ${x.nav.toLowerCase()}</a></p></div></div></section>`).join("")}
  ${(()=>{const g=s.groups||(catFor[s.slug]&&s.slug!=="structured-cabling"?catalog.find(c=>c.id===catFor[s.slug]).groups:null);return g?`<section><div class="wrap"><span class="eyebrow">What we cover</span><h2>${s.nav} services</h2><div class="grp">${groupCards(g)}</div></div></section>`:""})()}<section class="soft"><div class="wrap"><h2>What does it cost?</h2><p>Every job gets a free, itemized written quote before any work starts, so you know the cost upfront.</p><h2>Timing</h2><p>We confirm the schedule in your written quote and keep you updated until handover.</p>
@@ -200,7 +200,6 @@ write("_headers",`/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY
   L.push(clean(s.promise));
   if(s.outcome)L.push(`Outcome: ${clean(s.outcome)}`);
   L.push(`Included:\n`+s.included.map(i=>"- "+clean(i)).join("\n"));
-  if(s.notIncluded)L.push(`Not included:\n`+s.notIncluded.map(i=>"- "+clean(i)).join("\n"));
   if(s.prepare)L.push(`How to prepare:\n`+s.prepare.map(i=>"- "+clean(i)).join("\n"));
   L.push(`How it works:\n`+s.steps.map((t,i)=>`${i+1}. ${clean(t)}`).join("\n"));
   L.push(`FAQ:\n`+s.faqs.map(([q,a])=>`Q: ${clean(q)}\nA: ${clean(a)}`).join("\n"));

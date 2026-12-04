@@ -135,7 +135,7 @@ const HELD_OUT = [
  ["do you install routers","offer-router-installation"],["can you troubleshoot my network","offer-network-troubleshooting"],["do you do patch panels","offer-patch-panel-installation"],
  ["do you do cloud camera setups","offer-cloud-based-surveillance-setup"],["can you maintain our home computers","offer-computer-maintenance"],
  ["read your guide on slow wifi","guide-slow-wifi-causes"],["checklist for wifi at my small business","guide-small-business-wifi-checklist"],
- ["what's included in the camera service","included-security-cameras"],["what isn't included with computer help","notincluded-computer-help"],
+ ["what's included in the camera service","included-security-cameras"],
  ["how should i get ready for the camera install","prepare-security-cameras"],["how does the business it service work","steps-business-it"],
 ];
 

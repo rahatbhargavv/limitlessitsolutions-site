@@ -37,9 +37,7 @@ export function buildQA({ services, catalog, roadmap, blog, generalFaq, C }) {
     const t = SVC_TOPIC[s.slug] || "general", link = "/" + s.slug + "/", w = SVC_WORDS[s.slug] || [s.nav.toLowerCase()];
     const list = arr => arr.map(x => "- " + clean(x)).join("\n");
     add(`included-${s.slug}`, t, link, `${s.nav} includes:\n${list(s.included)}`,
-      [`what is included in ${s.nav}`, `what does ${s.nav} include`, ...w.map(x => `what is included with ${x}`), ...w.map(x => `what do you do for ${x}`), `${s.nav} included`], [`notincluded-${s.slug}`, `prepare-${s.slug}`]);
-    if (s.notIncluded) add(`notincluded-${s.slug}`, t, link, `Not included in ${s.nav}:\n${list(s.notIncluded)}`,
-      [`what is not included in ${s.nav}`, ...w.map(x => `what is not included with ${x}`), ...w.map(x => `what dont you do for ${x}`), ...w.map(x => `${x} exclusions`)], [`included-${s.slug}`]);
+      [`what is included in ${s.nav}`, `what does ${s.nav} include`, ...w.map(x => `what is included with ${x}`), ...w.map(x => `what do you do for ${x}`), `${s.nav} included`], [`prepare-${s.slug}`, `steps-${s.slug}`]);
     if (s.prepare) add(`prepare-${s.slug}`, t, link, `To prepare for ${s.nav}:\n${list(s.prepare)}`,
       [`how do i prepare for ${s.nav}`, ...w.map(x => `how to prepare for ${x}`), ...w.map(x => `what do i need ready for ${x}`), ...w.map(x => `before you come for ${x}`)], [`steps-${s.slug}`]);
     add(`steps-${s.slug}`, t, link, `How ${s.nav} works:\n${s.steps.map((x, i) => `- ${i + 1}. ${clean(x)}`).join("\n")}`,

@@ -37,6 +37,6 @@
  ["what's in the yearly checkup","checkup-incl"],["do you install access control systems","notyet-access-control"],["can you build my website","biz-website"],
  ["i know nothing about computers","plain"],["just one small job","small-job"],["internet died after a storm","power-outage"],["spilled juice on my keyboard","water-damage"],
  ["setting up tech in our new house","moving-home"],["host on airbnb need guest wifi","rental-host"],["is it worth getting a second opinion","second-opinion"],
- ["can i fix my wifi myself first","diy-help"],["do you install switches","cab-switch"],["what's not included with camera installs","notincluded-security-cameras"],
+ ["can i fix my wifi myself first","diy-help"],["do you install switches","cab-switch"],["what's not included with camera installs","included-security-cameras"],
  ["how do i prepare for the wifi visit","prepare-wifi-networking"],["cat6 or cat6a which is better","faq-structured-cabling-1"]
 ]

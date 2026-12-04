@@ -1,5 +1,5 @@
 // Q&A assistant: hand-written entries. build.mjs adds generated entries from content.mjs
-// (every listed service, every "not offered yet" item, included / not included / how to prepare /
+// (every listed service, every "not offered yet" item, included / how to prepare /
 // how it works / service FAQs, and the guides), then writes dist/assets/qa.json and docs/assistant-qa.md.
 //
 // Each entry: E(id, topic, link, answer, "paraphrase | paraphrase | ...", [follow-up ids])
@@ -758,7 +758,6 @@ export const EXTRA = {
  "notyet-desktop-assembly-to-order":["build me a gaming pc", "custom pc build", "assemble a desktop", "build a computer for me"],
  "notyet-branding-and-graphic-design":["design our logo", "logo design", "graphic design", "business cards design"],
  "offer-computer-maintenance":["maintain our computers", "computer upkeep", "regular computer maintenance", "clean up our computers"],
- "notincluded-computer-help":["what isnt included with computer help", "what is not covered for computer repair", "computer help exclusions"],
  "thanks":["thank you kindly", "many thanks", "thanks for the help", "that was helpful", "great info thanks", "super helpful", "thanks a bunch", "awesome thanks", "thank u", "much appreciated", "thanks for your help", "perfect thanks", "great, thank you", "that answers it"],
  "bot":["is this a chatbot", "are you automated", "am i talking to a machine", "are you a computer program", "is this live chat", "is this a real chat", "is someone typing", "are you a live agent", "is this an automated chat", "computer or human", "are you an ai bot"],
  "human":["can i talk to someone real", "i want a person not a bot", "let me speak to a human", "put me through to someone", "i need to talk to the owner", "phone me please", "can someone phone me", "i want to talk to staff", "connect me with a technician", "i'd like to speak to the team", "need to talk to somebody", "talk to someone in person", "can you have someone call"],
