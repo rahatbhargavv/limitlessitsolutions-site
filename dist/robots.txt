@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://triidenx.com/sitemap.xml
