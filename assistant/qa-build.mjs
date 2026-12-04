@@ -21,7 +21,7 @@ function display(p) {
 const SVC_TOPIC = { "wifi-networking": "wifi", "structured-cabling": "cabling", "security-cameras": "cameras", "computer-help": "computers", "business-it": "business" };
 const SVC_WORDS = { "wifi-networking": ["wifi", "network", "wifi installation"], "structured-cabling": ["cabling", "ethernet cabling", "network cabling"],
   "security-cameras": ["camera installation", "cameras", "security cameras"], "computer-help": ["computer help", "computer repair", "laptop"],
-  "business-it": ["business it", "office it", "business"] };
+  "business-it": ["business it", "office it", "business"], "website-development": ["website", "web design", "website development"] };
 const CAT_TOPIC = { wifi: "wifi", cameras: "cameras", computers: "computers", business: "business", plans: "checkup" };
 const CABLING_ITEMS = /cabl|cat6|ethernet|ceiling|patch|rack|closet|server|nas|ups|as-built/i;
 

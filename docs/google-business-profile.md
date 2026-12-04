@@ -4,11 +4,12 @@ Create at business.google.com. Choose **service-area business** and hide your ho
 
 - **Business name:** Triidenx IT Solutions (exactly, no keywords added; Google suspends keyword stuffing).
 - **Primary category:** Computer support and services. **Additional:** Wi-Fi network installation (if offered in your region), Security system installer, Computer repair service, Computer consultant. Check the category list in the dashboard; names change.
-- **Service areas:** Toronto, then nearby cities you really serve. Google allows up to 20 areas.
-- **Phone / website:** your tracked number and https://triidenx.com
-- **Hours:** [HOURS]. Do not claim 24/7.
-- **Services to list:** Wi-Fi and network setup; Network troubleshooting; Security camera installation; Computer setup; Computer repair; Data transfer; Annual Tech Checkup.
-- **Description (under 750 characters):** "Triidenx IT Solutions is a new, owner-operated IT service for homes and small businesses in Toronto, Ontario. We help with Wi-Fi and network setup and fixes, security camera installation with phone viewing, and computer setup, repair and data transfer. Plain language, tidy work and honest quotes. Request a quote on our website or call."
+- **Service areas:** Ontario.
+- **Phone / website:** 437-974-1444 and https://triidenx.com
+- **Hours:** Monday to Friday, 9am to 5pm. Do not claim 24/7.
+- **Services to list:** Wi-Fi and network setup; Network troubleshooting; Structured cabling and racks; Security camera installation; Computer setup; Computer repair; Data transfer; Business IT support; IT Health Checks.
+- **Description (under 750 characters):** "Triidenx IT Solutions delivers network, Wi-Fi, security and website solutions for homes and businesses across Ontario, with remote support throughout Canada. Our services include structured cabling and network racks, Wi-Fi design and installation, security camera systems, and website development for businesses. Every project begins with a free, written quote that clearly defines the scope before any work starts, and every installation is completed to a high professional standard, with clean cabling and a tidy finish. To request a quote, visit triidenx.com or call 437-974-1444." (583 characters)
+- **Additional category for website work:** Website designer.
 - **Verification:** Google will ask for video or phone/email verification. Follow its prompts honestly.
 
 ## Photo shot list (your own photos only)
@@ -20,6 +21,6 @@ Create at business.google.com. Choose **service-area business** and hide your ho
 3. Copy the short link. Save it in `site.config.mjs` area as [GBP REVIEW LINK] and use it below.
 
 ## Review-request text (send after the job, one customer at a time, only to customers who agreed to be contacted)
-> Hi [Name], thanks for choosing Triidenx IT Solutions. If you were happy with the work, a short Google review would really help a new local business: [GBP REVIEW LINK]. Thank you!
+> Hi [Name], thanks for choosing Triidenx IT Solutions. If you were happy with the work, a short Google review would be greatly appreciated: [GBP REVIEW LINK]. Thank you!
 
 Rules: never offer rewards for reviews, never write reviews yourself, never gate reviews to only happy customers.

@@ -47,7 +47,7 @@ const faqBlock=f=>f.map(([q,a])=>`<details class="faq"><summary>${md(q)}</summar
 const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Get a free quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
 const svcSchema=visible.map(s=>({"@type":"Service","name":s.short,"areaServed":served}));
 const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","name":C.name,"url":C.url,"email":C.email,...(isPh(C.phone)?{}:{"telephone":"+1"+C.phone.replace(/\D/g,"")}),
- "areaServed":served,"description":"Wi-Fi and network setup, security camera installation, and computer help for homes and businesses.",
+ "areaServed":served,"description":"Network and Wi-Fi solutions, security camera systems, website development and computer support for homes and businesses.",
  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":visible.map(s=>({"@type":"Offer","itemOffered":{"@type":"Service","name":s.short}}))}};
 
 // HOME
@@ -58,17 +58,17 @@ const bento=catalog.map((c,i)=>'<article class="tile t'+(i+1)+' rv"><span class=
 const pcChips=chipList(catalog.find(c=>c.id==="computers").groups.map(g=>g[0]));
 const revHtml=C.reviews.length?'<section class="stage"><div class="wrap"><h2 class="h-thin">What customers say</h2><div class="grid">'+C.reviews.map(r=>'<blockquote class="card">&ldquo;'+esc(r.quote)+'&rdquo;<br><strong>'+esc(r.name)+'</strong></blockquote>').join("")+'</div></div></section>':"";
 const homeBody=fs.readFileSync("src/home.html","utf8").split("{{area}}").join(area).split("{{city}}").join(esc(C.city)).split("{{radius}}").join(String(C.radiusKm)).split("{{tel}}").join(tel).split("{{phone}}").join(phoneHtml).split("{{total}}").join(String(total)).split("{{bento}}").join(bento).split("{{pcchips}}").join(pcChips).split("{{reviews}}").join(revHtml);
-write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Businesses"+inArea+" | "+C.name,desc:"Professional Wi-Fi, networking, security camera and computer services for homes and businesses. "+reach+". Free written quote before any work starts.",schema:localBiz,body:homeBody}));
+write("index.html",layout({url:"/",cur:"/",title:"IT Services for Homes & Businesses"+inArea+" | "+C.name,desc:"Professional network, Wi-Fi, security camera, website development and computer services for homes and businesses. "+reach+". Free written quote before any work starts.",schema:localBiz,body:homeBody}));
 
 // SERVICES OVERVIEW (filterable catalog)
 write("services/index.html",layout({url:"/services/",cur:"/services/",title:`IT Services for Homes & Businesses${inArea} | ${C.name}`,desc:`Network solutions, security camera systems, computer & device support, business IT services and IT health checks. ${reach}.`,
- body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Our <em>services.</em></h1><p class="lead">Five service lines for homes and businesses. From single homes to multi-site businesses, we scope every project before we quote it. Pick a service to filter.</p>${cta}</div></section>
+ body:`<section class="hero"><div class="wrap"><span class="eyebrow">Services</span><h1>Our <em>services.</em></h1><p class="lead">Six service lines for homes and businesses. From single homes to multi-site businesses, we scope every project before we quote it. Pick a service to filter.</p>${cta}</div></section>
  <section style="padding-top:2rem"><div class="wrap"><div class="tabs" role="group" aria-label="Filter services"><button class="tab" type="button" data-f="all" aria-pressed="true">All</button>${catalog.map(c=>`<button class="tab" type="button" data-f="${c.id}" aria-pressed="false">${c.title}</button>`).join("")}</div>
  ${catalog.map(c=>`<div class="cat" id="${c.id}"><div class="cat-head"><span class="no">${c.n}</span><h2>${c.title}</h2><p>${c.blurb}${c.page!=="contact"?` <a href="/${c.page}/">${c.go||"Explore"} &rarr;</a>`:""}</p></div><div class="grp">${groupCards(c.groups||[])}</div></div>`).join("")}
  ${cta}</div></section>`}));
 
 // SERVICE PAGES
-const catFor={"wifi-networking":"wifi","security-cameras":"cameras","computer-help":"computers","structured-cabling":"wifi","business-it":"business"};
+const catFor={"wifi-networking":"wifi","security-cameras":"cameras","computer-help":"computers","structured-cabling":"wifi","business-it":"business","website-development":"websites"};
 for(const s of services){
  write(`${s.slug}/index.html`,layout({url:"/"+s.slug+"/",cur:"/"+s.slug+"/",title:s.title,desc:s.desc,noindex:s.hidden,
  schema:s.hidden?null:{"@context":"https://schema.org","@type":"Service","name":s.short,"provider":{"@type":"ProfessionalService","name":C.name,"url":C.url},"areaServed":served},
@@ -90,7 +90,7 @@ write("support-plans/index.html",layout({url:"/support-plans/",cur:"/support-pla
  <h2>Ongoing support</h2><p>Need regular help rather than a yearly visit? Ask us about ongoing support for your home or business.</p>${cta}</div></section>`}));
 
 // ABOUT
-const abFacts=[["5+","years in the field"],["Free","written quote before any work starts"],["4","services: networks and structured cabling, Wi-Fi, security cameras, computers"],["2",`ways to work with us: on site across ${C.onsiteArea} or remote across ${C.remoteArea}`]];
+const abFacts=[["5+","years in the field"],["Free","written quote before any work starts"],["5","services: networks and structured cabling, Wi-Fi, security cameras, websites, computers"],["2",`ways to work with us: on site across ${C.onsiteArea} or remote across ${C.remoteArea}`]];
 const abCmp=[["Explaining things","Jargon and acronyms","Plain language, and we show you how it works"],["Price","A surprise at the end","A written quote before any work starts"],["Who you deal with","Passed between departments","A dedicated project lead from quote to handover"],["Cables and mounting","Left wherever they fit","Hidden where possible, tidy and labelled"],["After the job","You are on your own","A walkthrough, full documentation and follow-up support"],["Advice","Pushed toward the biggest option","Told honestly when a fix is not worth the money"]];
 const abDont=["<strong>Round-the-clock emergency cover.</strong> We commit only to response times we can meet, and we state them in your quote.","<strong>Invented reviews, badges or partner logos.</strong> If it is on this site, it is real.","<strong>Selling gear you do not need.</strong> If your current equipment can do the job, we will say so."];
 write("about/index.html",layout({url:"/about/",cur:"/about/",title:`About ${C.name} | IT Services for Homes & Businesses`,desc:`${C.name} provides IT services for homes and businesses, backed by 5+ years in the field. On site across ${C.onsiteArea}, remote support across ${C.remoteArea}.`,
@@ -120,7 +120,7 @@ write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a 
  <form id="quote-form" novalidate>
   <div id="step1"><p><strong>Step 1 of 2</strong></p>
    <fieldset><legend>Is this for home or business?</legend><div class="choices"><label><input type="radio" name="type" value="Home"> Home</label><label><input type="radio" name="type" value="Business"> Business</label></div><div class="err" id="e-type" role="alert"></div></fieldset>
-   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Network solutions"> Network solutions (Wi-Fi, cabling)</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
+   <fieldset><legend>What do you need?</legend><div class="choices"><label><input type="radio" name="need" value="Network solutions"> Network solutions (Wi-Fi, cabling)</label><label><input type="radio" name="need" value="Cameras"> Cameras</label><label><input type="radio" name="need" value="Website development"> Website development</label><label><input type="radio" name="need" value="Computer help"> Computer help</label><label><input type="radio" name="need" value="Something else"> Something else</label></div><div class="err" id="e-need" role="alert"></div></fieldset>
    <fieldset><legend>How urgent is it?</legend><div class="choices"><label><input type="radio" name="urgency" value="Today"> Today</label><label><input type="radio" name="urgency" value="This week"> This week</label><label><input type="radio" name="urgency" value="Planning ahead"> Planning ahead</label></div><div class="err" id="e-urgency" role="alert"></div></fieldset>
    <button type="button" class="btn" id="next">Next</button></div>
   <div id="step2" hidden><p><strong>Step 2 of 2</strong></p>

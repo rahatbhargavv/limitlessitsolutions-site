@@ -6,13 +6,13 @@
 // - Answers must use only approved facts (content.mjs, site.config.mjs, the general FAQ).
 // - Never prices, dates, availability, warranty lengths, certifications, insurance, reviews or staff names.
 // - Tokens replaced at build: {PHONE} {EMAIL} {QUOTE} {AREA}
-// Topics: general, wifi, cabling, cameras, computers, business, checkup
+// Topics: general, wifi, cabling, cameras, computers, business, checkup (websites use general)
 
 const E = (id, topic, link, a, p, chips = []) => ({ id, topic, link, a, p: p.split("|").map(s => s.trim()).filter(Boolean), chips });
 
 export const QA = [
 // ---------- conversation ----------
-E("hello","general","","Hi! I can answer questions about Wi-Fi and networks, cabling, security cameras, computer help and business IT. What can I help you with?",
+E("hello","general","","Hi! I can answer questions about Wi-Fi and networks, cabling, security cameras, website development, computer help and business IT. What can I help you with?",
  "hi | hello | hey | hey there | good morning | good afternoon | good evening | hiya | yo | anyone there | is anyone there | hello?",["services","quote-how","area"]),
 E("thanks","general","","You're welcome! If you need anything else, ask here, request a free quote at {QUOTE} or call {PHONE}.",
  "thanks | thank you | thx | ty | thanks a lot | great thanks | perfect thank you | appreciate it | cheers | awesome | ok thanks | got it thanks",["quote-how"]),
@@ -38,7 +38,7 @@ E("language","general","","This assistant answers in English. For help in anothe
  "do you speak french | parlez vous francais | hindi | punjabi | do you speak spanish | other languages | can you speak urdu | mandarin | tamil | gujarati",["human"]),
 
 // ---------- company ----------
-E("services","general","/services/","We offer five service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Computer & Device Support, Business IT Services and IT Health Checks. Every job starts with a free written quote.",
+E("services","general","/services/","We offer six service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Website Development, Computer & Device Support, Business IT Services and IT Health Checks. Every job starts with a free written quote.",
  "what services do you offer | what do you do | what do you guys do | list of services | services | what can you help with | what kind of work do you do | what do you specialize in | do you do it | it services | tech services | what does triidenx do",["svc-wifi","svc-cameras","svc-computers","svc-business"]),
 E("about","general","/about/","Triidenx IT Solutions provides IT services for homes and businesses: networks and structured cabling, Wi-Fi, security camera systems and computer support, built on 5+ years in the field. On site across {AREA}.",
  "who are you | tell me about your company | about triidenx | who is triidenx | about you | about the company | what is triidenx | company info | background",["experience","who-comes"]),
@@ -507,8 +507,8 @@ E("biz-pos","business","/business-it/","POS installation and payment terminals a
  "point of sale | pos system | square terminal | clover | moneris | payment terminal | cash register setup | shopify pos",["notyet-pos-installs-and-configuration","wifi-office"]),
 E("biz-phone","business","/business-it/","Business phone and VoIP setup isn't offered yet.",
  "voip | business phone system | phone lines for office | ring central | office phones | desk phones",["notyet-business-phone-voip"]),
-E("biz-website","general","/services/","Small websites, SEO and online stores aren't offered yet. We focus on networks, cameras, computers and business IT.",
- "can you build a website | website design | seo | google business profile | online store | ecommerce | web hosting | domain name",["notyet-small-websites"]),
+E("biz-website","general","/website-development/","Yes. Website Development covers professional, mobile-friendly websites for businesses: page planning, custom design, contact and quote forms, domain and HTTPS setup, email forwarding on your domain and Google Search Console setup. Online stores aren't offered yet. Every project starts with a free written quote: {QUOTE}",
+ "can you build a website | website design | web design | make me a website | i need a website | website for my business | redesign my website | new website | web developer | do you do websites | domain name | seo | online store | ecommerce",["included-website-development","steps-website-development","quote-how"]),
 E("biz-docs","business","/business-it/","Yes. We document every change we make and give written recommendations, so you have a record of your systems.",
  "documentation for our it | it documentation | record of our systems | asset list | inventory of devices",["biz-audit"]),
 E("biz-offboard","business","/blog/small-business-wifi-checklist/","When someone leaves your business, change shared passwords and remove their access. We can help tidy up accounts and devices.",
@@ -677,7 +677,7 @@ export const MERGE = {
  "notyet-smart-home-hub-and-automation":"smart-home","notyet-smart-thermostat-and-lighting":"smart-home","notyet-multi-room-audio":"audio-video",
  "notyet-home-theatre-and-projector":"audio-video","notyet-monthly-it-support-plans":"biz-monthly","notyet-monthly-network-and-wi-fi-maintenance":"biz-monthly",
  "notyet-monthly-cctv-maintenance":"biz-monthly","notyet-backup-monitoring":"biz-monthly","notyet-online-store-setup":"biz-website",
- "notyet-small-websites":"biz-website","notyet-local-seo-and-google-business-setup":"biz-website","notyet-pos-installs-and-configuration":"biz-pos",
+ "notyet-pos-installs-and-configuration":"biz-pos",
  "notyet-business-phone-voip":"biz-phone","notyet-microsoft-365-and-google-workspace-setup":"biz-email-domain",
  "offer-business-it-support":"svc-business","offer-office-network-setup":"wifi-office","offer-retail-and-restaurant-wi-fi":"wifi-office",
  "offer-employee-computer-setup":"biz-staff-pcs","offer-video-conferencing-setup":"biz-video","offer-business-data-backup":"biz-backup",
