@@ -11,7 +11,7 @@ export default {
   localSEO: false,              // true = add " in Toronto, Ontario" to page titles (better local ranking, less "universal")
   phone: "437-974-1444",          // e.g. "416-555-0123"  (digits and dashes)
   email: "info@triidenx.com",
-  hours: "[BUSINESS HOURS]",   // e.g. "Mon to Sat, 8am to 8pm",
+  hours: "",   // not published; to show hours later, e.g. "Mon to Fri, 9am to 5pm"
   responseTime: "as soon as possible",
   warranty: "[WARRANTY TERMS]",
   checkup: "[TECH CHECKUP SCOPE/PRICE]",

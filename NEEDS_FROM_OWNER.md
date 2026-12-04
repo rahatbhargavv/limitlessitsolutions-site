@@ -4,7 +4,6 @@
 |---|---|---|
 | Logo | docs/logo/preview-triidenx.png | done: owner's exact artwork, cut from docs/logo/reference/triidenx-reference.png with the background removed. For a sharper master, ask the designer for an SVG or a 3000px+ PNG |
 | Name check | before buying the domain | search "Triidenx" in the Ontario Business Registry and the web, then register the name |
-| [BUSINESS HOURS] | footer, FAQ, GBP | real hours; site shows "Call or send a request to arrange a time" until set |
 | Business email | site.config.mjs | an address on the new domain, e.g. info@triidenx.com |
 | [FORM KEY] | quote form (Web3Forms) | create key, see DEPLOY.md |
 | [WARRANTY TERMS] | service pages, Terms | "upon audit" |
@@ -39,7 +38,6 @@
 The "Ask" assistant answers only from approved text. For these it currently says "confirmed in your written quote"
 or "call us". Give us the real answer and we add it to `assistant/qa-source.mjs`:
 - Payment methods (card, e-transfer, cash, invoices for businesses) and whether HST is shown on quotes.
-- Business hours, and whether you work evenings, weekends or holidays.
 - Whether customers can text 437-974-1444, and which languages you can help in.
 - Whether there is ever a fee for a site visit or a diagnostic (quotes are free).
 - Warranty terms you are happy to publish, if any.

@@ -76,7 +76,7 @@ E("landlord","cameras","/security-cameras/","Yes. We work with landlords and pro
 // ---------- contact, hours, response ----------
 E("contact","general","/contact/","Call {PHONE}, email {EMAIL}, or request a free quote at {QUOTE}.",
  "contact | phone number | how do i contact you | your number | email address | how to reach you | contact info | call you | whats your email | whats your phone",["quote-how"]),
-E("hours","general","/contact/","We don't publish fixed hours. Call {PHONE} or send a quote request and we'll arrange a time that suits you.",
+E("hours","general","/contact/","Call {PHONE} or send a quote request at {QUOTE}, and we'll arrange a time that suits you.",
  "what are your hours | when are you open | business hours | open on weekends | are you open saturday | open sunday | evenings | open late | holiday hours | what time do you open | what time do you close | are you open now | open today",["response"]),
 E("response","general","/contact/","We reply as soon as possible, by phone, text or email, whichever you prefer.",
  "how fast do you reply | when will you call me back | response time | how quickly do you respond | how long to hear back | did you get my request | i sent a request | waiting for reply | no one called me",["human"]),
