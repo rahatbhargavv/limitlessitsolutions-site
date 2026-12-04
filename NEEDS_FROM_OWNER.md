@@ -6,7 +6,6 @@
 | Name check | before buying the domain | search "Triidenx" in the Ontario Business Registry and the web, then register the name |
 | Business email | site.config.mjs | an address on the new domain, e.g. info@triidenx.com |
 | [FORM KEY] | quote form (Web3Forms) | create key, see DEPLOY.md |
-| [ABOUT ME] | About page | done: new company-voice About page; check the wording is true |
 | [BOOKING LINK] | Contact page | not now |
 | [GA4 ID] | site.config.mjs | not now; analytics stays off |
 | [GBP REVIEW LINK] | GBP guide | after profile is verified |
