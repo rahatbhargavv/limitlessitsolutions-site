@@ -5,7 +5,7 @@ Use this exact format everywhere (NAP consistency):
 - **Name:** Triidenx IT Solutions
 - **Phone:** [PHONE] (same format every time)
 - **Website:** https://triidenx.com
-- **Email:** rahat.bhargav19@outlook.com
+- **Email:** info@triidenx.com
 - **Address:** hidden / service-area business (do not publish your home address)
 - **Category:** Computer support and services
 - **Description:** use the one from the Google Business Profile guide

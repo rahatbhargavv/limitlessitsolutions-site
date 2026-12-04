@@ -12,7 +12,7 @@ Create a new repo under the `roco-190` account and push this folder (the Shelby 
 6. Click **Save and Deploy**. You get a `*.pages.dev` address to test on.
 
 ## 3. Form email (Web3Forms, free)
-1. Go to web3forms.com, enter `rahat.bhargav19@outlook.com`, click **Create Access Key**.
+1. Go to web3forms.com, enter `info@triidenx.com`, click **Create Access Key**.
 2. The key arrives by email. Put it in `site.config.mjs` as `web3formsKey`. (It is a public key by design; it is not a secret.)
 3. Rebuild, push, then submit a real test on the live site and confirm the email arrives (also check Junk).
 4. Customer auto-confirmation email and file uploads are paid (Pro) Web3Forms features. Without Pro, the thank-you screen confirms on-screen only and the photo is ignored. Decide if you want to upgrade.

@@ -10,7 +10,7 @@ export default {
   remoteArea: "Canada",         // where we offer remote support ("" = no remote support)
   localSEO: false,              // true = add " in Toronto, Ontario" to page titles (better local ranking, less "universal")
   phone: "437-974-1444",          // e.g. "416-555-0123"  (digits and dashes)
-  email: "rahat.bhargav19@outlook.com",
+  email: "info@triidenx.com",
   hours: "[BUSINESS HOURS]",   // e.g. "Mon to Sat, 8am to 8pm",
   responseTime: "as soon as possible",
   warranty: "[WARRANTY TERMS]",
