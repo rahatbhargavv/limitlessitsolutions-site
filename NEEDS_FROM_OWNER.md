@@ -6,8 +6,6 @@
 | Name check | before buying the domain | search "Triidenx" in the Ontario Business Registry and the web, then register the name |
 | Business email | site.config.mjs | an address on the new domain, e.g. info@triidenx.com |
 | [FORM KEY] | quote form (Web3Forms) | create key, see DEPLOY.md |
-| [WARRANTY TERMS] | service pages, Terms | "upon audit" |
-| [TECH CHECKUP SCOPE/PRICE] | Tech Checkup page | "upon audit" |
 | [ABOUT ME] | About page | done: new company-voice About page; check the wording is true |
 | [BOOKING LINK] | Contact page | not now |
 | [GA4 ID] | site.config.mjs | not now; analytics stays off |
@@ -40,6 +38,5 @@ or "call us". Give us the real answer and we add it to `assistant/qa-source.mjs`
 - Payment methods (card, e-transfer, cash, invoices for businesses) and whether HST is shown on quotes.
 - Whether customers can text 437-974-1444, and which languages you can help in.
 - Whether there is ever a fee for a site visit or a diagnostic (quotes are free).
-- Warranty terms you are happy to publish, if any.
 - Social media accounts, if you want them listed.
 - Whether you remove old equipment, and whether someone must be home during a job.

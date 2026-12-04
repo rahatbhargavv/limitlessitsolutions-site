@@ -13,8 +13,6 @@ export default {
   email: "info@triidenx.com",
   hours: "",   // not published; to show hours later, e.g. "Mon to Fri, 9am to 5pm"
   responseTime: "as soon as possible",
-  warranty: "[WARRANTY TERMS]",
-  checkup: "[TECH CHECKUP SCOPE/PRICE]",
   bookingLink: "",          // Cal.com / Google Calendar link. Empty = booking box hidden.
   ga4Id: "",                // e.g. "G-XXXXXXXXXX". Empty = analytics never loads, no cookie notice.
   assistant: "qa",          // "qa" = answers from qa.json in the browser (free, no API). "ai" = Claude API (needs ANTHROPIC_API_KEY, see DEPLOY.md). false = hidden.
