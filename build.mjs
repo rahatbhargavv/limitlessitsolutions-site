@@ -18,7 +18,7 @@ const visible=services.filter(s=>!s.hidden);
 const write=(p,html)=>{const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html)};
 const pages=[];
 
-const siteSchema={"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":C.url+"/#website","url":C.url,"name":C.name,"inLanguage":"en-CA","publisher":{"@id":C.url+"/#org"}},{"@type":"Organization","@id":C.url+"/#org","name":C.name,"url":C.url,"email":C.email,"logo":C.url+"/assets/logo-square.png",...(isPh(C.phone)?{}:{"contactPoint":{"@type":"ContactPoint","telephone":"+1"+C.phone.replace(/\D/g,""),"contactType":"customer service","areaServed":"CA-ON","availableLanguage":"English"}})}]};
+const siteSchema={"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":C.url+"/#website","url":C.url,"name":C.name,"inLanguage":"en-CA","publisher":{"@id":C.url+"/#org"}},{"@type":"Organization","@id":C.url+"/#org","name":C.name,"url":C.url,"email":C.email,"logo":C.url+"/assets/logo-square.png",...((C.social||[]).length?{"sameAs":C.social}:{}),...(isPh(C.phone)?{}:{"contactPoint":{"@type":"ContactPoint","telephone":"+1"+C.phone.replace(/\D/g,""),"contactType":"customer service","areaServed":"CA-ON","availableLanguage":"English"}})}]};
 const crumbs=(url,name)=>{const parts=url.split("/").filter(Boolean);const items=[{"@type":"ListItem","position":1,"name":"Home","item":C.url+"/"}];let acc="";parts.forEach((p,i)=>{acc+="/"+p;const last=i===parts.length-1;items.push({"@type":"ListItem","position":i+2,"name":last?String(name).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"):(p==="blog"?"Guides":p),...(last?{}:{"item":C.url+acc+"/"})})});return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}};
 function layout({url,title,desc,h1,body,noindex,schema,cur}){
   const full=C.url+url;
@@ -35,7 +35,7 @@ ${[schema,...(url==="/"?[siteSchema]:[]),(!noindex&&url!=="/")?crumbs(url,h1||ti
 <div class="actions"><a class="phone" href="tel:${tel}">&#9742; ${phoneHtml}</a><a class="btn" href="/contact/#quote">Free quote</a></div>
 <nav class="main" aria-label="Main"><details><summary>Menu</summary><ul>${nav.map(n=>`<li><a href="${n[0]}"${n[0]===cur?' aria-current="page"':""}>${n[1]}</a></li>`).join("")}</ul></details></nav></div></header>
 <main id="main">${body}</main>
-<footer class="site"><div class="wrap"><p class="big">Technology, <em>handled properly.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a>${C.hours?"<br>Hours: "+C.hours:""}</div>
+<footer class="site"><div class="wrap"><p class="big">Technology, <em>handled properly.</em></p></div><div class="wrap cols"><div><strong>${C.name}</strong><br>${reach}<br>Phone: <a href="tel:${tel}">${phoneHtml}</a><br>Email: <a href="mailto:${C.email}">${C.email}</a>${C.hours?"<br>Hours: "+C.hours:""}${(C.social||[]).filter(u=>/linkedin\.com/.test(u)).map(u=>`<br>LinkedIn: <a href="${u}" rel="noopener">${u.replace(/^https:\/\/(www\.)?/,"")}</a>`).join("")}</div>
 <div><strong>Services</strong><br>${visible.filter(s=>s.menu!==false).map(s=>`<a href="/${s.slug}/">${s.nav}</a>`).join("<br>")}<br><a href="/support-plans/">IT Health Checks</a></div>
 <div><strong>Company</strong><br><a href="/about/">About</a><br><a href="/faq/">FAQ</a><br><a href="/blog/">Helpful guides</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/terms/">Terms</a></div></div>
 <div class="wrap"><p>&copy; ${new Date().getFullYear()} ${C.name}.</p></div></footer>
@@ -46,7 +46,7 @@ ${C.ga4Id?'<div id="cookie" class="cookie" role="dialog" aria-label="Cookie noti
 const faqBlock=f=>f.map(([q,a])=>`<details class="faq"><summary>${md(q)}</summary><p>${md(a)}</p></details>`).join("");
 const cta=`<div class="btns"><a class="btn" href="/contact/#quote">Get a free quote</a><a class="btn alt" href="tel:${tel}">Call ${phoneHtml}</a></div>`;
 const svcSchema=visible.map(s=>({"@type":"Service","name":s.short,"areaServed":served}));
-const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","name":C.name,"url":C.url,"email":C.email,...(isPh(C.phone)?{}:{"telephone":"+1"+C.phone.replace(/\D/g,"")}),
+const localBiz={"@context":"https://schema.org","@type":"ProfessionalService","name":C.name,"url":C.url,"email":C.email,...((C.social||[]).length?{"sameAs":C.social}:{}),...(isPh(C.phone)?{}:{"telephone":"+1"+C.phone.replace(/\D/g,"")}),
  "areaServed":served,"description":"Network and Wi-Fi solutions, security camera systems, website development and computer support for homes and businesses.",
  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":visible.map(s=>({"@type":"Offer","itemOffered":{"@type":"Service","name":s.short}}))}};
 
