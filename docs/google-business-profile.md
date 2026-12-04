@@ -6,7 +6,7 @@ Create at business.google.com. Choose **service-area business** and hide your ho
 - **Primary category:** Computer support and services. **Additional:** Wi-Fi network installation (if offered in your region), Security system installer, Computer repair service, Computer consultant. Check the category list in the dashboard; names change.
 - **Service areas:** Ontario.
 - **Phone / website:** 437-974-1444 and https://triidenx.com
-- **Hours:** Monday to Friday, 9am to 5pm. Do not claim 24/7.
+- **Hours:** Monday to Friday, 8am to 5pm (set on the profile; not shown on the website). Do not claim 24/7.
 - **Services to list:** Wi-Fi and network setup; Network troubleshooting; Structured cabling and racks; Security camera installation; Computer setup; Computer repair; Data transfer; Business IT support; IT Health Checks.
 - **Description (under 750 characters):** "Triidenx IT Solutions delivers network, Wi-Fi, security and website solutions for homes and businesses across Ontario, with remote support throughout Canada. Our services include structured cabling and network racks, Wi-Fi design and installation, security camera systems, and website development for businesses. Every project begins with a free, written quote that clearly defines the scope before any work starts, and every installation is completed to a high professional standard, with clean cabling and a tidy finish. To request a quote, visit triidenx.com or call 437-974-1444." (583 characters)
 - **Additional category for website work:** Website designer.
