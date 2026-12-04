@@ -1,5 +1,5 @@
 // Q&A assistant: hand-written entries. build.mjs adds generated entries from content.mjs
-// (every listed service, every "not offered yet" item, included / how to prepare /
+// (every listed service, every planned item, included / how to prepare /
 // how it works / service FAQs, and the guides), then writes dist/assets/qa.json and docs/assistant-qa.md.
 //
 // Each entry: E(id, topic, link, answer, "paraphrase | paraphrase | ...", [follow-up ids])
@@ -68,7 +68,7 @@ E("home-business","general","/services/","Both. We work with homes and with busi
  "do you work with homes | residential | do you do residential | do you work with businesses | commercial | home or business | do you only do businesses | do you do homes | personal use",["svc-business"]),
 E("biz-types","business","/business-it/","Yes. We work with businesses of many kinds, including offices, retail, clinics, restaurants and commercial sites. We scope every project before we quote it.",
  "do you work with clinics | dental office | medical office | restaurant | retail store | law firm | accounting firm | real estate office | warehouse | gym | salon | church | school | daycare | small office | shops | startups | non profit | hotel | car dealership | factory",["svc-business","biz-compliance"]),
-E("big-biz","business","/business-it/","We scope every project before we quote it and take on work that fits our scope. Multi-location networks and VLAN design for larger sites are not offered yet.",
+E("big-biz","business","/business-it/","We scope every project before we quote it. For larger sites, including multi-location networks and VLAN design, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.",
  "do you work with large companies | enterprise | big companies | multiple locations | multi site | corporate | head office | chain stores | hundreds of users | large building",["svc-business"]),
 E("landlord","cameras","/security-cameras/","Yes. We work with landlords and property managers, including rental-property camera setups and network work. Check with your board or tenants' agreements before cameras or cable go in.",
  "landlord | property manager | rental property | condo building | condo board | airbnb | rental unit | tenants | apartment building | multi unit",["cam-privacy"]),
@@ -348,9 +348,9 @@ E("pc-mac","computers","/computer-help/","Yes. We work with Mac and Windows comp
 // ---------- business ----------
 E("svc-business","business","/business-it/","Business IT Services covers office networks and Wi-Fi, staff computers and shared devices, data backup and cybersecurity essentials, and on-site or remote support, delivered under a dedicated project lead.",
  "business it | it for my business | small business it | office it support | it company for my business | it services for companies | business technology | commercial it | it support for my office | managed services",["biz-ongoing","biz-audit","included-business-it"]),
-E("biz-ongoing","business","/business-it/","Yes, ongoing support is available on request, on site or remotely. Monthly IT support plans are not offered yet; ask us about support between visits.",
+E("biz-ongoing","business","/business-it/","Yes, ongoing support is available on request, on site or remotely. If you'd like a regular support arrangement, tell us what you need and we'll work out the right approach for you.",
  "ongoing support | monthly it support | managed it | it contract | retainer | support plan for business | regular it help | help desk | outsourced it | it on call",["checkup","biz-monthly"]),
-E("biz-monthly","checkup","/support-plans/","Monthly IT support and maintenance plans are not offered yet. We offer an annual IT Health Check and ongoing support on request.",
+E("biz-monthly","checkup","/support-plans/","We offer an annual IT Health Check and ongoing support on request. For regular monthly support or maintenance, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.",
  "monthly plan | monthly maintenance | subscription it support | monthly network maintenance | monthly cctv maintenance | backup monitoring",["checkup"]),
 E("biz-audit","business","/business-it/","Yes. We audit your current network, devices and backups, then send written recommendations with clear priorities.",
  "it audit | technology audit | review our it | assess our setup | it assessment | security assessment | network audit | check our systems",["biz-existing"]),
@@ -491,7 +491,7 @@ E("pc-browser","computers","/blog/computer-slow-what-to-do/","Dozens of open tab
  "browser slow | chrome slow | too many tabs | browser extensions | homepage changed | search engine changed | browser pop ups",["pc-virus"]),
 
 // ---------- more business ----------
-E("biz-email-domain","business","/business-it/","Microsoft 365 and Google Workspace setup isn't offered yet. We can set up email on your staff's computers and devices.",
+E("biz-email-domain","business","/business-it/","We set up email on your staff's computers and devices. For Microsoft 365 or Google Workspace, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.",
  "business email | email with my domain | info@ email | company email setup | outlook for business | gsuite | microsoft 365 for business",["notyet-microsoft-365-and-google-workspace-setup","pc-email"]),
 E("biz-shared-files","business","/business-it/","We can set up a NAS for shared office files, with backup, so your team works from one place.",
  "shared drive | shared folder for office | file sharing for staff | central storage | office file server | team files",["cab-nas","biz-backup"]),
@@ -503,11 +503,11 @@ E("biz-remote-staff","business","/business-it/","Yes. We support staff on site a
  "remote employees | support staff working from home | hybrid team | vpn for staff | remote workers it",["wifi-vpn","biz-staff-pcs"]),
 E("biz-new-office","business","/business-it/","Yes. For a new office we plan the network, cabling, Wi-Fi, staff devices and cameras, and document everything at handover.",
  "setting up a new office | new business it setup | opening a new store | new clinic setup | starting a new office | fit out it",["cab-office","biz-move"]),
-E("biz-pos","business","/business-it/","POS installation and payment terminals aren't offered yet. We can set up reliable Wi-Fi and wired connections for your counter.",
+E("biz-pos","business","/business-it/","We set up reliable Wi-Fi and wired connections for your counter. For POS systems and payment terminals, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.",
  "point of sale | pos system | square terminal | clover | moneris | payment terminal | cash register setup | shopify pos",["notyet-pos-installs-and-configuration","wifi-office"]),
-E("biz-phone","business","/business-it/","Business phone and VoIP setup isn't offered yet.",
+E("biz-phone","business","/business-it/","For business phone and VoIP setup, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.",
  "voip | business phone system | phone lines for office | ring central | office phones | desk phones",["notyet-business-phone-voip"]),
-E("biz-website","general","/website-development/","Yes. Website Development covers professional, mobile-friendly websites for businesses: page planning, custom design, contact and quote forms, domain and HTTPS setup, email forwarding on your domain and Google Search Console setup. Online stores aren't offered yet. Every project starts with a free written quote: {QUOTE}",
+E("biz-website","general","/website-development/","Yes. Website Development covers professional, mobile-friendly websites for businesses: page planning, custom design, contact and quote forms, domain and HTTPS setup, email forwarding on your domain and Google Search Console setup. For online stores, tell us what you need and we'll work out the right solution for you. Every project starts with a free written quote: {QUOTE}",
  "can you build a website | website design | web design | make me a website | i need a website | website for my business | redesign my website | new website | web developer | do you do websites | domain name | seo | online store | ecommerce",["included-website-development","steps-website-development","quote-how"]),
 E("biz-docs","business","/business-it/","Yes. We document every change we make and give written recommendations, so you have a record of your systems.",
  "documentation for our it | it documentation | record of our systems | asset list | inventory of devices",["biz-audit"]),
@@ -531,9 +531,9 @@ E("gift","general","/contact/","You can request a quote for work at someone else
  "can i book for my parents | gift for my dad | help for my mother | someone else's house | book for a relative",["pc-seniors","quote-how"]),
 E("ongoing-home","general","/support-plans/","Yes. Ongoing support is available on request, on site or remotely, and the yearly IT Health Check keeps things in shape.",
  "ongoing help for home | regular tech support | can i call you anytime | home it support | family tech support",["checkup","remote"]),
-E("smart-home","computers","/computer-help/","We set up smart speakers, smart TVs and streaming devices. Smart home hubs, thermostats, lighting and automation aren't offered yet.",
+E("smart-home","computers","/computer-help/","We set up smart speakers, smart TVs and streaming devices. For smart home hubs, thermostats, lighting and automation, tell us what you need and we'll work out the right solution for you.",
  "smart home setup | home automation | smart thermostat | smart lights | nest thermostat | ecobee | philips hue | smart home hub",["home-devices","wifi-iot"]),
-E("audio-video","computers","/computer-help/","We set up smart TVs, streaming devices and speakers and mount TVs. Multi-room audio and home theatre or projector setups aren't offered yet.",
+E("audio-video","computers","/computer-help/","We set up smart TVs, streaming devices and speakers and mount TVs. For multi-room audio and home theatre or projector setups, tell us what you need and we'll work out the right solution for you.",
  "home theatre | surround sound | projector setup | multi room audio | sound system | av installation | soundbar setup",["home-devices","tv-mount"]),
 E("network-printer","computers","/computer-help/","Yes. We set up shared and wireless printers so everyone on the network can print.",
  "shared printer | network printer | office printer setup | print from phone | airprint | printer for multiple computers",["pc-printer"]),
@@ -596,7 +596,7 @@ E("pc-linux","computers","/computer-help/","We work with Windows and Mac compute
  "linux | ubuntu | chromeos | do you support linux | raspberry pi",["pc-mac"]),
 E("pc-scan-photos","computers","/computer-help/","Scanning or organising old photos isn't listed among our services. We can set up backups and cloud storage so your digital photos are safe.",
  "scan old photos | digitize photos | organize my photos | convert vhs | scan documents service",["pc-backup"]),
-E("biz-software","business","/business-it/","We install licensed business software like QuickBooks on staff computers. CRM and booking software setup isn't offered yet.",
+E("biz-software","business","/business-it/","We install licensed business software like QuickBooks on staff computers. For CRM and booking software, tell us what you need and we'll work out the right solution for you.",
  "quickbooks install | accounting software | practice management software | dental software | booking software | crm setup | install business software",["pc-software","notyet-crm-and-booking-software-setup"]),
 E("biz-sla","business","/business-it/","Scope, timing and follow-up are set out in your written quote. We don't offer round-the-clock contracts.",
  "sla | service level agreement | contract terms | response time guarantee for business | uptime guarantee | it contract terms",["biz-ongoing","quote-contents"]),
@@ -608,7 +608,7 @@ E("biz-server-old","business","/business-it/","We install small servers and NAS 
  "old server | replace our server | windows server | server end of life | upgrade office server | server slow",["cab-nas","biz-audit"]),
 E("biz-printers","business","/business-it/","Yes. We set up office printers and shared devices so staff can print from their computers.",
  "office printer | printer for staff | copier setup | multifunction printer | scan to email setup",["network-printer"]),
-E("biz-plan","business","/business-it/","We give written recommendations with clear priorities after an audit, so you can plan IT spending. Formal annual upgrade planning isn't offered yet.",
+E("biz-plan","business","/business-it/","We give written recommendations with clear priorities after an audit, so you can plan IT spending. For longer-term upgrade planning, we'll work through it with you.",
  "it budget | it roadmap | technology plan | what should we upgrade | it planning | budget for it",["biz-audit"]),
 E("describe-problem","general","/contact/#quote","Tell us the device or area, what happened, any error messages, and what you were doing when it started. Photos help but are optional.",
  "how do i describe my problem | what should i tell you | what info do you need | what details to include | how to explain my issue",["quote-info"]),

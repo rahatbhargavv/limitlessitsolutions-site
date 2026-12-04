@@ -54,13 +54,13 @@ export function buildQA({ services, catalog, roadmap, blog, generalFaq, C }) {
     }
     for (const item of c.soon || []) {
       const name = lc(item);
-      add(`notyet-${slug(item)}`, topic0, "/" + c.page + "/", `Not yet. ${item} is planned for later but isn't offered at the moment. Ask us about what we do offer in ${c.title}.`,
+      add(`notyet-${slug(item)}`, topic0, "/" + c.page + "/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.`,
         [item, `do you do ${name}`, `do you offer ${name}`, `can you install ${name}`, `i need ${name}`, `${name} service`], ["services"]);
     }
   }
   for (const item of roadmap || []) {
     const name = lc(item);
-    add(`notyet-${slug(item)}`, "general", "/services/", `Not yet. ${item} is planned for later but isn't offered at the moment.`,
+    add(`notyet-${slug(item)}`, "general", "/services/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.`,
       [item, `do you do ${name}`, `do you offer ${name}`, `can you help with ${name}`, `i need ${name}`, `can you make ${name}`], ["services"]);
   }
   for (const b of blog) { const k = b.slug.replace(/-/g, " "); add(`guide-${b.slug}`, "general", `/blog/${b.slug}/`, `Our guide covers this: ${clean(b.title)}. Read it at /blog/${b.slug}/`,
