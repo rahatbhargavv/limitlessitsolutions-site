@@ -11,7 +11,7 @@ const MAX_USER_CHARS = 600;    // longest question a visitor can send
 const MAX_ASSISTANT_CHARS = 2500;
 
 const FALLBACK_TEXT =
-  "Sorry, I can't help with that here. For anything about your own job, please request a free quote or call us.";
+  "Sorry, I can't help with that here. For anything about your own job, please request a quote or call us.";
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -54,7 +54,7 @@ export async function handleChat(request, env = {}, { systemPrompt = SYSTEM_PROM
   if (!apiKey && env.CF_PAGES) return json(503, { error: "The assistant is not set up yet." });
   let client;
   try { client = new Anthropic(apiKey ? { apiKey } : {}); }
-  catch { return json(503, { error: "The assistant is not set up yet. Please call us or request a free quote." }); }
+  catch { return json(503, { error: "The assistant is not set up yet. Please call us or request a quote." }); }
 
   const enc = new TextEncoder();
   const send = (ctrl, obj) => ctrl.enqueue(enc.encode("data: " + JSON.stringify(obj) + "\n\n"));
@@ -83,9 +83,9 @@ export async function handleChat(request, env = {}, { systemPrompt = SYSTEM_PROM
         if (final.stop_reason === "refusal" || !wrote) send(ctrl, { t: (wrote ? "\n\n" : "") + FALLBACK_TEXT });
         send(ctrl, { done: true });
       } catch (err) {
-        let msg = "The assistant is unavailable right now. Please call us or request a free quote.";
+        let msg = "The assistant is unavailable right now. Please call us or request a quote.";
         if (err instanceof Anthropic.RateLimitError) msg = "The assistant is busy right now. Please try again in a minute, or call us.";
-        else if (err instanceof Anthropic.AuthenticationError) msg = "The assistant is not set up yet. Please call us or request a free quote.";
+        else if (err instanceof Anthropic.AuthenticationError) msg = "The assistant is not set up yet. Please call us or request a quote.";
         console.error("[assistant]", err && err.status, err && err.message);
         send(ctrl, { error: msg });
       } finally {

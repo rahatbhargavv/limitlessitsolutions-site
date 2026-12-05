@@ -50,8 +50,8 @@
       input = panel.querySelector('#ask-in'), sendBtn = panel.querySelector('.ask-send');
 
   var STARTERS = MODE === 'qa'
-    ? [['wifi-deadzone', 'Can you fix Wi-Fi dead zones?'], ['cam-howmany', 'How many cameras do I need?'], ['quote-how', 'How does the free quote work?'], ['area', 'Where do you work?']]
-    : [[null, 'Can you fix Wi-Fi dead zones?'], [null, 'How many cameras do I need?'], [null, 'How does the free quote work?'], [null, 'Do you help businesses?']];
+    ? [['wifi-deadzone', 'Can you fix Wi-Fi dead zones?'], ['cam-howmany', 'How many cameras do I need?'], ['quote-how', 'How does the quote work?'], ['area', 'Where do you work?']]
+    : [[null, 'Can you fix Wi-Fi dead zones?'], [null, 'How many cameras do I need?'], [null, 'How does the quote work?'], [null, 'Do you help businesses?']];
 
   /* ---- safe rendering: text only, with site paths and the phone number turned into links ---- */
   var LINK = /(\/(?:[a-z0-9-]+\/)+(?:#[a-z-]+)?|\/contact\/#quote|\b\d{3}-\d{3}-\d{4}\b|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
@@ -94,7 +94,7 @@
   }
   function clearChips() { [].slice.call(log.querySelectorAll('.ask-sug')).forEach(function (r) { r.remove(); }); }
   function welcome() {
-    bubble('assistant', 'Hi! Ask me about Wi-Fi and networks, cabling, security cameras, computer help or business IT. For prices and dates, we send a free written quote: /contact/#quote');
+    bubble('assistant', 'Hi! Ask me about Wi-Fi and networks, cabling, security cameras, computer help or business IT. For prices and dates, we send a written quote: /contact/#quote');
   }
   function redraw() {
     log.textContent = ''; welcome();
@@ -130,7 +130,7 @@
   function lock(on) { busy = on; sendBtn.disabled = on; input.disabled = on; if (!on) input.focus(); }
   function typing() { var b = bubble('assistant', ''); b.classList.add('typing'); b.innerHTML = '<span class="dots" aria-label="Typing"><i></i><i></i><i></i></span>'; return b; }
   function limitReached() {
-    bubble('assistant', 'That is the limit for this chat. For anything else, request a free quote at /contact/#quote or call ' + (PHONE || 'us') + '.');
+    bubble('assistant', 'That is the limit for this chat. For anything else, request a quote at /contact/#quote or call ' + (PHONE || 'us') + '.');
     return true;
   }
 
@@ -180,14 +180,14 @@
       var r = engine.ask(q, { topic: state.topic }), m;
       if (r.type === 'answer') m = reply(entryText(r.entry), chipsFor(r.entry.c.length ? r.entry.c : r.alts.map(function (x) { return x.id; })), r.entry.t !== 'general' ? r.entry.t : '');
       else if (r.type === 'suggest') m = reply('I think you are asking about one of these. Pick the closest:', r.alts.map(function (x) { return [x.id, label(x)]; }));
-      else m = reply('Sorry, I don\'t have an answer for that here. We can help directly: request a free quote at /contact/#quote or call ' + PHONE + '.',
+      else m = reply('Sorry, I don\'t have an answer for that here. We can help directly: request a quote at /contact/#quote or call ' + PHONE + '.',
         (r.alts.length ? r.alts.map(function (x) { return [x.id, label(x)]; }) : []).concat(chipsFor(['services', 'human'])).slice(0, 3));
       setTimeout(function () { show(box, m); }, 280);
     }).catch(function () { fail(box); });
   }
   function fail(box, text) {
     box.classList.remove('typing'); box.classList.add('err');
-    render(box, text || 'The assistant could not load. Please call ' + PHONE + ' or request a free quote at /contact/#quote.');
+    render(box, text || 'The assistant could not load. Please call ' + PHONE + ' or request a quote at /contact/#quote.');
     state.msgs.pop(); save(); lock(false);
   }
 
@@ -218,10 +218,10 @@
       }
       return pump();
     }).then(function () {
-      show(box, reply(text || 'Sorry, I could not answer that. Please request a free quote at /contact/#quote or call ' + PHONE + '.'));
+      show(box, reply(text || 'Sorry, I could not answer that. Please request a quote at /contact/#quote or call ' + PHONE + '.'));
     }).catch(function (err) {
       var msg = err && err.message && err.message !== 'unavailable' && err.message !== 'Failed to fetch'
-        ? err.message : 'The assistant is unavailable right now. Please call ' + PHONE + ' or request a free quote at /contact/#quote.';
+        ? err.message : 'The assistant is unavailable right now. Please call ' + PHONE + ' or request a quote at /contact/#quote.';
       fail(box, (text ? text + '\n\n' : '') + msg);
     });
   }

@@ -49,18 +49,18 @@ export function buildQA({ services, catalog, roadmap, blog, generalFaq, C }) {
     for (const item of c.now || []) {
       const cab = c.id === "wifi" && CABLING_ITEMS.test(item), topic = cab ? "cabling" : topic0;
       const link = cab ? "/structured-cabling/" : "/" + c.page + "/", name = lc(item);
-      add(`offer-${slug(item)}`, topic, link, `Yes, ${name} is one of our services, under ${cab ? "Structured Cabling & Racks" : c.title}. Every job starts with a free written quote: {QUOTE}`,
+      add(`offer-${slug(item)}`, topic, link, `Yes, ${name} is one of our services, under ${cab ? "Structured Cabling & Racks" : c.title}. Every job starts with a written quote: {QUOTE}`,
         [item, `do you do ${name}`, `do you offer ${name}`, `can you help with ${name}`, `i need ${name}`, `${name} service`], ["quote-how"]);
     }
     for (const item of c.soon || []) {
       const name = lc(item);
-      add(`notyet-${slug(item)}`, topic0, "/" + c.page + "/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.`,
+      add(`notyet-${slug(item)}`, topic0, "/" + c.page + "/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a quote at {QUOTE}.`,
         [item, `do you do ${name}`, `do you offer ${name}`, `can you install ${name}`, `i need ${name}`, `${name} service`], ["services"]);
     }
   }
   for (const item of roadmap || []) {
     const name = lc(item);
-    add(`notyet-${slug(item)}`, "general", "/services/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a free quote at {QUOTE}.`,
+    add(`notyet-${slug(item)}`, "general", "/services/", `For ${name}, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a quote at {QUOTE}.`,
       [item, `do you do ${name}`, `do you offer ${name}`, `can you help with ${name}`, `i need ${name}`, `can you make ${name}`], ["services"]);
   }
   for (const b of blog) { const k = b.slug.replace(/-/g, " "); add(`guide-${b.slug}`, "general", `/blog/${b.slug}/`, `Our guide covers this: ${clean(b.title)}. Read it at /blog/${b.slug}/`,
