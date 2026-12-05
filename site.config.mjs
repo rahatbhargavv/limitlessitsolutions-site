@@ -18,6 +18,7 @@ export default {
   assistant: "qa",          // "qa" = answers from qa.json in the browser (free, no API). "ai" = Claude API (needs ANTHROPIC_API_KEY, see DEPLOY.md). false = hidden.
   web3formsKey: "e235c50d-1a0b-4c92-9fca-c6c153aa9e46", // Free key from web3forms.com (sent to your email)
   legalUpdated: "December 3, 2026", // Privacy and Terms approval date; empty = DRAFT banner
+  privacyUpdated: "December 5, 2026", // Privacy Policy last change (overrides legalUpdated on that page)
   social: ["https://www.linkedin.com/company/triidenx"], // public business profiles (schema sameAs + footer)
   reviews: [],              // Add real reviews: { quote: "...", name: "First L.", }
 };
