@@ -100,7 +100,7 @@
       var body='Name: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nPostal: '+v('postal')+'\nFor: '+checked('type')+' / '+checked('need')+' / '+checked('urgency')+'\n\n'+v('description');
       var mail='mailto:'+C.email+'?subject='+encodeURIComponent('Quote request: '+checked('need'))+'&body='+encodeURIComponent(body);
       var e=document.getElementById('e-send');
-      e.innerHTML='Sorry, that did not send. Your answers are still here. Call <a href="tel:'+esc(C.phoneTel)+'">'+esc(C.phone)+'</a> or <a href="'+esc(mail)+'">email us this request</a>.';
+      e.innerHTML='Sorry, that did not send. Your answers are still here. <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> or <a href="'+esc(mail)+'">email us this request</a>.';
     }
     if(!C.web3formsKey||C.web3formsKey.charAt(0)==='['){fallback();return}
     var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},15000);
@@ -110,7 +110,7 @@
       f.hidden=true;out.hidden=false;
       var t=checked('urgency')==='Today';
       out.innerHTML='<div class="thanks" role="status"><p class="big">Thank you, '+esc(v('name').split(' ')[0])+'.</p><p>We got your request and will respond '+esc(C.responseTime)+'.</p>'+
-        (t?'<p class="big">Need it today? Call <a href="tel:'+esc(C.phoneTel)+'">'+esc(C.phone)+'</a> now.</p>':'')+'</div>';
+        (t?'<p class="big">Need it today? <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> now.</p>':'')+'</div>';
       out.focus();
     }).catch(function(){clearTimeout(timer);fallback()});
   });

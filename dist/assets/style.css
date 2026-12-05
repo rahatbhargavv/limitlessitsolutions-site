@@ -294,7 +294,7 @@ body.inner .hero h1 em{-webkit-text-fill-color:var(--amber)}
 /* circuit divider under hero */
 body.inner main>section.hero::after{box-shadow:none}
 body.inner main>section:not(.hero):first-of-type{position:relative}
-body.inner main>section:not(.hero):first-of-type::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--aqua),var(--amber),var(--aqua),transparent);background-size:200% 100%;animation:flow 4s linear infinite;opacity:.9}
+body.inner main>section:not(.hero):first-of-type::before{display:none;content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--aqua),var(--amber),var(--aqua),transparent);background-size:200% 100%;animation:flow 4s linear infinite;opacity:.9}
 @keyframes flow{to{background-position:200% 0}}
 /* paper sections: faint circuit grid */
 body.inner main>section:not(.hero){background-image:linear-gradient(rgba(11,95,88,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,95,88,.05) 1px,transparent 1px);background-size:44px 44px}
@@ -755,8 +755,8 @@ body.inner main>section.mapsec h2 em{color:var(--amber,#ffc15a)}
 /* ===== 2026-11-28 dark glass everywhere: inner pages, footer and menu sit over the photo scene ===== */
 /* the scene dims and blurs once you scroll past an inner-page hero (html.deep, set by scenes.js) */
 .scenes .scn-art{transition:filter .6s ease}
-html.deep .scenes .scn-art{filter:blur(10px) brightness(.45) saturate(.9)}
-#world{transition:opacity .6s ease}html.deep #world{opacity:.45}
+html.deep .scenes .scn-art{filter:blur(10px) brightness(.66) saturate(.95)}
+#world{transition:opacity .6s ease}html.deep #world{opacity:.6}
 /* sections: no paper, no grid, transparent over the scene */
 body.inner main>section:not(.hero),body.inner main>section.soft,body.inner .dashsec,body.inner .mapsec,footer.site{background:transparent!important;background-image:none!important;box-shadow:none!important;border-top:0!important}
 html body.inner main>section:not(.hero){color:rgba(255,255,255,.84)}
@@ -944,7 +944,7 @@ html.mnu-open .dt-exec::before,html.mnu-open .dt-exec::after{animation-play-stat
 .stage .plan .fine,.stage .plan.dk .fine{color:rgba(255,255,255,.85)}
 /* terminal: borderless soft fade so its lines stay readable over the laptop photo */
 .stage .term{background:none!important;border-radius:0;overflow:visible!important;position:relative;isolation:isolate}
-.stage .term::before{content:"";position:absolute;inset:-28% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.92) 0,rgba(3,12,14,.88) 62%,rgba(3,12,14,.5) 80%,rgba(3,12,14,0) 100%)}
+.stage .term::before{content:"";position:absolute;inset:-28% -14%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.62) 0,rgba(3,12,14,.55) 60%,rgba(3,12,14,.28) 80%,rgba(3,12,14,0) 100%)}
 
 
 /* contact page: no boxes around the intro, "Where we work" points or form groups; a soft borderless fade keeps text readable */
@@ -953,24 +953,24 @@ body.pg-contact .hero .wrap>.lead{padding-left:0;padding-right:0;text-shadow:0 1
 body.pg-contact .mapsec .areas>div{padding-left:0;padding-right:0}
 body.pg-contact form fieldset{padding-left:0;padding-right:0}
 body.pg-contact .mapsec .wrap,body.pg-contact form{position:relative;isolation:isolate}
-body.pg-contact .mapsec .wrap::before,body.pg-contact form::before{content:"";position:absolute;inset:-6% -8%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.6) 0,rgba(3,12,14,.45) 60%,rgba(3,12,14,0) 100%)}
+body.pg-contact .mapsec .wrap::before,body.pg-contact form::before{content:"";position:absolute;inset:-6% -8%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.44) 0,rgba(3,12,14,.32) 60%,rgba(3,12,14,0) 100%)}
 /* all inner pages: no boxes; text sits on the photo with a soft borderless fade behind each section */
 body.inner .hero .wrap>.lead,body.inner .card,body.inner details.faq,body.inner form fieldset,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-cmp,body.inner .ab-head,body.inner .ab-dont li,body.inner .cat,body.inner .price,body.inner .grp .g,body.inner .wrap.post{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
 body.inner .hero .wrap>.lead,body.inner .card,body.inner .steps li,body.inner .ab-facts li,body.inner .ab-dont li,body.inner .cat,body.inner .price,body.inner .grp .g,body.inner .ab-cmp .ab-row{padding-left:0!important;padding-right:0!important}
 body.inner .card::before,body.inner details.faq::before,body.inner .price::before,body.inner .tile::before{display:none!important}
 body.inner main{text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.5)}
 /* FAQ and comparison rows keep a thin divider so items stay separate */
-body.inner details.faq{border-bottom:1px solid rgba(255,255,255,.18)!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+body.inner details.faq{border-bottom:0!important;margin:0 0 .5rem!important;padding-left:0!important;padding-right:0!important}
 body.inner .ab-head{border-bottom:1px solid rgba(255,255,255,.25)!important}
 /* soft fade behind each content section (no edges) */
 body.inner main>section:not(.hero)>.wrap{position:relative;isolation:isolate}
-body.inner main>section:not(.hero)>.wrap::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.62) 0,rgba(3,12,14,.5) 65%,rgba(3,12,14,0) 100%)}
+body.inner main>section:not(.hero)>.wrap::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.44) 0,rgba(3,12,14,.34) 65%,rgba(3,12,14,0) 100%)}
 /* long reading pages (guides, privacy, terms): a stronger fade that dissolves at the sides */
 body.inner .wrap.post{background:linear-gradient(90deg,rgba(3,12,14,0),rgba(3,12,14,.8) 10%,rgba(3,12,14,.8) 90%,rgba(3,12,14,0))!important}
 /* footer: no boxes around the contact / services / company columns */
 footer.site .cols>div{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.5)}
 footer.site .cols{position:relative;isolation:isolate}
-footer.site .cols::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.6) 0,rgba(3,12,14,.48) 65%,rgba(3,12,14,0) 100%)}
+footer.site .cols::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(3,12,14,.44) 0,rgba(3,12,14,.34) 65%,rgba(3,12,14,0) 100%)}
 /* inner pages: outline "Call" button readable on the dark photo */
 body.inner main .btn.alt{color:#fff!important;border-color:rgba(255,255,255,.6)!important;background:transparent!important}
 body.inner main .btn.alt:hover{color:var(--amber,#ffc15a)!important;border-color:var(--amber,#ffc15a)!important}
@@ -979,3 +979,93 @@ body.inner main .btn.alt:hover{color:var(--amber,#ffc15a)!important;border-color
 footer.site .cols>div{min-width:0;overflow-wrap:anywhere}
 @media(min-width:700px){footer.site .cols{grid-template-columns:1.15fr 1fr 1fr;gap:0}footer.site .cols>div{padding:0 1.6rem!important}footer.site .cols>div:first-child{padding-left:0!important}footer.site .cols>div+div{border-left:1px solid rgba(255,255,255,.22)!important}}
 @media(max-width:699px){footer.site .cols>div+div{border-top:1px solid rgba(255,255,255,.22)!important;padding-top:1.2rem!important}}
+
+/* ===== Accessibility options (replaces the old ambient-sound button) ===== */
+.snd{display:none!important}
+.a11y-btn{position:fixed;right:1.1rem;bottom:1.1rem;z-index:96;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(6,22,28,.82);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.a11y-btn:hover,.a11y-btn[aria-expanded=true]{background:#ffc15a;color:#10201f;border-color:#ffc15a}
+.a11y-btn:focus-visible,.a11y-panel button:focus-visible{outline:3px solid #ffc15a;outline-offset:3px}
+.a11y-panel{position:fixed;right:1.1rem;bottom:calc(1.1rem + 46px + .7rem);z-index:1600;width:min(330px,calc(100vw - 2.2rem));max-height:calc(100vh - 7rem);overflow:auto;padding:1rem 1rem .9rem;border-radius:18px;background:#0b1d22;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px -20px #000;color:#fff;font:400 .95rem/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none}
+.a11y-panel[hidden]{display:none}
+.a11y-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem}
+.a11y-hd h2{margin:0;font:600 1.05rem system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.a11y-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.a11y-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.55rem 0 .75rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.a11y-seg{display:flex;gap:.35rem}
+.a11y-seg button{min-width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 1rem system-ui,Arial,sans-serif;cursor:pointer}
+.a11y-seg button[aria-pressed=true],.a11y-opt[aria-pressed=true]{background:#ffc15a;border-color:#ffc15a;color:#10201f}
+.a11y-opt{display:block;width:100%;text-align:left;margin-top:.5rem;padding:.65rem .85rem;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font:inherit}
+.a11y-opt b{display:block;font-weight:600}
+.a11y-opt small{display:block;font-size:.82rem;opacity:.85}
+.a11y-opt[aria-pressed=true] small{opacity:1}
+.a11y-reset{margin-top:.8rem;width:100%;min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.45);background:none;color:#fff;font:600 .9rem system-ui,Arial,sans-serif;cursor:pointer}
+.a11y-note{margin:.7rem 0 0;font-size:.78rem;color:rgba(255,255,255,.8)}
+/* keep the Ask pill and back-to-top clear of the new button */
+html.a11y-open .ask-pill{opacity:0;pointer-events:none}
+@media(max-width:759px){
+ .a11y-btn{right:auto;left:1.1rem;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .a11y-panel{right:auto;left:1.1rem;bottom:calc(84px + 46px + .7rem + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 12rem)}
+ html.ask-open .a11y-btn,html.mnu-open .a11y-btn{visibility:hidden}
+}
+html.mnu-open .a11y-btn{visibility:hidden}
+
+/* Text size */
+html.a11y-t1{font-size:115%}
+html.a11y-t2{font-size:130%}
+html.a11y-t1 .a11y-panel,html.a11y-t2 .a11y-panel{font-size:15px}
+
+/* High contrast: dim the photos behind text, pure white text, bright yellow links */
+html.a11y-contrast .veil{background:rgba(0,0,0,.74)!important}
+html.a11y-contrast main,html.a11y-contrast footer.site{text-shadow:none!important}
+html.a11y-contrast :is(main,footer.site) :is(p,li,span,dd,dt,td,th,small,label,legend,summary,h1,h2,h3,h4,.lead,.fine,.eyebrow,b,strong,em){color:#fff!important}
+html.a11y-contrast :is(main,footer.site) a:not(.btn),html.a11y-contrast :is(main,footer.site) a:not(.btn) *{color:#ffe36e!important}
+html.a11y-contrast :is(main,footer.site) .btn:not(.ghost):not(.alt) *{color:inherit!important}
+html.a11y-contrast input,html.a11y-contrast textarea,html.a11y-contrast select{border-color:#fff!important}
+
+/* Readable font: plain system font, no thin weights or wide tracking */
+html.a11y-font body,html.a11y-font body :not(svg):not(svg *):not(.a11y-panel *){font-family:Verdana,Tahoma,"Segoe UI",Arial,sans-serif!important;letter-spacing:.01em!important}
+html.a11y-font :is(h1,h2,h3,h4,.h-thin,.lead,p,li,span,a,summary,label){font-weight:400!important}
+html.a11y-font :is(h1,h2,h3,h4) :is(em,b,strong),html.a11y-font :is(b,strong){font-weight:700!important}
+html.a11y-font em{font-style:normal!important}
+
+/* Underline links */
+html.a11y-links a:not(.btn):not(.brand){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
+
+/* Stop animations: nothing moves; scripts also check this class */
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .dt,html.a11y-still .wtr,html.a11y-still .pre{display:none!important}
+html.a11y-still .js .rv,html.a11y-still .rv{opacity:1!important;transform:none!important;filter:none!important}
+html.a11y-contrast .mnu a{color:#fff!important}
+html.a11y-contrast .mnu a[aria-current]{color:#ffe36e!important}
+/* Ask assistant: fully solid so page text never shows through */
+.ask{background:#06141a!important}
+
+/* Website development scene: a whole animated code screen, tilted like a photo of a monitor, scrolling upward */
+.dt-code{transform:none;overflow:hidden;background:#0c0e12;perspective:140cqw;container-type:size;--fs:min(3.3cqh,3.4vw)}
+.dt-code .pl{position:absolute;left:-3%;top:-30%;width:118%;height:165%;transform:rotateX(12deg) rotateY(-12deg) rotateZ(2.5deg);transform-origin:40% 50%;opacity:.82}
+.dt-code .dom,.dt-code .sty{position:absolute;top:0;bottom:0;overflow:hidden}
+.dt-code .dom{left:0;width:66%}
+.dt-code .sty{left:65%;right:0;background:linear-gradient(90deg,rgba(23,24,28,0),rgba(23,24,28,.9) 6%,#17181c 14%)}
+.dt-code .sc{position:absolute;left:5%;top:0;white-space:pre;font:500 var(--fs)/1.7 ui-monospace,Menlo,Consolas,monospace;color:#dcdcdc;animation:dtCode 70s linear infinite}
+.dt-code .sty .sc{left:13%;animation-duration:52s;color:#e8e8e8}
+.dt-code b,.dt-code i,.dt-code u{font:inherit;font-style:normal;text-decoration:none}
+.dt-code u{color:#8a8f98;display:inline-block;width:1.4em}
+.dt-code .t{color:#5fb3f0}.dt-code .k{color:#a6cfee}.dt-code .v{color:#f2a14c}.dt-code i{color:#f4f4f4}
+.dt-code .sty .k{color:#4fd08c}.dt-code .s{color:#f1f1f1}.dt-code .a{color:#c792ea}
+/* depth of field: sharp in the middle, softer towards the far edges, like a camera focused on one spot */
+.dt-code::before{content:"";position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px);
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 42% 55%,transparent 50%,#000 100%);mask-image:radial-gradient(ellipse 60% 55% at 42% 55%,transparent 50%,#000 100%)}
+.dt-code::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 80% 75% at 45% 50%,transparent 50%,rgba(0,0,0,.55) 100%)}
+@keyframes dtCode{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-aspect-ratio:5/4){.dt-code{--fs:clamp(13px,3.7vw,22px)}.dt-code .pl{left:calc(50% - 54vw);width:150vw}}
+@media(prefers-reduced-motion:reduce){.dt-code .sc{animation:none}}
+html.mnu-open .dt-code .sc{animation-play-state:paused}
+
+/* Header blends into the page: one long, eased fade instead of a short dark band with a visible bottom edge */
+header.site::before{bottom:-120px;background:linear-gradient(180deg,rgba(6,20,26,.62) 0%,rgba(6,20,26,.5) 22%,rgba(6,20,26,.34) 42%,rgba(6,20,26,.19) 60%,rgba(6,20,26,.08) 78%,rgba(6,20,26,.02) 92%,rgba(6,20,26,0) 100%)}
+
+/* Inner-page heroes: no rectangular shading (its bottom edge showed as a line). A soft oval of shade sits behind the text and fades to nothing on every side. */
+body.inner .hero{background:none!important;position:relative;isolation:isolate;overflow:visible}
+body.inner .hero::before{content:"";position:absolute;left:-6%;right:-6%;top:-8%;bottom:-30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side at 38% 58%,rgba(3,14,20,.44) 0,rgba(3,14,20,.34) 45%,rgba(3,14,20,.15) 75%,rgba(3,14,20,0) 100%)}
+

@@ -12,7 +12,7 @@ const E = (id, topic, link, a, p, chips = []) => ({ id, topic, link, a, p: p.spl
 
 export const QA = [
 // ---------- conversation ----------
-E("hello","general","","Hi! I can answer questions about Wi-Fi and networks, cabling, security cameras, website development, computer help and business IT. What can I help you with?",
+E("hello","general","","Hi! I can answer questions about Wi-Fi and networks, cabling, security cameras, web development, computer help and business IT. What can I help you with?",
  "hi | hello | hey | hey there | good morning | good afternoon | good evening | hiya | yo | anyone there | is anyone there | hello?",["services","quote-how","area"]),
 E("thanks","general","","You're welcome! If you need anything else, ask here, request a quote at {QUOTE} or call {PHONE}.",
  "thanks | thank you | thx | ty | thanks a lot | great thanks | perfect thank you | appreciate it | cheers | awesome | ok thanks | got it thanks",["quote-how"]),
@@ -38,7 +38,7 @@ E("language","general","","This assistant answers in English. For help in anothe
  "do you speak french | parlez vous francais | hindi | punjabi | do you speak spanish | other languages | can you speak urdu | mandarin | tamil | gujarati",["human"]),
 
 // ---------- company ----------
-E("services","general","/services/","We offer six service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Website Development, Computer & Device Support, Business IT Services and IT Health Checks. Every job starts with a written quote.",
+E("services","general","/services/","We offer six service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Web Development, Computer & Device Support, Business IT Services and IT Health Checks. Every job starts with a written quote.",
  "what services do you offer | what do you do | what do you guys do | list of services | services | what can you help with | what kind of work do you do | what do you specialize in | do you do it | it services | tech services | what does triidenx do",["svc-wifi","svc-cameras","svc-computers","svc-business"]),
 E("about","general","/about/","Triidenx IT Solutions provides IT services for businesses and homes: networks and structured cabling, Wi-Fi, security camera systems and computer support, built on 5+ years in the field. On site across {AREA}.",
  "who are you | tell me about your company | about triidenx | who is triidenx | about you | about the company | what is triidenx | company info | background",["experience","who-comes"]),
@@ -507,7 +507,7 @@ E("biz-pos","business","/business-it/","We set up reliable Wi-Fi and wired conne
  "point of sale | pos system | square terminal | clover | moneris | payment terminal | cash register setup | shopify pos",["notyet-pos-installs-and-configuration","wifi-office"]),
 E("biz-phone","business","/business-it/","For business phone and VoIP setup, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a quote at {QUOTE}.",
  "voip | business phone system | phone lines for office | ring central | office phones | desk phones",["notyet-business-phone-voip"]),
-E("biz-website","general","/website-development/","Yes. Website Development covers professional, mobile-friendly websites for businesses: page planning, custom design, contact and quote forms, domain and HTTPS setup, email forwarding on your domain and Google Search Console setup. For online stores, tell us what you need and we'll work out the right solution for you. Every project starts with a written quote: {QUOTE}",
+E("biz-website","general","/website-development/","Yes. Web Development covers professional, mobile-friendly websites for businesses: page planning, custom design, contact and quote forms, domain and HTTPS setup, email forwarding on your domain and Google Search Console setup. For online stores, tell us what you need and we'll work out the right solution for you. Every project starts with a written quote: {QUOTE}",
  "can you build a website | website design | web design | make me a website | i need a website | website for my business | redesign my website | new website | web developer | do you do websites | domain name | seo | online store | ecommerce",["included-website-development","steps-website-development","quote-how"]),
 E("biz-docs","business","/business-it/","Yes. We document every change we make and give written recommendations, so you have a record of your systems.",
  "documentation for our it | it documentation | record of our systems | asset list | inventory of devices",["biz-audit"]),

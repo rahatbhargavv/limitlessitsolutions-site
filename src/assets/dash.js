@@ -4,7 +4,7 @@ if(document.body.classList.contains('home'))return;
 var p=location.pathname,theme=/wifi|network/.test(p)?'wifi':/camera|security/.test(p)?'cam':/computer-help|checkup/.test(p)?'code':null;
 if(!theme)return;
 var hero=document.querySelector('main .hero');if(!hero)return;
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still');
 var sec=document.querySelector('.dashsec');var fresh=!sec;if(!sec){sec=document.createElement('section');sec.className='dashsec'}
 var T={wifi:['Network dashboard','See what we see','A live look at the kind of health view we set up for you.'],cam:['Camera wall','All angles, one screen','The kind of live view you get on your phone after install.'],code:['Health check','Before and after a checkup','Toggle to see what a tune-up changes.']}[theme];
 var inner='';

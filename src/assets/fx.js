@@ -1,5 +1,5 @@
 (function(){
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still');
 function $(s){return document.querySelector(s)}
 function vis(el,cb){if(!('IntersectionObserver' in window)){cb(true);return}new IntersectionObserver(function(es){cb(es[0].isIntersecting)}).observe(el)}
 function fit(cv,W,H){var d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(2,Math.round(cv.clientWidth*d));cv.height=Math.round(cv.width*H/W);return cv.width/W}
