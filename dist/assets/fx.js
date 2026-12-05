@@ -48,7 +48,9 @@ function draw(now){
  dirty=false}
 function loop(now){if(!run)return;if(!reduce||dirty)draw(now);if(!reduce)requestAnimationFrame(loop);else if(dirty)requestAnimationFrame(loop)}
 function kick(){if(run)requestAnimationFrame(loop)}
-function setR(x,y){router.x=Math.max(7,Math.min(93,x));router.y=Math.max(7,Math.min(57,y));compute();kick()}
+function setR(x,y){router.x=Math.max(7,Math.min(93,x));router.y=Math.max(7,Math.min(57,y));compute();kick();
+ /* tell screen readers which room button matches where the router is now (none after dragging elsewhere) */
+ document.querySelectorAll('#plan [data-x]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-x')===router.x&&+b.getAttribute('data-y')===router.y))})}
 function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
 var drag=false;
 cv.addEventListener('pointerdown',function(e){drag=true;cv.setPointerCapture(e.pointerId);var p=pos(e);setR(p.x,p.y)});

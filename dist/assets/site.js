@@ -104,13 +104,19 @@
     }
     if(!C.web3formsKey||C.web3formsKey.charAt(0)==='['){fallback();return}
     var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},15000);
-    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(timer);return r.json()}).then(function(j){
+    var file=f.elements.attachment&&f.elements.attachment.files&&f.elements.attachment.files[0],photoDropped=false;
+    function post(body){return fetch('https://api.web3forms.com/submit',{method:'POST',body:body,signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()})}
+    post(fd).then(function(j){
+      /* if the photo is the problem (too big, or not accepted by the form service), send the request again without it so nothing is lost */
+      if(!j.success&&file){photoDropped=true;fd.delete('attachment');fd.set('description',v('description')+'\n\n[The customer chose a photo, but it could not be attached. Ask them to email it.]');return post(fd)}
+      return j}).then(function(j){
+      clearTimeout(timer);
       if(!j.success)throw new Error(j.message||'failed');
       ev('form_submit',{need:checked('need'),urgency:checked('urgency')});
       f.hidden=true;out.hidden=false;
       var t=checked('urgency')==='Today';
       out.innerHTML='<div class="thanks" role="status"><p class="big">Thank you, '+esc(v('name').split(' ')[0])+'.</p><p>We got your request and will respond '+esc(C.responseTime)+'.</p>'+
-        (t?'<p class="big">Need it today? <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> now.</p>':'')+'</div>';
+        (photoDropped?'<p>Your photo could not be attached. Please email it to <a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a>.</p>':'')+(t?'<p class="big">Need it today? <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> now.</p>':'')+'</div>';
       out.focus();
     }).catch(function(){clearTimeout(timer);fallback()});
   });

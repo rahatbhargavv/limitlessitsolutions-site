@@ -160,7 +160,7 @@ nav.main a{color:rgba(255,255,255,.78);font:400 .78rem var(--jost);letter-spacin
 @media(min-width:1480px){nav.main a[aria-current]{border-bottom:1px solid #fff;padding-bottom:.2rem}}
 .btn{background:linear-gradient(180deg,#ffdf9a,#ffc15a);border:0;color:#1a1305;font:600 .9rem var(--jost);letter-spacing:.14em;text-transform:uppercase;padding:1rem 1.7rem}
 .btn:hover{background:linear-gradient(180deg,#ffe9b5,#ffd073);color:#1a1305;box-shadow:0 16px 36px -14px rgba(255,200,90,.8)}
-.btn.ghost,.hero .btn.alt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(8px)}
+.btn.ghost,.hero .btn.alt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.7);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .btn.ghost:hover,.hero .btn.alt:hover{background:#fff;color:var(--night);box-shadow:none}
 header .btn{padding:.6rem 1.1rem;font-size:.78rem}
 /* stages */
@@ -196,14 +196,14 @@ header .btn{padding:.6rem 1.1rem;font-size:.78rem}
 /* instruments */
 .stage .plan{background:rgba(250,246,236,.95);color:var(--ink);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 70px -30px #000;border-radius:26px;text-shadow:none}
 .stage .plan .eyebrow{color:#0b5f58}.stage .plan .read{color:var(--ink)}
-.stage .plan.dk{background:rgba(6,22,28,.78);border:1px solid rgba(125,240,214,.5);backdrop-filter:blur(14px);color:#fff}
+.stage .plan.dk{background:rgba(6,22,28,.78);border:1px solid rgba(125,240,214,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
 .stage .plan.dk .fine{color:rgba(255,255,255,.75)}
 .stage .plan .fine{color:#475855}
 .stage .plan canvas{background:#f6f1e4}.stage .plan.dk canvas{background:#071a1d}
 #camBtns .chipbtn,.stage .term .chipbtn{color:#fff;border-color:rgba(255,255,255,.6)}
 #camBtns .chipbtn:hover{background:rgba(255,255,255,.14)}#camBtns .chipbtn[aria-pressed=true]{background:var(--aqua);color:#06222a;border-color:var(--aqua)}
 .read.big{display:block;margin:1rem 0 1.4rem;font:300 1.05rem var(--jost);letter-spacing:.12em;color:#fff;text-shadow:none}
-.stage .term{background:rgba(5,18,20,.82);border:1px solid rgba(125,240,214,.55);box-shadow:0 30px 70px -30px #000;backdrop-filter:blur(12px)}
+.stage .term{background:rgba(5,18,20,.82);border:1px solid rgba(125,240,214,.55);box-shadow:0 30px 70px -30px #000;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .stage .term .fine{color:rgba(255,255,255,.7)}
 .stage .fine{color:rgba(255,255,255,.78);font:300 .8rem/1.5 var(--jost);letter-spacing:.06em}
 .stage a{color:var(--aqua)}
@@ -218,7 +218,7 @@ header .btn{padding:.6rem 1.1rem;font-size:.78rem}
 .bigtel:hover{color:var(--amber)!important}
 .s-cta .btns{justify-content:center}.s-cta .fine{text-align:center}
 /* snd */
-.snd{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(6,22,28,.55);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;padding:0}
+.snd{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(6,22,28,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;padding:0}
 .snd:hover{background:rgba(255,255,255,.18)}
 .snd i{display:block;width:3px;height:8px;background:#fff;border-radius:2px;box-shadow:6px -3px 0 0 #fff,12px 2px 0 0 #fff,-6px 2px 0 0 #fff;margin-left:-3px;opacity:.6}
 .snd[aria-pressed=true] i{opacity:1;animation:eq 1s ease-in-out infinite}
@@ -1069,3 +1069,38 @@ body.inner .hero{background:none!important;position:relative;isolation:isolate;o
 body.inner .hero::before{content:"";position:absolute;left:-6%;right:-6%;top:-8%;bottom:-30%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side at 38% 58%,rgba(3,14,20,.44) 0,rgba(3,14,20,.34) 45%,rgba(3,14,20,.15) 75%,rgba(3,14,20,0) 100%)}
 
+
+/* Audit fix: two-column sections never get wider than the screen on phones (long buttons used to push them off the right edge) */
+.ab-two{grid-template-columns:minmax(0,1fr)}
+.ab-two>*{min-width:0}
+@media(min-width:860px){.ab-two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+main .btn{white-space:normal;max-width:100%}
+
+/* Bottom bar on the smallest phones: all three buttons fit inside the screen */
+.mbar>*{min-width:0}
+@media(max-width:360px){.mbar{gap:.4rem}.mbar .btn{padding:.7rem .5rem;letter-spacing:.06em;font-size:.78rem}.mbar.has-ask{grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr)}}
+
+/* Printing: plain black text on white, no background photos, animations or floating buttons */
+@media print{
+  .scenes,.veil,.pre,.fog,.mnu,.mbar,.a11y-btn,.a11y-panel,.ask,.ask-pill,.totop,.rail,.prog,.skip,canvas,.dt,.wtr,header.site .actions,header.site .mbtn,.btns,.mbtn{display:none!important}
+  html,body,main,section,header.site,footer.site,.stage *{background:#fff!important;color:#000!important;text-shadow:none!important;box-shadow:none!important;-webkit-text-fill-color:#000!important}
+  *::before,*::after{background:none!important;box-shadow:none!important}
+  header.site{position:static!important}
+  .rv,.sl,[class*=reveal]{opacity:1!important;transform:none!important}
+  main *,footer.site *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;color:#000!important;-webkit-text-fill-color:#000!important;background:none!important;text-shadow:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  main [hidden]{display:none!important}
+  h1,h2,h3,h4{break-after:avoid-page}
+  a{color:#000!important;text-decoration:underline}
+  main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em}
+  section{padding-block:1rem!important;min-height:0!important;height:auto!important}
+  body.inner .hero{min-height:0!important;padding:1rem 0!important}
+}
+
+/* short screens (200% zoom, phones turned sideways): keep the reading area free */
+@media (max-height:480px){
+  header.site{position:relative}
+  .mbar{padding-top:.35rem;padding-bottom:.35rem}
+  .mbar .btn{padding-top:.5rem;padding-bottom:.5rem}
+  .totop{display:none!important}
+  #a11y-btn{bottom:64px}
+}

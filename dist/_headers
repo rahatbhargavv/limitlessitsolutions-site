@@ -10,3 +10,19 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/style.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/a11y.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/assistant.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/dash.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fx.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/motion.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/scenes.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/site.js
+  Cache-Control: public, max-age=31536000, immutable
