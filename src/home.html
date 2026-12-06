@@ -21,26 +21,26 @@
 
 <section class="stage s-wifi" id="wifi"><div class="wrap duo">
  <div><span class="eyebrow rv">Network solutions</span><h2 class="h-thin rv">Reliable Wi-Fi, <em>zero dead zones.</em></h2>
-  <p class="sub rv">Drag the router around the floor plan and watch coverage change. Then add a mesh node to strengthen the weakest room, the same way we would on site.</p>
+  <p class="sub rv">This is the kind of Wi-Fi heatmap used to find dead zones in homes and offices. Switch from one router to planned access points, then drag them around and watch the signal change.</p>
   <div class="btns rv"><a class="btn" href="/wifi-networking/">Explore network solutions</a></div></div>
- <div class="plan" id="plan">
-  <div class="plan-top"><span class="eyebrow">Try it &middot; Wi-Fi demo</span><span class="read" id="planRead" aria-hidden="true">&nbsp;</span></div>
-  <canvas id="planCv" tabindex="0" role="application" aria-label="Interactive floor plan. Drag the router, or use the arrow keys, to see how Wi-Fi coverage changes from room to room."></canvas>
-  <div class="plan-ctl" role="group" aria-label="Move the router">
-   <button type="button" class="chipbtn" data-x="67" data-y="46" aria-pressed="true">Living room</button><button type="button" class="chipbtn" data-x="21" data-y="46" aria-pressed="false">Kitchen</button><button type="button" class="chipbtn" data-x="22" data-y="17" aria-pressed="false">Bedroom</button><button type="button" class="chipbtn" data-x="77" data-y="17" aria-pressed="false">Office</button>
-   <button type="button" class="chipbtn" id="meshBtn" aria-pressed="false">+ Add a mesh node</button>
-  </div>
-  <p class="fine">Illustration only. Real coverage depends on your walls, building and equipment.</p>
-  <p class="sr" id="planSr" aria-live="polite"></p>
+ <div class="wf">
+  <canvas id="wfCv" tabindex="0" role="application" aria-label="Wi-Fi heatmap of a floor plan. Green is strong signal, yellow is fair, red is weak. Use the buttons to switch between one router and planned access points. Arrow keys move the selected access point and Tab selects the next one."></canvas>
+  <div class="wf-leg" aria-hidden="true"><span>&minus;40</span><i></i><span>&minus;85 dBm</span></div>
+  <div class="plan-ctl" id="wfBtns" role="group" aria-label="Access point layout"><button type="button" class="chipbtn" data-m="b" aria-pressed="true">Before &middot; 1 router</button><button type="button" class="chipbtn" data-m="a" aria-pressed="false">After &middot; 3 access points</button></div>
+  <p class="wf-read" id="wfRead" aria-hidden="true">&nbsp;</p>
+  <p class="fine">Illustration only. Real coverage depends on your building, walls and equipment.</p>
+  <p class="sr" id="wfSr" aria-live="polite"></p>
  </div>
 </div></section>
 
 <section class="stage s-cams" id="cameras"><div class="wrap duo rev">
- <div class="plan dk"><canvas id="camCv" aria-label="Top-down plan of a home and yard. Select cameras to see which areas they cover." role="img"></canvas><p class="fine">Illustration only. Real placement depends on your property. Typical systems have about 2 to 8 cameras.</p><p class="sr" id="camSr" aria-live="polite"></p></div>
+ <div class="nv"><div class="nv-cmp" id="nvCmp"><div class="nv-st"><picture class="nv-col"><source type="image/avif" srcset="/assets/demo/nv-garage-1280.avif 1280w, /assets/demo/nv-garage-1920.avif 1920w, /assets/demo/nv-garage-2400.avif 2400w" sizes="(min-width:900px) 46vw, 92vw"><source type="image/webp" srcset="/assets/demo/nv-garage-1280.webp 1280w, /assets/demo/nv-garage-1920.webp 1920w, /assets/demo/nv-garage-2400.webp 2400w" sizes="(min-width:900px) 46vw, 92vw"><img src="/assets/demo/nv-garage-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="An underground parking garage with a blue car, a red car and a dark SUV parked under fluorescent lights. The left part is shown as an older black-and-white infrared camera sees it, the right part as a 4K colour camera sees it." draggable="false"></picture><picture class="nv-ir"><source type="image/avif" srcset="/assets/demo/nv-garage-1280.avif 1280w, /assets/demo/nv-garage-1920.avif 1920w, /assets/demo/nv-garage-2400.avif 2400w" sizes="(min-width:900px) 46vw, 92vw"><source type="image/webp" srcset="/assets/demo/nv-garage-1280.webp 1280w, /assets/demo/nv-garage-1920.webp 1920w, /assets/demo/nv-garage-2400.webp 2400w" sizes="(min-width:900px) 46vw, 92vw"><img src="/assets/demo/nv-garage-1280.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" draggable="false"></picture><picture class="nv-zh"><source type="image/avif" srcset="/assets/demo/nv-gzoom-hi.avif"><source type="image/webp" srcset="/assets/demo/nv-gzoom-hi.webp"><img src="/assets/demo/nv-gzoom-hi.webp" width="1240" height="698" loading="lazy" decoding="async" alt="Zoomed in on the far end of the garage: an exit door, a yellow sign and parked cars. Soft on the left as from a 1080p camera, sharp on the right as from a 4K camera." draggable="false"></picture><picture class="nv-zl"><source type="image/avif" srcset="/assets/demo/nv-gzoom-lo.avif"><source type="image/webp" srcset="/assets/demo/nv-gzoom-lo.webp"><img src="/assets/demo/nv-gzoom-lo.webp" width="170" height="96" loading="lazy" decoding="async" alt="" draggable="false"></picture></div>
+  <span class="nv-l">1080p infrared<span class="nx"> &middot; older camera</span></span><span class="nv-r">4K colour<span class="nx"> night vision</span></span><button type="button" class="nv-zb" id="nvZoom" aria-pressed="false"><b>+</b> Zoom in</button><span class="nv-tc" aria-hidden="true"></span><span class="nv-h" aria-hidden="true"><i></i></span>
+  <input type="range" class="sr" id="nvRange" min="0" max="100" value="50" aria-label="Compare an older 1080p infrared camera with a 4K colour night vision camera"></div>
+  <p class="fine">Illustration only. Real image quality depends on the camera, lighting and distance.</p></div>
  <div><span class="eyebrow rv">Security cameras</span><h2 class="h-thin rv">Protect your property, <em>monitor from your phone.</em></h2>
-  <p class="sub rv">We plan camera spots first, then install them neatly. Switch cameras on and see how much of the yard you cover.</p>
-  <div class="plan-ctl" id="camBtns" role="group" aria-label="Cameras"><button type="button" class="chipbtn" data-i="0" aria-pressed="true">Front door</button><button type="button" class="chipbtn" data-i="1" aria-pressed="false">Right side</button><button type="button" class="chipbtn" data-i="2" aria-pressed="false">Back door</button><button type="button" class="chipbtn" data-i="3" aria-pressed="false">Left side</button></div>
-  <span class="read big" id="camRead" aria-hidden="true">&nbsp;</span>
+  <p class="sub rv">We help you choose the right cameras for each spot, then install them neatly. Drag the slider to compare an older black-and-white camera with a modern 4K colour camera, then zoom in to see how much detail each one keeps.</p>
+  <span class="read big" aria-hidden="true">&larr; Drag to compare &rarr;</span><p class="sr" id="nvSr" aria-live="polite"></p>
   <div class="btns"><a class="btn" href="/security-cameras/">Camera installation</a></div></div>
 </div></section>
 

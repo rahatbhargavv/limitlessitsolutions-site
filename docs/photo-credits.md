@@ -23,3 +23,11 @@ georgian-bay (Lesly Derksen), living-room (Franco Debartolo).
 To change a scene, replace the four files with the same prefix (keep each under 350 KB), update this
 table, and rebuild. The scene for each page is chosen in `src/assets/scenes.js` (and the matching
 preload in `build.mjs`).
+
+## Demo photos
+
+All from Unsplash under the Unsplash License, downloaded 2026-12-05. Cropped to 16:9; readable licence plates and car badges blurred. Files are in `src/assets/demo/`.
+
+| File | Used on | Description | Photographer | Source |
+|---|---|---|---|---|
+| `nv-garage-*`, `nv-gzoom-*` | Home: Cameras (night vision and zoom slider) | Cars parked in a dimly lit underground garage | Haberdoedas | https://unsplash.com/photos/0R5LL3cHYZM |

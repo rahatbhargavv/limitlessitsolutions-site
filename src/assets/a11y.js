@@ -1,4 +1,4 @@
-/* Accessibility options: text size, high contrast, readable font, underlined links, stop animations.
+/* Accessibility options: text size, high contrast, readable font, underlined links. (Moving effects still calm down automatically for people whose device asks for reduced motion.)
    Settings live in localStorage("tx-a11y"); an inline script in <head> applies them before first paint. */
 (function(){
 var D=document,de=D.documentElement,btn=D.getElementById('a11y-btn'),panel=D.getElementById('a11y-panel');
@@ -7,6 +7,7 @@ var KEY='tx-a11y',CLS={c:'a11y-contrast',f:'a11y-font',l:'a11y-links',s:'a11y-st
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 var st=load();
+if(st.s){delete st.s;save(st)} /* the stop-animations option was removed; clear it for anyone who had it on */
 
 function apply(){
   de.classList.remove('a11y-t1','a11y-t2');if(st.t)de.classList.add('a11y-t'+st.t);
