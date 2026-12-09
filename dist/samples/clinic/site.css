@@ -273,3 +273,4 @@ a.card .ic{transition:background .25s,color .25s,transform .25s}
 a.card:hover .ic{background:var(--pri);color:#fff;transform:rotate(-6deg) scale(1.06)}
 .hchips .c2{right:2%;top:-3rem}.hchips .c1{right:12%;bottom:-2rem}
 @media(max-width:959px){.pimg img{max-height:300px}}
+@media(max-width:1279px){.hchips{display:none}}
