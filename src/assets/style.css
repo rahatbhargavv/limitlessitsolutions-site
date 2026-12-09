@@ -1261,3 +1261,20 @@ main .btn{white-space:normal;max-width:100%}
 .dashsec.rs.rs-cam{min-height:620px}.dashsec.rs.rs-code{min-height:600px}
 @media(max-width:700px){.dashsec.rs.rs-cam{min-height:860px}}@media(max-width:600px){.dashsec.rs.rs-code{min-height:680px}}
 @media(min-width:701px) and (max-width:899px){.dashsec.rs.rs-cam{min-height:620px}}@media(min-width:601px) and (max-width:899px){.dashsec.rs.rs-code{min-height:600px}}
+/* 2026-12-08 Web Development page: proof scores sit three across, sized for a side column */
+body.inner .web-score{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+body.inner .web-score b{font-size:clamp(2.2rem,5vw,3.2rem)!important}
+body.inner .web-score span{font-size:.9rem}
+body.inner .hero .chips{margin-top:1.4rem}
+body.inner .web-own b{font-size:clamp(1.6rem,3vw,2.2rem)!important;line-height:1.1}
+/* 2026-12-09 calmer code screen behind the Web Development page: the code stays visible but sits back,
+   so headings and text read first. The live blur is dropped (it repainted every frame over moving text). */
+.dt-code .pl{opacity:.42}
+.dt-code::before{display:none}
+.dt-code::after{background:linear-gradient(90deg,rgba(6,8,11,.74) 0,rgba(6,8,11,.52) 50%,rgba(6,8,11,.22) 100%),radial-gradient(ellipse 80% 75% at 45% 50%,transparent 50%,rgba(0,0,0,.55) 100%)}
+/* 2026-12-09 mobile speed: on phones the homepage title fades in by itself as soon as the page paints,
+   instead of waiting for the scripts to mark it visible. Same rise-and-fade as before. */
+@keyframes titleIn{from{opacity:.01;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (max-width:759px){html .title.rv{opacity:1;filter:none;transform:none;transition:none;animation:titleIn 1s cubic-bezier(.2,.8,.2,1) .05s both}}
+@media (max-width:759px) and (prefers-reduced-motion:reduce){html .title.rv{animation:none}}
+html.a11y-still .title.rv{animation:none}
