@@ -75,6 +75,12 @@
   ['type','need','urgency'].forEach(function(n){
     f.querySelectorAll('input[name='+n+']').forEach(function(r){r.addEventListener('change',function(){err('e-'+n)})});
   });
+  // website questions: shown only when "Web development" is picked; arriving from the web page preselects it
+  var wx=document.getElementById('web-extra');
+  function syncWeb(){if(!wx)return;var on=checked('need')==='Web development';wx.hidden=!on;wx.querySelectorAll('input').forEach(function(i){i.disabled=!on})}
+  f.querySelectorAll('input[name=need]').forEach(function(r){r.addEventListener('change',syncWeb)});
+  try{if(new URLSearchParams(location.search).get('need')==='web'){var wr=f.querySelector('input[name=need][value="Web development"]');if(wr)wr.checked=true}}catch(e){}
+  syncWeb();
   f.elements.consent.addEventListener('change',function(){if(f.elements.consent.checked)err('e-consent')});
   document.getElementById('next').onclick=function(){
     var ok=true;
@@ -97,7 +103,7 @@
     fd.set('replyto',v('email'));
     function fallback(){
       btn.disabled=false;btn.textContent='Send my request';
-      var body='Name: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nPostal: '+v('postal')+'\nFor: '+checked('type')+' / '+checked('need')+' / '+checked('urgency')+'\n\n'+v('description');
+      var body='Name: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nPostal: '+v('postal')+'\nFor: '+checked('type')+' / '+checked('need')+' / '+checked('urgency')+(checked('need')==='Web development'?'\nWebsite: '+(checked('web_kind')||'-')+' / pages: '+(checked('web_pages')||'-')+' / current site: '+(v('current_site')||'-'):'')+'\n\n'+v('description');
       var mail='mailto:'+C.email+'?subject='+encodeURIComponent('Quote request: '+checked('need'))+'&body='+encodeURIComponent(body);
       var e=document.getElementById('e-send');
       e.innerHTML='Sorry, that did not send. Your answers are still here. <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> or <a href="'+esc(mail)+'">email us this request</a>.';
