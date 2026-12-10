@@ -173,7 +173,7 @@ function update(){
     var s=segs[i];A=s.key;local=Math.max(-.5,Math.min(.5,(ref-s.top)/Math.max(1,s.h)-.5));
     var j=i+1;while(j<segs.length&&segs[j].key===A)j++;
     if(j<segs.length){B=segs[j].key;var Wd=VH*.55,yb=segs[j].top;t=Math.max(0,Math.min(1,(ref-(yb-Wd))/Wd))}
-    if(B&&!(els[B]&&els[B].loaded)){make(B,false);t=0}
+    if(B&&!(els[B]&&els[B].loaded)){if(firstO.loaded)make(B,false);t=0}
   }else{local=Math.max(-.5,Math.min(.5,scrollY/Math.max(1,VH)-.5))}
   var e=reduce?(t<.5?0:1):ease(t);
   var pxS=reduce?0:1, bgY=-local*16*pxS, fgY=-local*40*pxS, bgX=-mx*4*pxS, fgX=-mx*12*pxS, bgMY=-my*3*pxS, fgMY=-my*8*pxS;
