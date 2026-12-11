@@ -27,7 +27,7 @@ const CABLING_ITEMS = /cabl|cat6|ethernet|ceiling|patch|rack|closet|server|nas|u
 
 export function buildQA({ services, catalog, roadmap, blog, generalFaq, C }) {
   const tokens = s => s.replace(/\{PHONE\}/g, C.phone).replace(/\{EMAIL\}/g, C.email).replace(/\{QUOTE\}/g, "/contact/#quote")
-    .replace(/\{AREA\}/g, `${C.onsiteArea}, with remote support across ${C.remoteArea}`);
+    .replace(/\{AREA\}/g, `on-site engagements across ${C.onsiteArea}, remote services across ${C.remoteArea}`);
   const clean = s => String(s).replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(/&amp;/g, "&").replace(/\$\{C\.responseTime\}/g, C.responseTime).trim();
   const hand = QA.map(e => ({ ...e, a: tokens(e.a), gen: false }));
   const gen = [];
