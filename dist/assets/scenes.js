@@ -12,6 +12,8 @@ var D=document,de=D.documentElement,W=window,home=D.body.classList.contains('hom
 var reduce=!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches)||D.documentElement.classList.contains('a11y-still');
 var fine=!!(W.matchMedia&&W.matchMedia('(pointer:fine)').matches);
 var AR=16/9;
+/* true when WebGL is drawn in software (no graphics acceleration): the WebGL effects are skipped there */
+function softGL(g){try{var e=g.getExtension('WEBGL_debug_renderer_info'),r=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER);return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(r||'')}catch(x){return false}}
 
 /* ---------- scene config: file prefix, night amount (tints the mist), optional foreground, living details ---------- */
 var SCENES={
@@ -82,7 +84,8 @@ var INNER={code:function(){
 function buildWater(sc,art,w,img){
   if(reduce||!art||art.querySelector('.wtr'))return;
   var c=D.createElement('canvas');c.className='wtr';c.style.top=w.y+'%';c.style.height=(100-w.y)+'%';
-  var g=null;try{g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'})}catch(e){}
+  var g=null;try{g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})}catch(e){}
+  if(g&&softGL(g))g=null;
   if(!g)return;
   var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var fs=['precision mediump float;uniform sampler2D I;uniform vec2 R;uniform float T,Y,A;',
@@ -186,7 +189,9 @@ function update(){
   var nA=SCENES[A].night,nB=B?SCENES[B].night:nA;nightNow=nA+(nB-nA)*e;
   mistX=-mx*.04;mistY=my*.03}
 
-/* ---------- mist + dust (WebGL, optional) ---------- */
+/* ---------- mist + dust (WebGL, optional) ----------
+   failIfMajorPerformanceCaveat: skip WebGL effects when the device has no graphics acceleration
+   (software rendering would make them slow); the still photo shows instead. */
 var cv=D.getElementById('world'),gl=null,U={},raf=0,lastGL=0,start=performance.now(),active=true;
 var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 var FS=['precision mediump float;uniform vec2 R,O;uniform float T,F,N;',
@@ -207,7 +212,8 @@ function sizeGL(){if(!gl)return;var w=Math.max(2,Math.round(cv.clientWidth*.5)),
 function visible(){var lim=home?(function(){var s=D.getElementById('stages');return s?s.offsetTop+s.offsetHeight:Infinity})():(function(){var h=D.querySelector('main .hero');return h?h.offsetTop+h.offsetHeight:innerHeight})();
   return scrollY<lim+60}
 if(cv){try{
-  gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'low-power'});
+  gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
+  if(gl&&softGL(gl))gl=null;
   if(gl){var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    var loc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
