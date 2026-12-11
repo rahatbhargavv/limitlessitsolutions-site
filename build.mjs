@@ -192,7 +192,13 @@ fs.cpSync("src/assets",OUT+"/assets",{recursive:true});
 {const p=OUT+"/assets/style.css";const c=fs.readFileSync(p,"utf8").replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," ").replace(/\s*([{};])\s*/g,"$1").replace(/;}/g,"}").trim();fs.writeFileSync(p,c)}
 const today=new Date().toISOString().slice(0,10);
 write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(u=>`<url><loc>${C.url}${u}</loc><lastmod>${today}</lastmod></url>`).join("")}</urlset>`);
-write("llms.txt",`# ${C.name}\n\n> IT services for businesses and homes (${reach}): Wi-Fi and network setup, security cameras, computer help and tech checkups. Honest quotes, plain language.\n\n## Pages\n${pages.map(u=>"- "+C.url+u).join("\n")}\n\n## Contact\n- Email: ${C.email}\n- Phone: ${C.phone}\n- Service area: ${reach}\n`);
+// llms.txt (llmstxt.org): markdown links with a short description, grouped, read from each built page
+{const dec=x=>x.replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+ const info=u=>{const h=fs.readFileSync(path.join(OUT,u,"index.html"),"utf8");const t=dec((h.match(/<title>([^<]*)/)||[,""])[1]).split(" | ")[0];const n=u==="/"?"Home":u==="/services/"?"All services":t;const d=dec((h.match(/<meta name="description" content="([^"]*)/)||[,""])[1]);return `- [${n}](${C.url}${u}): ${d}`};
+ const grp=(name,list)=>list.length?`## ${name}\n${list.map(info).join("\n")}\n\n`:"";
+ const opt=["/privacy/","/terms/"],co=["/","/about/","/faq/","/contact/"],guides=pages.filter(u=>u.startsWith("/blog/"));
+ const svc=pages.filter(u=>!opt.includes(u)&&!co.includes(u)&&!guides.includes(u));
+ write("llms.txt",`# ${C.name}\n\n> Networking · Web Development · Security Systems for businesses and homes. ${reach}. Wi-Fi and network setup, structured cabling, security cameras, websites, computer help and IT health checks, with a written quote before any work starts.\n\n- Email: ${C.email}\n- Phone: ${C.phone}\n- Service area: ${reach}\n\n`+grp("Services",svc)+grp("Company",co.filter(u=>pages.includes(u)))+grp("Guides",guides)+grp("Optional",opt.filter(u=>pages.includes(u))).trimEnd()+"\n")}
 // Pages Functions (www redirect + /api/chat) run for pages only, never for images, fonts, scripts or styles
 write("_routes.json",JSON.stringify({version:1,include:["/*"],exclude:["/assets/*"]}));
 write("robots.txt",`User-agent: *\nAllow: /\nSitemap: ${C.url}/sitemap.xml\n`);
