@@ -8,7 +8,7 @@
 
 ## Services
 - [All services](https://triidenx.com/services/): Network solutions, security camera systems, computer & device support, business IT services and IT health checks. On site across Ontario · Remote support across Canada.
-- [Network Solutions](https://triidenx.com/wifi-networking/): Wi-Fi design and installation, network troubleshooting, network security and wired networks for businesses and homes, on site across Ontario, remote across Canada.
+- [Network Solutions](https://triidenx.com/wifi-networking/): Business Wi-Fi and network installation, on site across Ontario, remote across Canada: Wi-Fi site surveys, access points, managed switches and VLANs, firewalls and VPN, backup internet, troubleshooting and home networks.
 - [Structured Cabling & Racks](https://triidenx.com/structured-cabling/): Cat6 and Cat6A network cabling, rack and network closet builds, and server and NAS setup, on site across Ontario, remote across Canada. Every run tested and labelled.
 - [Security Camera Systems](https://triidenx.com/security-cameras/): Security camera system design, installation, recording and remote viewing for businesses and homes, on site across Ontario, remote across Canada.
 - [Web Development](https://triidenx.com/website-development/): Professional website design and development for businesses, on site across Ontario, remote across Canada: mobile-friendly pages, quote forms, domain and email setup, full SEO and monthly SEO.

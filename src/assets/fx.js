@@ -72,8 +72,9 @@ cv.addEventListener('keydown',function(e){if(e.key==='Tab'&&aps.length>1&&!e.shi
 document.querySelectorAll('#wfBtns [data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');aps=SET[mode].map(function(p){return {x:p.x,y:p.y,n:p.n}});sel=0;
  document.querySelectorAll('#wfBtns [data-m]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});compute();say()})});
 function size(){fit(cv,W,H);dirty=true}
-size();addEventListener('resize',size);compute();
-vis(cv,function(v){run=v;if(v)dirty=true});requestAnimationFrame(frame);
+size();addEventListener('resize',size);
+/* the heatmap is only calculated once it scrolls into view, so it adds nothing to page load */
+var done=false;vis(cv,function(v){run=v;if(v){if(!done){done=true;compute()}dirty=true}});requestAnimationFrame(frame);
 })();
 
 /* ---------- Tech checkup terminal ---------- */
