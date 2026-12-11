@@ -59,7 +59,7 @@
     name:['e-name','Please enter your name.',function(x){return x.length>=2}],
     phone:['e-phone','Enter a valid phone number.',function(x){return /^[0-9+()\-\s.]{7,20}$/.test(x)}],
     email:['e-email','Enter a valid email address.',function(x){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)}],
-    postal:['e-postal','Enter a Canadian postal code, like M5V 2T6.',function(x){return /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(x)}]
+    postal:['e-postal','Enter a Canadian postal code, like M5V 2T6.',function(x){return !x||/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(x)}]
   };
   function checkField(n,show){
     var r=RULES[n],el=f.elements[n],good=r[2](el.value.trim());

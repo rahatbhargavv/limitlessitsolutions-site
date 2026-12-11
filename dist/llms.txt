@@ -7,31 +7,31 @@
 - Service area: On site across Ontario · Remote support across Canada
 
 ## Services
-- [All services](https://triidenx.com/services/): Network solutions, security camera systems, computer & device support, business IT services and IT health checks. On site across Ontario · Remote support across Canada.
-- [Network Solutions](https://triidenx.com/wifi-networking/): Business Wi-Fi and network installation, on site across Ontario, remote across Canada: Wi-Fi site surveys, access points, managed switches and VLANs, firewalls and VPN, backup internet, troubleshooting and home networks.
-- [Structured Cabling & Racks](https://triidenx.com/structured-cabling/): Cat6 and Cat6A network cabling, rack and network closet builds, and server and NAS setup, on site across Ontario, remote across Canada. Every run tested and labelled.
-- [Security Camera Systems](https://triidenx.com/security-cameras/): Security camera system design, installation, recording and remote viewing for businesses and homes, on site across Ontario, remote across Canada.
-- [Web Development](https://triidenx.com/website-development/): Professional website design and development for businesses, on site across Ontario, remote across Canada: mobile-friendly pages, quote forms, domain and email setup, full SEO and monthly SEO.
-- [Computer & Device Support](https://triidenx.com/computer-help/): Computer setup and migration, repair and upgrades, data protection and home device support, on site across Ontario, remote across Canada.
-- [Business IT Services](https://triidenx.com/business-it/): IT services for offices, retail, clinics and commercial sites: office networks, staff devices, data backup, cybersecurity essentials and on-site or remote support, on site across Ontario, remote across Canada.
-- [IT Health Checks](https://triidenx.com/support-plans/): A yearly IT health check for your home or business: updates, backups, security, Wi-Fi and cameras. On site across Ontario · Remote support across Canada.
+- [All services](https://triidenx.com/services/): Every Triidenx service: networks and cabling, security cameras, websites, computer support, business IT and IT health checks. Ontario and Canada.
+- [Network Solutions](https://triidenx.com/wifi-networking/): Business Wi-Fi and network installation in Ontario: site surveys, access points, managed switches and VLANs, firewalls, VPN and backup internet.
+- [Structured Cabling & Racks](https://triidenx.com/structured-cabling/): Cat6 and Cat6A network cabling, rack and network closet builds, and server and NAS setup in Ontario. Every run tested and labelled.
+- [Security Camera Systems](https://triidenx.com/security-cameras/): Security camera systems for businesses and homes in Ontario: site walk and camera plan, IP and PoE cameras, NVR or cloud recording, phone viewing.
+- [Web Development](https://triidenx.com/website-development/): Website design and development for businesses: fast, mobile-friendly sites, quote forms, domain and email setup, full SEO and monthly SEO.
+- [Computer & Device Support](https://triidenx.com/computer-help/): Computer setup, repair, upgrades, data transfer, backup and device help for businesses and homes. On site in Ontario, remote across Canada.
+- [Business IT Services](https://triidenx.com/business-it/): IT services for offices, shops and clinics in Ontario: staff computers, data backup, cybersecurity essentials, technology audits and on-site or remote support.
+- [IT Health Checks](https://triidenx.com/support-plans/): A yearly IT health check for businesses and homes: network, Wi-Fi, cameras, computers, backups and security, with a written report.
 
 ## Company
-- [Home](https://triidenx.com/): Professional network, Wi-Fi, security camera, web development and computer services for businesses and homes. On site across Ontario · Remote support across Canada. Written quote before any work starts.
+- [Home](https://triidenx.com/): Networks, Wi-Fi, security cameras, websites and computer support for businesses and homes. On site across Ontario, remote across Canada. Written quotes.
 - [About Triidenx IT Solutions](https://triidenx.com/about/): Triidenx IT Solutions provides IT services for businesses and homes, backed by 5+ years in the field. On site across Ontario, remote support across Canada.
-- [FAQ](https://triidenx.com/faq/): Answers to common questions about Triidenx IT Solutions.
+- [FAQ](https://triidenx.com/faq/): Answers about Triidenx IT Solutions: where we work, quotes, what we do for businesses and homes, payment, scheduling and support after the job.
 - [Get a Quote](https://triidenx.com/contact/): Request a written quote for IT services. On site across Ontario · Remote support across Canada. Takes about a minute.
 
 ## Guides
 - [Helpful IT Guides](https://triidenx.com/blog/): Plain-language guides on Wi-Fi, cameras, computers and websites from Triidenx IT Solutions.
-- [What every small business website needs: a 12-point checklist](https://triidenx.com/blog/small-business-website-checklist/): Twelve things a small business website in Ontario needs to win customers: speed, phones, SEO, Google Business Profile, accessibility and ownership.
-- [Why is my home Wi-Fi so slow? 7 common causes](https://triidenx.com/blog/slow-wifi-causes/): Seven everyday reasons Wi-Fi slows down at home, and what you can try before calling someone.
-- [How many security cameras does a home or small shop need?](https://triidenx.com/blog/how-many-security-cameras/): A simple way to think about how many cameras you need for your home or business.
-- [How to move your files to a new computer without losing anything](https://triidenx.com/blog/transfer-data-new-computer/): A friendly checklist for moving your files, photos and settings to a new computer safely.
-- [A small business Wi-Fi checklist: 8 things to get right](https://triidenx.com/blog/small-business-wifi-checklist/): A practical checklist for shops, clinics and small offices to keep Wi-Fi reliable and safer.
-- [My computer is slow: what to try before you replace it](https://triidenx.com/blog/computer-slow-what-to-do/): Simple steps to speed up a slow computer, and how to tell if it is time for a new one.
-- [What to check before you hire someone for IT help](https://triidenx.com/blog/what-to-check-before-hiring-it-help/): Questions to ask before hiring an IT provider for your home or business.
+- [Small Business Website Checklist: 12 Points](https://triidenx.com/blog/small-business-website-checklist/): Twelve things a small business website in Ontario needs to win customers: speed, phones, SEO, Google Business Profile, accessibility and ownership.
+- [Why Is My Wi-Fi Slow? 7 Common Causes](https://triidenx.com/blog/slow-wifi-causes/): Seven everyday reasons Wi-Fi slows down at home, and what you can try before calling someone.
+- [How Many Security Cameras Do You Need?](https://triidenx.com/blog/how-many-security-cameras/): A simple way to think about how many cameras you need for your home or business.
+- [Move Files to a New Computer Safely](https://triidenx.com/blog/transfer-data-new-computer/): A friendly checklist for moving your files, photos and settings to a new computer safely.
+- [Small Business Wi-Fi Checklist: 8 Steps](https://triidenx.com/blog/small-business-wifi-checklist/): A practical checklist for shops, clinics and small offices to keep Wi-Fi reliable and safer.
+- [Slow Computer? What to Try First](https://triidenx.com/blog/computer-slow-what-to-do/): Simple steps to speed up a slow computer, and how to tell if it is time for a new one.
+- [What to Check Before Hiring IT Help](https://triidenx.com/blog/what-to-check-before-hiring-it-help/): Questions to ask before hiring an IT provider for your home or business.
 
 ## Optional
-- [Privacy Policy](https://triidenx.com/privacy/): How Triidenx IT Solutions handles your personal information.
-- [Terms of Service](https://triidenx.com/terms/): Terms for using this site and Triidenx IT Solutions services.
+- [Privacy Policy](https://triidenx.com/privacy/): How Triidenx IT Solutions collects, uses, stores and protects the personal information you share through this website and our services.
+- [Terms of Service](https://triidenx.com/terms/): The terms that apply when you use this website or hire Triidenx IT Solutions for networking, camera, website or computer work.

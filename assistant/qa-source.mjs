@@ -44,9 +44,9 @@ E("about","general","/about/","Triidenx IT Solutions provides IT services for bu
  "who are you | tell me about your company | about triidenx | who is triidenx | about you | about the company | what is triidenx | company info | background",["experience","who-comes"]),
 E("experience","general","/about/","We bring 5+ years in the field across networks, cameras and computers. Every project is planned, quoted in writing, tested and documented at handover.",
  "how long have you been in business | how experienced are you | years of experience | how long have you been doing this | are you experienced | are you new | is this a new company | how old is your company",["who-comes","certified"]),
-E("team","general","/about/","We don't list staff on the website. Every project has a dedicated project lead who stays your contact from the quote to handover.",
+E("team","general","/about/","We don't list staff on the website. Every project has one point of contact who stays with you from the quote to handover.",
  "how many employees | how big is your team | is it one guy | who owns triidenx | who is the owner | owner name | how many technicians | team size | who works there",["who-comes"]),
-E("who-comes","general","/about/","A dedicated project lead plans your job and stays your contact from quote to handover, so you always know who to call.",
+E("who-comes","general","/about/","One point of contact plans your job and stays with you from quote to handover, so you always know who to call.",
  "who will come to my house | who does the work | will the same person come | do you send subcontractors | who installs | who will i deal with",["quote-how"]),
 E("name","general","/about/","Triidenx IT Solutions is our business name. You can read more about how we work at /about/.",
  "what does triidenx mean | why the name triidenx | how do you pronounce triidenx | meaning of the name | triidenx spelling",[]),
@@ -346,7 +346,7 @@ E("pc-mac","computers","/computer-help/","Yes. We work with Mac and Windows comp
  "do you fix macs | apple computers | macbook help | imac | do you work on mac | windows and mac | chromebook",["pc-setup"]),
 
 // ---------- business ----------
-E("svc-business","business","/business-it/","Business IT Services covers office networks and Wi-Fi, staff computers and shared devices, data backup and cybersecurity essentials, and on-site or remote support, delivered under a dedicated project lead.",
+E("svc-business","business","/business-it/","Business IT Services covers office networks and Wi-Fi, staff computers and shared devices, data backup and cybersecurity essentials, and on-site or remote support, with one point of contact from quote to handover.",
  "business it | it for my business | small business it | office it support | it company for my business | it services for companies | business technology | commercial it | it support for my office | managed services",["biz-ongoing","biz-audit","included-business-it"]),
 E("biz-ongoing","business","/business-it/","Yes, ongoing support is available on request, on site or remotely. If you'd like a regular support arrangement, tell us what you need and we'll work out the right approach for you.",
  "ongoing support | monthly it support | managed it | it contract | retainer | support plan for business | regular it help | help desk | outsourced it | it on call",["checkup","biz-monthly"]),
