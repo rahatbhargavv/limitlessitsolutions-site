@@ -6,7 +6,10 @@ const OUT="dist";fs.rmSync(OUT,{recursive:true,force:true});
 const area=`${C.city}, ${C.region}`;
 const inArea=C.localSEO?` in ${area}`:"";
 const reach=`On-site engagements across ${C.onsiteArea}${C.remoteArea?`, remote services across ${C.remoteArea}`:""}`;
-const served=[{"@type":"State","name":C.onsiteArea},...(C.remoteArea?[{"@type":"Country","name":C.remoteArea}]:[])];
+const PA=C.priorityAreas||{counties:[],cities:[]};
+const served=[...PA.counties.map(n=>({"@type":"AdministrativeArea","name":n+", Ontario"})),...PA.cities.map(n=>({"@type":"City","name":n+", Ontario"})),
+ {"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":43.6532,"longitude":-79.3832},"geoRadius":String(C.radiusKm*1000)},
+ {"@type":"State","name":C.onsiteArea},...(C.remoteArea?[{"@type":"Country","name":C.remoteArea}]:[])];
 const DEV=process.env.DEV==="1";
 const isPh=v=>typeof v==="string"&&v.trim().startsWith("[");
 const ph=(v,fb="")=>isPh(v)?(DEV?`<span class="ph">${v}</span>`:fb):v;
@@ -223,7 +226,7 @@ write("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http:/
  const grp=(name,list)=>list.length?`## ${name}\n${list.map(info).join("\n")}\n\n`:"";
  const opt=["/privacy/","/terms/"],co=["/","/about/","/faq/","/contact/"],guides=pages.filter(u=>u.startsWith("/blog/"));
  const svc=pages.filter(u=>!opt.includes(u)&&!co.includes(u)&&!guides.includes(u));
- write("llms.txt",`# ${C.name}\n\n> Networking · Web Development · Security Systems for businesses and homes. ${reach}. Wi-Fi and network setup, structured cabling, security cameras, websites, computer help and IT health checks, with a written quote before any work starts.\n\n- Email: ${C.email}\n- Phone: ${C.phone}\n- Coverage: ${reach}\n\n`+grp("Services",svc)+grp("Company",co.filter(u=>pages.includes(u)))+grp("Guides",guides)+grp("Optional",opt.filter(u=>pages.includes(u))).trimEnd()+"\n")}
+ write("llms.txt",`# ${C.name}\n\n> Networking · Web Development · Security Systems for businesses and homes. ${reach}. Wi-Fi and network setup, structured cabling, security cameras, websites, computer help and IT health checks, with a written quote before any work starts.\n\n- Email: ${C.email}\n- Phone: ${C.phone}\n- Coverage: ${reach}\n- Main on-site areas: Grey, Bruce, Dufferin, Huron and Middlesex counties, and the Greater Toronto Area with about ${C.radiusKm} km around it\n\n`+grp("Services",svc)+grp("Company",co.filter(u=>pages.includes(u)))+grp("Guides",guides)+grp("Optional",opt.filter(u=>pages.includes(u))).trimEnd()+"\n")}
 // Pages Functions (www redirect + /api/chat) run for pages only, never for images, fonts, scripts or styles
 write("_routes.json",JSON.stringify({version:1,include:["/*"],exclude:["/assets/*"]}));
 write("robots.txt",`User-agent: *\nAllow: /\nSitemap: ${C.url}/sitemap.xml\n`);

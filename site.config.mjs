@@ -5,7 +5,13 @@ export default {
   url: "https://triidenx.com",
   city: "Toronto",
   region: "Ontario",
-  radiusKm: 60,                 // kept for schema only; public copy uses the service area lines below
+  radiusKm: 300,                // schema only (not shown): on-site focus is about 300 km around the GTA
+  // schema only (not shown on pages): areas served first, in order of priority
+  priorityAreas: {
+    counties: ["Grey County","Bruce County","Dufferin County","Huron County","Middlesex County"],
+    cities: ["Owen Sound","Durham","Dundalk","Chatsworth","Wiarton","Hanover","Shelburne","Orangeville","Mulmur","Melancthon","Sauble Beach","Tara","Kincardine","Goderich","Wingham","London","Strathroy",
+             "Toronto","Mississauga","Brampton","Vaughan","Markham","Richmond Hill","Oakville","Burlington","Hamilton","Milton","Caledon","Newmarket","Aurora","Barrie","Oshawa","Whitby","Ajax","Pickering","Guelph","Kitchener","Waterloo","Cambridge","Peterborough","St. Catharines","Niagara Falls"]
+  },
   onsiteArea: "Ontario",        // where we do on-site visits
   remoteArea: "Canada",         // where we offer remote support ("" = no remote support)
   localSEO: false,              // true = add " in Toronto, Ontario" to page titles (better local ranking, less "universal")
