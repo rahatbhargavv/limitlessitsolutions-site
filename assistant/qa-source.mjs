@@ -491,8 +491,8 @@ E("pc-browser","computers","/blog/computer-slow-what-to-do/","Dozens of open tab
  "browser slow | chrome slow | too many tabs | browser extensions | homepage changed | search engine changed | browser pop ups",["pc-virus"]),
 
 // ---------- more business ----------
-E("biz-email-domain","business","/business-it/","We set up email on your staff's computers and devices. For Microsoft 365 or Google Workspace, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a quote at {QUOTE}.",
- "business email | email with my domain | info@ email | company email setup | outlook for business | gsuite | microsoft 365 for business",["notyet-microsoft-365-and-google-workspace-setup","pc-email"]),
+E("biz-email-domain","business","/business-it/","Yes. We set up Microsoft 365 and Google Workspace for businesses: email on your own domain (like info@yourbusiness.ca), staff accounts, and email on every computer and phone. We also add new staff and remove access when people leave. Call {PHONE} or request a quote at {QUOTE}.",
+ "business email | email with my domain | info@ email | company email setup | outlook for business | gsuite | microsoft 365 for business",["offer-microsoft-365-and-google-workspace-setup","pc-email"]),
 E("biz-shared-files","business","/business-it/","We can set up a NAS for shared office files, with backup, so your team works from one place.",
  "shared drive | shared folder for office | file sharing for staff | central storage | office file server | team files",["cab-nas","biz-backup"]),
 E("biz-ransomware","business","/business-it/","Disconnect affected computers from the network and don't pay before getting advice. Call {PHONE}; we don't offer round-the-clock cover but respond as soon as possible. Good backups and security essentials are the best protection.",
@@ -678,7 +678,7 @@ export const MERGE = {
  "notyet-home-theatre-and-projector":"audio-video","notyet-monthly-it-support-plans":"biz-monthly","notyet-monthly-network-and-wi-fi-maintenance":"biz-monthly",
  "notyet-monthly-cctv-maintenance":"biz-monthly","notyet-backup-monitoring":"biz-monthly","notyet-online-store-setup":"biz-website",
  "notyet-pos-installs-and-configuration":"biz-pos",
- "notyet-business-phone-voip":"biz-phone","notyet-microsoft-365-and-google-workspace-setup":"biz-email-domain",
+ "notyet-business-phone-voip":"biz-phone","offer-microsoft-365-and-google-workspace-setup":"biz-email-domain",
  "offer-business-it-support":"svc-business","offer-office-network-setup":"wifi-office","offer-retail-and-restaurant-wi-fi":"wifi-office",
  "offer-employee-computer-setup":"biz-staff-pcs","offer-video-conferencing-setup":"biz-video","offer-business-data-backup":"biz-backup",
  "offer-cybersecurity-essentials":"biz-security","offer-employee-security-awareness":"biz-training","offer-business-technology-consulting":"svc-business",
