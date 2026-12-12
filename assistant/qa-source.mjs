@@ -336,7 +336,7 @@ E("home-devices","computers","/computer-help/","Yes. We set up smart TVs, stream
  "smart tv setup | streaming device | apple tv | roku | fire stick | chromecast | smart speaker | alexa setup | google home setup | sonos | home office setup | set up my tv",["wifi-devices-connect","tv-mount"]),
 E("tv-mount","computers","/computer-help/","Yes, TV wall mounting is one of our services. Any new power outlet behind the TV needs a licensed electrician.",
  "tv mounting | mount my tv | tv wall mount | hang my tv | install tv on wall | tv bracket",["home-devices","electrical"]),
-E("training","computers","/computer-help/","Yes. We offer patient, plain-language technology training, one-on-one, including for seniors.",
+E("training","computers","/computer-help/","Yes. We offer one-on-one technology training, including for seniors.",
  "computer lessons | teach me | technology training | help for seniors | training for my parents | learn to use my computer | how to use my iphone | tech tutoring | lessons",["home-devices"]),
 E("phone-tablet","computers","/computer-help/","We help connect phones and tablets to Wi-Fi, email and accounts, and offer training. Phone and tablet hardware repairs, such as screens or batteries, aren't listed among our services.",
  "iphone repair | phone screen | fix my phone | ipad repair | tablet repair | phone battery | samsung repair | phone help | set up my iphone | android setup",["training"]),
@@ -479,7 +479,7 @@ E("pc-licence","computers","/computer-help/","We install software you have a lic
  "windows activation | product key | microsoft office licence | crack software | free office | activate windows | office 365 sign in",["pc-software"]),
 E("pc-kids","computers","/computer-help/","Yes. We set up kids' and school laptops with parental controls, sensible settings and backups.",
  "set up kids laptop | school laptop setup | laptop for my child | parental controls on computer | family computer | student laptop",["wifi-parental"]),
-E("pc-seniors","computers","/computer-help/","Yes. We set up devices for older family members and give patient, plain-language lessons so they feel confident using them.",
+E("pc-seniors","computers","/computer-help/","Yes. We set up devices for older family members and give clear, one-on-one lessons so they feel confident using them.",
  "help for my elderly parents | grandparents computer | seniors tablet setup | simple computer for senior | teach my mom",["training"]),
 E("pc-phishing","computers","/computer-help/","Don't click links or open attachments in suspicious emails or texts. If you already entered a password, change it from a safe device and turn on multi-factor authentication. We can help secure your accounts.",
  "phishing email | suspicious email | i clicked a link | fake email from bank | scam text | did i get hacked | suspicious attachment",["pc-security","scam"]),
@@ -517,7 +517,7 @@ E("biz-backup-internet","business","/blog/small-business-wifi-checklist/","Plan 
  "backup internet | internet down at store | failover | second internet line | what if internet goes down | redundancy",["biz-audit"]),
 
 // ---------- more general ----------
-E("plain","general","/about/","Yes. We explain everything in plain language and show you how it works, without jargon.",
+E("plain","general","/about/","Yes. We explain everything clearly and show you how it works.",
  "do you explain things simply | i am not good with tech | im not technical | plain language | will i understand | can you explain simply | not tech savvy",["handover","training"]),
 E("tidy","general","/about/","Yes. Installs are tidy: cables hidden where possible, labelled, and openings kept small and neat.",
  "do you clean up | will it be neat | tidy installation | messy installers | will you leave a mess | hide wires",["cab-route","handover"]),
