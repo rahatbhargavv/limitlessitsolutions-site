@@ -38,7 +38,7 @@ E("language","general","","This assistant answers in English. For help in anothe
  "do you speak french | parlez vous francais | hindi | punjabi | do you speak spanish | other languages | can you speak urdu | mandarin | tamil | gujarati",["human"]),
 
 // ---------- company ----------
-E("services","general","/services/","We offer six service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Web Development, Computer & Device Support, Business IT Services and IT Health Checks. Every job starts with a written quote.",
+E("services","general","/services/","We offer six service lines: Network Solutions (Wi-Fi, wired networks and cabling), Security Camera Systems, Web Development, Computer & Device Support, Business IT Services and IT Audits & Health Checks. Every job starts with a written quote.",
  "what services do you offer | what do you do | what do you guys do | list of services | services | what can you help with | what kind of work do you do | what do you specialize in | do you do it | it services | tech services | what does triidenx do",["svc-wifi","svc-cameras","svc-computers","svc-business"]),
 E("about","general","/about/","Triidenx IT Solutions provides IT services for commercial and residential projects: networks and structured cabling, Wi-Fi, security camera systems and computer support, built on 5+ years in the field. Coverage: {AREA}.",
  "who are you | tell me about your company | about triidenx | who is triidenx | about you | about the company | what is triidenx | company info | background",["experience","who-comes"]),
@@ -352,7 +352,7 @@ E("biz-ongoing","business","/business-it/","Yes, ongoing support is available on
  "ongoing support | monthly it support | managed it | it contract | retainer | support plan for business | regular it help | help desk | outsourced it | it on call",["checkup","biz-monthly"]),
 E("biz-monthly","checkup","/support-plans/","We offer an annual IT Health Check and ongoing support on request. For regular monthly support or maintenance, tell us what you need and we'll work out the right solution for you. Call {PHONE} or request a quote at {QUOTE}.",
  "monthly plan | monthly maintenance | subscription it support | monthly network maintenance | monthly cctv maintenance | backup monitoring",["checkup"]),
-E("biz-audit","business","/business-it/","Yes. We audit your current network, devices and backups, then send written recommendations with clear priorities.",
+E("biz-audit","checkup","/support-plans/","Yes. Our IT audit reviews your network, Wi-Fi, cameras, computers, backups and accounts, then gives you a written report with clear priorities. After that, a yearly health check keeps it up to date.",
  "it audit | technology audit | review our it | assess our setup | it assessment | security assessment | network audit | check our systems",["biz-existing"]),
 E("biz-existing","business","/business-it/","Yes. We start by reviewing what you have, then recommend only the changes that are worth it, in a written quote.",
  "work with our existing setup | we already have an it guy | can you work with our current provider | keep our equipment | co managed | fix what we have",["biz-audit"]),
@@ -376,11 +376,11 @@ E("biz-passwords","business","/business-it/","We only access what the job needs,
  "how do you handle our passwords | admin access | who has access to our systems | do you keep our logins | data handling",["privacy-data"]),
 
 // ---------- IT Health Check ----------
-E("checkup","checkup","/support-plans/","The IT Health Check is one visit a year to keep your network, computers and cameras secure, backed up and working, with a clear written report of what we found.",
+E("checkup","checkup","/support-plans/","We start with a full IT audit of your network, computers, cameras and backups, then one health check a year to keep everything secure and working, each with a clear written report.",
  "it health check | tech checkup | annual checkup | yearly check | maintenance visit | computer checkup | what is the health check | preventive maintenance | it checkup | tune up visit",["checkup-incl","cost-checkup"]),
 E("checkup-incl","checkup","/support-plans/","It covers updates and security, checking your backups, reviewing Wi-Fi and camera health, and a written report of what we found.",
  "what does the checkup include | what is checked | health check includes | what do you check | checkup details",["checkup"]),
-E("checkup-often","checkup","/support-plans/","The IT Health Check is designed as one visit a year, with ongoing support on request between checkups.",
+E("checkup-often","checkup","/support-plans/","After the first IT audit, the health check is one visit a year. For help in between, businesses use Business IT Services and homes use Computer & Device Support.",
  "how often should i get a checkup | how often maintenance | yearly or monthly | do i need it every year | how often should computers be serviced | is once a year enough",["biz-ongoing"]),
 // ---------- more Wi-Fi situations ----------
 E("wifi-one-device","wifi","/wifi-networking/","If only one device is slow, restart it, forget and rejoin the network, and check it's up to date. Older devices can hold back. If several devices struggle in the same spot, it's coverage, which we can fix.",

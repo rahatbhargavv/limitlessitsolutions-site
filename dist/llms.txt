@@ -1,6 +1,6 @@
 # Triidenx IT Solutions
 
-> Networking · Web Development · Security Systems for commercial and residential projects. On-site engagements across Ontario, remote services across Canada. Wi-Fi and network setup, structured cabling, security cameras, websites, computer help and IT health checks, with a written quote before any work starts.
+> Networking · Web Development · Security Systems for commercial and residential projects. On-site engagements across Ontario, remote services across Canada. Wi-Fi and network setup, structured cabling, security cameras, websites, computer help, and IT audits and health checks, with a written quote before any work starts.
 
 - Email: info@triidenx.com
 - Phone: 437-974-1444
@@ -15,7 +15,7 @@
 - [Web Development](https://triidenx.com/website-development/): Website design and development for businesses: fast, mobile-friendly sites, quote forms, domain and email setup, full SEO and monthly SEO.
 - [Computer & Device Support](https://triidenx.com/computer-help/): Computer setup, repair, upgrades, data transfer, backup and device help for commercial and residential projects, on-site across Ontario and remotely across Canada.
 - [Business IT Services](https://triidenx.com/business-it/): IT services for offices, shops and clinics in Ontario: staff computers, data backup, cybersecurity essentials, technology audits and on-site or remote support.
-- [IT Health Checks](https://triidenx.com/support-plans/): A yearly IT health check for commercial and residential projects: network, Wi-Fi, cameras, computers, backups and security, with a written report.
+- [IT Audits & Health Checks](https://triidenx.com/support-plans/): An IT audit, then a yearly health check, for commercial and residential projects: network, Wi-Fi, cameras, computers, backups and security, with a written report.
 
 ## Company
 - [Home](https://triidenx.com/): Commercial and residential networks, Wi-Fi, security cameras, websites and computer support. On-site engagements across Ontario, remote services across Canada.
