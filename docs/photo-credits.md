@@ -12,9 +12,11 @@ They were fetched from images.unsplash.com on 2026-11-28. None show people or re
 |---|---|---|---|---|
 | `toronto-dusk` | Home: top and "Our standard"; Services, About and other pages | Toronto skyline with CN Tower, from the Toronto Islands | Jochem Raat | https://unsplash.com/photos/s0grRYEDaL4 |
 | `camera-wall` | Home: Cameras; Security Cameras page | A security camera mounted on a wall | Alberto Lung | https://unsplash.com/photos/pDtgBIGa0cM |
-| `desk-night` | Home: Computers; Computer Help and Tech Checkup pages | A laptop computer sitting on top of a desk | Baltasar Henderson | https://unsplash.com/photos/Z9EqrbfPIAc |
-| `patch-panel` | Home: Services, Network and How it works; Network Solutions, Structured Cabling and Business IT Services pages | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
+| `desk-night` | Home: Computers; Computer & Device Support page and its blog posts | A laptop computer sitting on top of a desk | Baltasar Henderson | https://unsplash.com/photos/Z9EqrbfPIAc |
+| `patch-panel` | Home: Services, Network and How it works; Network Solutions and Structured Cabling pages | A bunch of blue wires connected to each other | Scott Rodgerson | https://unsplash.com/photos/PSpf_XgOM5w |
 | `web-code` | Website Development page | A monitor displaying HTML code (added 2026-12-03) | Pankaj Patel | https://unsplash.com/photos/u2Ru4QBXA5Q |
+| `office-desk` | Business IT Services page (live dashboard drawn on the monitor; added 2026-12-12) | A dark office desk with a computer and laptop in front of windows with city towers at dusk | Caroline Ross | https://unsplash.com/photos/SOcNiY6TDIs |
+| `audit-room` | IT Audits & Health Checks page (slightly darkened; status lights and screen glow animated; added 2026-12-12) | An IT auditor, seen from behind, checking fully cabled server racks with a tablet and laptop cart. | AI-generated image supplied by the owner (no photographer) | Owner-generated; check the image tool's commercial-use terms |
 | `night-lake` | Home: Contact; Contact, FAQ and blog pages | A lake surrounded by trees under a night sky | Evgeni Tcherkasski | https://unsplash.com/photos/gnNsFBnXzO8 |
 
 Removed on 2026-11-28 (no longer used): dawn-lake (Scott Goodwill), forest-light (Barnabas Davoti),
