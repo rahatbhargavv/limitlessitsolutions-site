@@ -188,7 +188,7 @@ write("contact/index.html",layout({url:"/contact/",cur:"/contact/",title:`Get a 
 // LEGAL
 const draft=C.legalUpdated?'':'<div class="note"><strong>DRAFT. Have a lawyer review before publishing.</strong> [LAWYER REVIEW]</div>';
 write("privacy/index.html",layout({url:"/privacy/",title:`Privacy Policy${C.legalUpdated?'':' (Draft)'} | ${C.name}`,desc:`How ${C.name} collects, uses, stores and protects the personal information you share through this website and our services.`,
- body:`<section><div class="wrap post"><h1>Privacy Policy</h1>${draft}<p>Last updated: ${C.privacyUpdated||C.legalUpdated||'[DATE]'}</p>
+ body:`<section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Privacy Policy</p><h1>Privacy <em>Policy.</em></h1><p class="lead">How we collect, use and protect the information you share with us.</p></div></section><section><div class="wrap legal">${draft}<p class="upd">Last updated: ${C.privacyUpdated||C.legalUpdated||'[DATE]'}</p>
  <h2>Who we are</h2><p>${C.name}, ${area}. Contact: <a href="mailto:${C.email}">${C.email}</a>.</p>
  <h2>What we collect</h2><p>When you send a quote request we collect your name, phone, email, postal code, a description of your need, any photos you email us, and your contact preference. We do not store this in the website code.</p>
  <h2>Why we collect it</h2><p>To reply to your request, give you a quote and provide the service. We only contact you with your consent.</p>
@@ -197,7 +197,7 @@ write("privacy/index.html",layout({url:"/privacy/",title:`Privacy Policy${C.lega
  <h2>Your rights</h2><p>You may ask to see, correct or delete your information, or withdraw consent, by emailing us. Under CASL you can unsubscribe from any marketing message at any time. We do not send marketing without consent.</p>
  <h2>Retention and security</h2><p>We keep request details only as long as needed to respond to you, provide the service and meet legal and accounting requirements, and then delete them. Information is kept in access-controlled business accounts.</p></div></section>`}));
 write("terms/index.html",layout({url:"/terms/",title:`Terms of Service${C.legalUpdated?'':' (Draft)'} | ${C.name}`,desc:`The terms that apply when you use this website or hire ${C.name} for networking, camera, website or computer work.`,
- body:`<section><div class="wrap post"><h1>Terms of Service</h1>${draft}<p>Last updated: ${C.legalUpdated||'[DATE]'}</p>
+ body:`<section class="hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Terms of Service</p><h1>Terms of <em>Service.</em></h1><p class="lead">The terms that apply when you use this website or hire us.</p></div></section><section><div class="wrap legal">${draft}<p class="upd">Last updated: ${C.legalUpdated||'[DATE]'}</p>
  <h2>Quotes</h2><p>Quotes are estimates based on information you give us. We confirm the price and scope with you before work begins.</p>
  <h2>After the job</h2><p>Every installation is tested, documented and walked through with you, and we stay available for follow-up support.</p>
  <h2>Your data</h2><p>We take care with your data at every step. Some hardware faults and repairs carry a risk of data loss, so we recommend keeping a current backup of important files before any work on computers or devices, and we discuss any risk with you before starting.</p>
