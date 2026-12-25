@@ -122,7 +122,7 @@
       f.hidden=true;out.hidden=false;
       var t=checked('urgency')==='Today';
       out.innerHTML='<div class="thanks" role="status"><p class="big">Thank you, '+esc(v('name').split(' ')[0])+'.</p><p>We got your request and will respond '+esc(C.responseTime)+'.</p>'+
-        (photoDropped?'<p>Your photo could not be attached. Please email it to <a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a>.</p>':'')+(t?'<p class="big">Need it today? <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> now.</p>':'')+'</div>';
+        (photoDropped?'<p>Your photo could not be attached. Please email it to <a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a>.</p>':'')+(photoDropped?'':'<div class="photo-note"><p>Have photos of the site or equipment? Send them by email to help us prepare your proposal.</p><a class="btn alt photo-btn" href="mailto:'+esc(C.email)+'?subject='+encodeURIComponent('Photos for my quote request')+'&amp;body='+encodeURIComponent('Name:\nPhone:\nWhat the photos show:\n\n')+'">Email photos</a><p class="form-note photo-small">This opens your email app. Attach your photos there and send them to <span class="copy-addr">'+esc(C.email)+'</span>.</p></div>')+(t?'<p class="big">Need it today? <a href="tel:'+esc(C.phoneTel)+'">Contact us by phone</a> now.</p>':'')+'</div>';
       out.focus();
     }).catch(function(){clearTimeout(timer);fallback()});
   });

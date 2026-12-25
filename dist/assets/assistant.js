@@ -51,7 +51,7 @@
 
   var STARTERS = MODE === 'qa'
     ? [['services', 'What services do you offer?'], ['svc-ai', 'What is AI consulting?'], ['quote-how', 'How do I get started?'], ['area', 'Where do you work?']]
-    : [[null, 'What services do you offer?'], [null, 'What is AI consulting?'], [null, 'How do I get started?'], [null, 'Do you help businesses?']];
+    : [[null, 'What services do you offer?'], [null, 'What is AI consulting?'], [null, 'How do I get started?'], [null, 'Do you work on commercial projects?']];
 
   /* ---- safe rendering: text only, with site paths and the phone number turned into links ---- */
   var LINK = /(\/(?:[a-z0-9-]+\/)+(?:#[a-z-]+)?|\/contact\/#quote|\b\d{3}-\d{3}-\d{4}\b|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;

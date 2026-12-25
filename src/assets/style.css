@@ -124,7 +124,7 @@ label{display:block;font-weight:700;margin:.8rem 0 .25rem}
 input[type=text],input[type=email],input[type=tel],textarea,select,input[type=file]{width:100%;padding:.8rem;border:1.5px solid var(--ink);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
 .choices{display:grid;gap:.5rem}.choices label{display:flex;gap:.6rem;align-items:center;font-weight:600;margin:0;padding:.8rem;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}.choices label:hover{border-color:var(--ink)}
 .err{color:#a11d1d;font-weight:700;font-size:.95rem;min-height:1.2em}.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.thanks{background:#d4eee3;border:1.5px solid var(--ink);border-radius:var(--r);padding:1.4rem}.thanks .big{font-family:var(--serif);font-size:1.8rem;font-weight:600}
+.thanks{background:#d4eee3;border:1.5px solid #10201f;border-radius:var(--r);padding:1.4rem}.thanks .big{font-family:var(--serif);font-size:1.8rem;font-weight:600}
 .cookie{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:3px solid var(--sig);padding:.8rem 1rem;z-index:140;display:none}
 ul.tick{list-style:none;padding:0;display:grid;gap:.7rem}ul.tick li{padding-left:2rem;position:relative}ul.tick li:before{content:"\2713";position:absolute;left:0;color:var(--ink);background:var(--sig);width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;top:.2rem}
 .post p{max-width:42rem;color:var(--mut)}.post strong{color:var(--ink)}
@@ -1335,3 +1335,11 @@ html.a11y-still .ai-wave-cv{display:none}
 
 @media(min-width:1100px){.grp.grp3{grid-template-columns:repeat(3,1fr)}}
 main:has(.grp3) p,main:has(.grp3) li{text-wrap:pretty}
+
+/* quote form: email photos */
+.photo-note{margin:1rem 0 1.2rem}.photo-note .form-note{margin:0 0 .6rem}.photo-note .btn.photo-btn{display:inline-flex;margin:0 0 .6rem}.photo-note .photo-small{font-size:.85rem;margin:0}.copy-addr{-webkit-user-select:all;user-select:all;color:var(--amber);word-break:break-all}
+html body.inner main > section:not(.hero) .thanks,html body.inner main > section:not(.hero) .thanks p,html body.inner main > section:not(.hero) .thanks .big,html body.inner main > section:not(.hero) .thanks .form-note{color:#10201f;opacity:1}html body.inner main > section:not(.hero) .thanks a{color:#10201f;text-decoration:underline}html body.inner main > section:not(.hero) .thanks .copy-addr{color:#10201f!important;font-weight:600}
+html body.inner main > section:not(.hero) .thanks .btn.alt.photo-btn{color:#10201f!important;border-color:#10201f!important;background:transparent!important;text-decoration:none}html body.inner main > section:not(.hero) .thanks .btn.alt.photo-btn:hover,html body.inner main > section:not(.hero) .thanks .btn.alt.photo-btn:focus-visible{background:#10201f!important;color:#fff!important;border-color:#10201f!important}
+
+/* space between Commercial and Residential chip groups */
+html body main .ab-two ul.chips + h3{margin-top:2.4rem!important}

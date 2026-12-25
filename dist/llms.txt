@@ -9,10 +9,10 @@
 
 ## Services
 - [All services](https://triidenx.com/services/): Every Triidenx service: networks and cabling, security cameras, websites, computer support, business IT and IT health checks. Ontario and Canada.
-- [Network Solutions](https://triidenx.com/wifi-networking/): Business Wi-Fi and network installation in Ontario: site surveys, access points, managed switches and VLANs, firewalls, VPN and backup internet.
+- [Network Solutions](https://triidenx.com/wifi-networking/): Commercial and residential Wi-Fi and network installation in Ontario: site surveys, access points, managed switches and VLANs, firewalls, VPN and backup internet.
 - [Structured Cabling & Racks](https://triidenx.com/structured-cabling/): Cat6 and Cat6A network cabling, rack and network closet builds, and server and NAS setup in Ontario. Every run tested and labelled.
-- [Security Camera Systems](https://triidenx.com/security-cameras/): Security camera systems for commercial and residential projects in Ontario: site walk and camera plan, IP and PoE cameras, NVR or cloud recording, phone viewing.
-- [Web Development](https://triidenx.com/website-development/): Website design and development for businesses: fast, mobile-friendly sites, quote forms, domain and email setup, full SEO and monthly SEO.
+- [Security Systems](https://triidenx.com/security-cameras/): Security systems for commercial and residential projects in Ontario: site walk and camera plan, IP and PoE cameras, NVR or cloud recording, phone viewing.
+- [Web Development](https://triidenx.com/website-development/): Website design and development for companies and organizations: fast, mobile-friendly sites, quote forms, domain and email setup, full SEO and monthly SEO.
 - [AI Consulting & Automation](https://triidenx.com/ai-consulting/): AI strategy and automation built around your business: AI roadmaps, process automation, AI assistants, document search, governance and security, training and ongoing management.
 - [Computer & Device Support](https://triidenx.com/computer-help/): Computer setup, repair, upgrades, data transfer, backup and device help for commercial and residential projects, on-site across Ontario and remotely across Canada.
 - [Business IT Services](https://triidenx.com/business-it/): Reliable business IT in Ontario: staff accounts and email, computers, networks and office moves, backup and recovery, cybersecurity and monthly IT management, on site or remote.
@@ -28,11 +28,11 @@
 - [Helpful IT Guides](https://triidenx.com/blog/): Practical guides on Wi-Fi, cameras, computers and websites from Triidenx IT Solutions.
 - [Small Business Website Checklist: 12 Points](https://triidenx.com/blog/small-business-website-checklist/): Twelve things a small business website in Ontario needs to win customers: speed, phones, SEO, Google Business Profile, accessibility and ownership.
 - [Why Is My Wi-Fi Slow? 7 Common Causes](https://triidenx.com/blog/slow-wifi-causes/): Seven everyday reasons Wi-Fi slows down at home, and what you can try before calling someone.
-- [How Many Security Cameras Do You Need?](https://triidenx.com/blog/how-many-security-cameras/): A simple way to think about how many cameras you need for your home or business.
+- [How Many Security Cameras Do You Need?](https://triidenx.com/blog/how-many-security-cameras/): A simple way to think about how many cameras a residential or commercial property needs.
 - [Move Files to a New Computer Safely](https://triidenx.com/blog/transfer-data-new-computer/): A friendly checklist for moving your files, photos and settings to a new computer safely.
 - [Small Business Wi-Fi Checklist: 8 Steps](https://triidenx.com/blog/small-business-wifi-checklist/): A practical checklist for shops, clinics and small offices to keep Wi-Fi reliable and safer.
 - [Slow Computer? What to Try First](https://triidenx.com/blog/computer-slow-what-to-do/): Simple steps to speed up a slow computer, and how to tell if it is time for a new one.
-- [What to Check Before Hiring IT Help](https://triidenx.com/blog/what-to-check-before-hiring-it-help/): Questions to ask before hiring an IT provider for your home or business.
+- [What to Check Before Hiring IT Help](https://triidenx.com/blog/what-to-check-before-hiring-it-help/): Questions to ask before hiring an IT provider for a residential or commercial project.
 
 ## Optional
 - [Privacy Policy](https://triidenx.com/privacy/): How Triidenx IT Solutions collects, uses, stores and protects the personal information you share through this website and our services.
