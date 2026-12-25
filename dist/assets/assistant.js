@@ -94,7 +94,7 @@
   }
   function clearChips() { [].slice.call(log.querySelectorAll('.ask-sug')).forEach(function (r) { r.remove(); }); }
   function welcome() {
-    bubble('assistant', 'Hello. Ask me about networks and Wi-Fi, security cameras, web development, AI consulting, computer support, business IT or IT audits. Prices and timing are confirmed in writing: /contact/#quote');
+    bubble('assistant', 'Hello. Ask me about networks and wireless coverage, security cameras, web development, AI consulting, computer support, business IT or IT audits. Prices and timing are confirmed in writing: /contact/#quote');
   }
   function redraw() {
     log.textContent = ''; welcome();
