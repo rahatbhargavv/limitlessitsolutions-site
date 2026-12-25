@@ -201,4 +201,4 @@ export const catalog = [
    now:["Annual Tech Checkup","Technology audits"],
    soon:["Monthly IT support plans","Monthly network & Wi-Fi maintenance","Monthly CCTV maintenance","Backup monitoring","Annual technology upgrade planning"] }
 ];
-export const roadmap = ["Workflow automation","Branding & graphic design","Drone & photo/video work"];
+export const roadmap = ["Branding & graphic design","Drone & photo/video work"];

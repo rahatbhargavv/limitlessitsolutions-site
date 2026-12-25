@@ -50,8 +50,8 @@
       input = panel.querySelector('#ask-in'), sendBtn = panel.querySelector('.ask-send');
 
   var STARTERS = MODE === 'qa'
-    ? [['wifi-deadzone', 'Can you fix Wi-Fi dead zones?'], ['cam-howmany', 'How many cameras do I need?'], ['quote-how', 'How does the quote work?'], ['area', 'Where do you work?']]
-    : [[null, 'Can you fix Wi-Fi dead zones?'], [null, 'How many cameras do I need?'], [null, 'How does the quote work?'], [null, 'Do you help businesses?']];
+    ? [['services', 'What services do you offer?'], ['svc-ai', 'What is AI consulting?'], ['quote-how', 'How do I get started?'], ['area', 'Where do you work?']]
+    : [[null, 'What services do you offer?'], [null, 'What is AI consulting?'], [null, 'How do I get started?'], [null, 'Do you help businesses?']];
 
   /* ---- safe rendering: text only, with site paths and the phone number turned into links ---- */
   var LINK = /(\/(?:[a-z0-9-]+\/)+(?:#[a-z-]+)?|\/contact\/#quote|\b\d{3}-\d{3}-\d{4}\b|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
@@ -94,7 +94,7 @@
   }
   function clearChips() { [].slice.call(log.querySelectorAll('.ask-sug')).forEach(function (r) { r.remove(); }); }
   function welcome() {
-    bubble('assistant', 'Hi! Ask me about Wi-Fi and networks, cabling, security cameras, computer help or business IT. For prices and dates, we send a written quote: /contact/#quote');
+    bubble('assistant', 'Hello. Ask me about networks and Wi-Fi, security cameras, web development, AI consulting, computer support, business IT or IT audits. Prices and timing are confirmed in writing: /contact/#quote');
   }
   function redraw() {
     log.textContent = ''; welcome();

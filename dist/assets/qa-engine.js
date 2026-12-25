@@ -14,6 +14,7 @@
   ['not', 'no', 'new', 'old', 'own', 'off', 'out'].forEach(function (w) { delete STOP[w]; });
 
   var PHRASES = [
+    [/\bhow many (security |cctv )?cameras?\b/g, ' cameracount cameras '],
     [/\bhow long (have|has) (you|triidenx|the company|your company)\b|\bhow long in business\b/g, ' experience years '],
     [/\bwi[\s-]?fi\b/g, ' wifi '],
     [/\bi\.?t\.? (services?|support|help|company|companies|firm|consult\w*|department|dept|guy|person|people|provider|team|budget|plan\w*|audit|assessment|checkup|health|needs|work|issues?|problems?|security|setup|infrastructure|staff|solutions?|contract)\b/g, ' itx $1 '],
@@ -168,7 +169,8 @@
     computers: ['computer', 'laptop', 'mac', 'virus', 'printer', 'windows'],
     cabling: ['cable', 'ethernet', 'cat6', 'cat6a', 'rack', 'drop', 'nas'],
     business: ['business', 'office', 'staff'],
-    checkup: ['checkup']
+    checkup: ['checkup'],
+    ai: ['ai', 'automation', 'chatbot']
   };
 
   function create(data) {
