@@ -18,6 +18,7 @@ They were fetched from images.unsplash.com on 2026-11-28. None show people or re
 | `biz-office` | Business IT Services page (ceiling darkened, invented screen text softened; screen glow, setup spinner, cabinet lights, Wi-Fi light and city lights animated; added 2026-12-13) | An IT professional, seen from behind, setting up laptops for staff in a small office at night, beside a wall network cabinet. | AI-generated image supplied by the owner (no photographer) | Owner-generated; check the image tool's commercial-use terms |
 | `audit-room` | IT Audits & Health Checks page (slightly darkened; status lights and screen glow animated; added 2026-12-12) | An IT auditor, seen from behind, checking fully cabled server racks with a tablet and laptop cart. | AI-generated image supplied by the owner (no photographer) | Owner-generated; check the image tool's commercial-use terms |
 | `night-lake` | Home: Contact; Contact, FAQ and blog pages | A lake surrounded by trees under a night sky | Evgeni Tcherkasski | https://unsplash.com/photos/gnNsFBnXzO8 |
+| `ai-wave` | AI Consulting page | Not a photo: abstract teal and gold light threads, drawn in-house with a script on 2026-12-25 (no third-party licence) | Triidenx | — |
 
 Removed on 2026-11-28 (no longer used): dawn-lake (Scott Goodwill), forest-light (Barnabas Davoti),
 georgian-bay (Lesly Derksen), living-room (Franco Debartolo).

@@ -1311,4 +1311,27 @@ html.mnu-open .dt-setup *{animation-play-state:paused}
 .legal{max-width:min(72ch + 6rem,100%)}
 .legal h2{margin-top:2.2rem}
 .legal p{max-width:44rem;color:rgba(255,255,255,.88);text-shadow:0 1px 18px rgba(2,12,18,.7)}
-.legal .upd{color:rgba(255,255,255,.7);font-size:.9rem}
+.legal .upd{color:rgba(255,255,255,.7);font-size:.9rem}/* quote form note (own class: .hint is the hero scroll prompt) */
+.form-note{position:static;margin:.9rem 0 .2rem;font:400 .95rem/1.5 var(--jost);letter-spacing:normal;text-transform:none;color:inherit;opacity:.85}
+.form-note a{color:var(--amber);text-decoration:underline;text-underline-offset:2px}
+/* AI Consulting page */
+.ai-start{max-width:62rem;padding:1.6rem 1.8rem;border:1px solid rgba(255,210,122,.45);border-radius:18px;background:rgba(8,24,29,.55)}
+.ai-start p{margin-bottom:0}
+.ai-stage{margin-top:2rem}
+.ai-stage-h{display:flex;align-items:baseline;gap:.7rem;margin:0 0 .4rem}
+.ai-table{width:100%;max-width:62rem;border-collapse:collapse;margin-top:1rem}
+.ai-table th,.ai-table td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid rgba(255,255,255,.18);vertical-align:top}
+.ai-table thead th{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+@media(max-width:640px){.ai-table thead{position:absolute;left:-9999px}.ai-table,.ai-table tbody,.ai-table tr,.ai-table th,.ai-table td{display:block;width:100%}.ai-table tr{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.18)}.ai-table th,.ai-table td{border:0;padding:.2rem 0}.ai-table td::before{content:attr(data-l) ": ";font-weight:700}}
+.cat-aside{margin:.6rem 0 0;font-weight:600}
+@media(min-width:900px){.t7{grid-column:span 12}}
+/* AI Consulting background: dim on phones so text stays readable */
+@media(max-width:700px){.scn-ai picture img{opacity:.5}}
+.scn-ai::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,12,16,.78) 0%,rgba(4,12,16,.55) 38%,rgba(4,12,16,0) 62%)}
+.ai-wave-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s ease}
+.scn-ai.ai-wave-on .ai-wave-cv{opacity:1}
+@media(max-width:700px){.ai-wave-cv{filter:brightness(.5)}}
+html.a11y-still .ai-wave-cv{display:none}
+
+@media(min-width:1100px){.grp.grp3{grid-template-columns:repeat(3,1fr)}}
+main:has(.grp3) p,main:has(.grp3) li{text-wrap:pretty}
